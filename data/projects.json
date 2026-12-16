@@ -15,45 +15,76 @@
    },
    "fields": [
     {
-     "key": "role",
+     "key": "rol",
      "text": {
-      "es": "Llegué en agosto de 2021 como consultor externo, bajo la marca Inanna. Desde enero de 2022 dirijo la operación tecnológica de la empresa y, a partir de enero de 2027, seré su consultor de tecnología.",
-      "en": "I joined in August 2021 as an external consultant, under the Inanna brand. Since January 2022 I have led the company's technology operations and, from January 2027, I will be its technology consultant.",
-      "TODO-REVISAR": true
+      "es": "Socio fundador y Director de Operaciones Tecnológicas (CTO). Participé desde agosto de 2021 como consultor externo de Inanna y, desde enero de 2022, estuve al frente de la tecnología de la empresa. En enero de 2027 continúo como consultor de tecnología de la marca.",
+      "en": "Founding partner and Director of Technology Operations (CTO). External consultant for Inanna since August 2021 and, from January 2022, in charge of the company's technology. From January 2027, technology consultant for the brand."
      }
     },
     {
-     "key": "did",
-     "list": [
+     "key": "work",
+     "work": [
       {
-       "es": "Convertí en productos digitales lo que creaban las otras áreas de la empresa, de la definición a la publicación.",
-       "en": "Turned what the company's other areas created into digital products, from definition to launch."
+       "area": {
+        "es": "Producto y tecnología",
+        "en": "Product and technology"
+       },
+       "text": {
+        "es": "Estuve a cargo del diseño, la implementación y la publicación de los productos digitales de la empresa: Equilibrio Elemental, Pulso, Lectura de Bienestar EME (individual y organizacional), chatbot de Equilibrio Elemental, Pulso de Vida (demo) y el sitio web de Sentido EME.",
+        "en": "In charge of the design, implementation and launch of the company's digital products: Equilibrio Elemental, Pulso, Lectura de Bienestar EME (individual and organizational), the Equilibrio Elemental chatbot, Pulso de Vida (demo) and the Sentido EME website."
+       }
       },
       {
-       "es": "Construí Equilibrio Elemental, Pulso, la Lectura de Bienestar EME (individual y organizacional), el chatbot, Pulso de Vida (demo) y el sitio web de Sentido EME. Usé Claude Code como apoyo.",
-       "en": "Built Equilibrio Elemental, Pulso, the Lectura de Bienestar EME (individual and organizational), the chatbot, Pulso de Vida (demo) and the Sentido EME website. Used Claude Code as support."
+       "area": {
+        "es": "Contenidos",
+        "en": "Content"
+       },
+       "text": {
+        "es": "Produje los audios y videos de Equilibrio Elemental y Pulso: edición y montaje de las voces, música original compuesta por mí e imágenes generadas con IA.",
+        "en": "Produced the audio and video for Equilibrio Elemental and Pulso: voice editing and mixing, original music composed by me and AI-generated images."
+       }
       },
       {
-       "es": "Hice los audios y videos de Equilibrio Elemental y Pulso: edité las voces, compuse la música, generé las imágenes con IA y armé los videos con el logo animado.",
-       "en": "Made the audio and video for Equilibrio Elemental and Pulso: edited the voices, composed the music, generated the images with AI and built the videos with the animated logo."
+       "area": {
+        "es": "Chatbot de WhatsApp",
+        "en": "WhatsApp chatbot"
+       },
+       "text": {
+        "es": "Diseñé los flujos conversacionales de Equilibrio Elemental a partir de los diálogos de EME, para un programa de 6 semanas con mediciones, y trabajé con distintos proveedores en su implementación.",
+        "en": "Designed the conversational flows for Equilibrio Elemental from EME's dialogues, for a 6-week program with measurements, and worked with several providers on implementation."
+       }
       },
       {
-       "es": "Convertí los diálogos de EME en flujos de chatbot para WhatsApp, en un programa de 6 semanas con mediciones, con distintos proveedores.",
-       "en": "Turned EME's dialogues into WhatsApp chatbot flows, in a 6-week program with measurements, working with several providers."
+       "area": {
+        "es": "Seguimiento y calidad",
+        "en": "Follow-up and quality"
+       },
+       "text": {
+        "es": "Hice el seguimiento de pilotos, productos y lanzamientos: QA, correcciones y mejora continua con cada grupo, y los informes de resultados que se presentaron a los clientes.",
+        "en": "Followed up on pilots, products and launches: QA, fixes and continuous improvement with each group, and the results reports presented to clients."
+       }
       },
       {
-       "es": "Hice el seguimiento de pilotos y lanzamientos: QA, correcciones e informes de resultados para los clientes.",
-       "en": "Followed up on pilots and launches: QA, fixes and results reports for clients."
-      },
-      {
-       "es": "Me encargué de cuidar la identidad visual de Sentido EME, asegurando el uso correcto y consistente de la marca, y de diseñar y crear piezas gráficas para diferentes medios y necesidades, como redes sociales, presentaciones y otros materiales de comunicación.",
-       "en": "I took care of Sentido EME's visual identity, ensuring correct and consistent use of the brand, and designed and created graphic pieces for different media and needs, such as social media, presentations and other communication materials.",
-       "TODO-REVISAR": true
-      },
-      {
-       "es": "Según las empresas clientes: más de 70 % de participación sostenida y 11 % de mejora promedio en el Índice EME de Bienestar. Clientes: Comfama, EPM, Protección, Haceb, Globant, Corbeta.",
-       "en": "According to the client companies: over 70% sustained participation and an average 11% improvement in the EME Wellbeing Index. Clients: Comfama, EPM, Protección, Haceb, Globant, Corbeta."
+       "area": {
+        "es": "Marca",
+        "en": "Brand"
+       },
+       "text": {
+        "es": "Cuidé la identidad visual de Sentido EME y diseñé piezas gráficas para redes sociales, presentaciones y otros materiales de comunicación.",
+        "en": "Looked after Sentido EME's visual identity and designed graphic pieces for social media, presentations and other communication materials."
+       }
       }
+     ]
+    },
+    {
+     "key": "clients",
+     "names": [
+      "Comfama",
+      "EPM",
+      "Protección",
+      "Haceb",
+      "Globant",
+      "Corbeta"
      ]
     }
    ],

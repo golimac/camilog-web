@@ -459,6 +459,7 @@ function renderCase(id) {
     let body = '';
     if (f.text) body = `<p>${esc(pick(f.text))}</p>`;
     if (f.names) body = `<p class="names">${f.names.map((n) => `<span>${esc(n)}</span>`).join('')}</p>`;
+    if (f.work) body = `<ul>${f.work.map((x, k) => `<li data-n="${pad2(k + 1)}"><span><strong>${esc(pick(x.area))}.</strong> ${esc(pick(x.text))}</span></li>`).join('')}</ul>`;
     if (f.list) body = `<ul>${f.list.map((x, k) => `<li data-n="${pad2(k + 1)}">${esc(pick(x))}</li>`).join('')}</ul>`;
     return `<div class="field"><span class="mono">${esc(L(f.key))}</span><div>${body}</div></div>`;
   }).join('');
@@ -479,7 +480,7 @@ function renderCase(id) {
       <button class="case-close" type="button" id="caseClose">← ${esc(T('projects.title'))}</button>
       <span class="case-meta mono"><span>${pad2(i + 1)} /${pad2(PR.cases.length)}</span><span>${esc(c.years)}</span></span>
     </div>
-    <div class="case-head"><h2 class="case-name" id="caseTitle">${nameHTML(c)}</h2>${c.tagline ? `<p class="case-tagline">${esc(pick(c.tagline))}</p>` : ''}<p class="case-role">${esc(pick(c.role))}</p></div>
+    <div class="case-head"><h2 class="case-name" id="caseTitle">${nameHTML(c)}</h2>${c.tagline ? `<p class="case-tagline">${esc(pick(c.tagline))}</p>` : ''}${c.tagline ? '' : `<p class="case-role">${esc(pick(c.role))}</p>`}</div>
     <div class="case-fields">${fields}${links}</div>
     ${gallery}
     <div class="case-pager">

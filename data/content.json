@@ -224,6 +224,14 @@
     "es": "Lo que hice",
     "en": "What I did",
     "TODO-REVISAR": true
+   },
+   "rol": {
+    "es": "Rol",
+    "en": "Role"
+   },
+   "work": {
+    "es": "Trabajo",
+    "en": "Work"
    }
   }
  },
