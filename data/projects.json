@@ -18,28 +18,28 @@
      "key": "did",
      "list": [
       {
-       "es": "Diseñé, lideré e implementé los productos tecnológicos de la empresa: convertí los métodos y contenidos de las otras áreas en productos digitales, de la definición a la publicación.",
-       "en": "Designed, led and implemented the company's technology products: I turned the methods and content created by the other areas into digital products, from definition to launch."
+       "es": "Convertí en productos digitales lo que creaban las otras áreas de la empresa, de la definición a la publicación.",
+       "en": "Turned what the company's other areas created into digital products, from definition to launch."
       },
       {
-       "es": "Construí Equilibrio Elemental, Pulso, la Lectura de Bienestar EME (individual y organizacional; sentidoeme.com/mi-lectura), el chatbot de Equilibrio Elemental, Pulso de Vida (demo) y el sitio web de Sentido EME. La IA fue un apoyo en el desarrollo (Claude Code, Firebase, GitHub, Vercel).",
-       "en": "Built Equilibrio Elemental, Pulso, the Lectura de Bienestar EME (individual and organizational; sentidoeme.com/mi-lectura), the Equilibrio Elemental chatbot, Pulso de Vida (demo) and the Sentido EME website. AI was a support tool in development (Claude Code, Firebase, GitHub, Vercel)."
+       "es": "Construí Equilibrio Elemental, Pulso, la Lectura de Bienestar EME (individual y organizacional), el chatbot, Pulso de Vida (demo) y el sitio web de Sentido EME. Usé Claude Code como apoyo.",
+       "en": "Built Equilibrio Elemental, Pulso, the Lectura de Bienestar EME (individual and organizational), the chatbot, Pulso de Vida (demo) and the Sentido EME website. Used Claude Code as support."
       },
       {
-       "es": "Produje los audios y videos de Equilibrio Elemental y Pulso a partir de los textos de la empresa. En Equilibrio Elemental trabajé con una artista de voz; en Pulso entrené una voz en ElevenLabs. Edité y monté los audios, agregué música que compuse, creé las imágenes con Midjourney, ChatGPT y Nano Banana y armé los videos con el logo animado.",
-       "en": "Produced the audio and video for Equilibrio Elemental and Pulso from the company's texts. On Equilibrio Elemental I worked with a voice artist; on Pulso I trained a voice in ElevenLabs. I edited and mixed the audio, added music I composed, created the images with Midjourney, ChatGPT and Nano Banana, and built the videos with the animated logo."
+       "es": "Hice los audios y videos de Equilibrio Elemental y Pulso: edité las voces, compuse la música, generé las imágenes con IA y armé los videos con el logo animado.",
+       "en": "Made the audio and video for Equilibrio Elemental and Pulso: edited the voices, composed the music, generated the images with AI and built the videos with the animated logo."
       },
       {
-       "es": "Convertí los diálogos de EME en flujos interactivos para el chatbot de WhatsApp de Equilibrio Elemental, un programa de 6 semanas con mediciones y reporte individual y organizacional, con distintos proveedores.",
-       "en": "Turned EME's dialogues into interactive flows for the Equilibrio Elemental WhatsApp chatbot, a 6-week program with measurements and individual and organizational reports, working with several providers."
+       "es": "Convertí los diálogos de EME en flujos de chatbot para WhatsApp, en un programa de 6 semanas con mediciones, con distintos proveedores.",
+       "en": "Turned EME's dialogues into WhatsApp chatbot flows, in a 6-week program with measurements, working with several providers."
       },
       {
-       "es": "Hice el seguimiento de pilotos, productos y lanzamientos: revisión de los programas con cada grupo, QA, mejoras permanentes e informes de resultados para los clientes.",
-       "en": "Followed up on pilots, products and launches: reviewing the programs with each group, QA, ongoing improvements and results reports for clients."
+       "es": "Hice el seguimiento de pilotos y lanzamientos: QA, correcciones e informes de resultados para los clientes.",
+       "en": "Followed up on pilots and launches: QA, fixes and results reports for clients."
       },
       {
-       "es": "Resultados según las empresas clientes: participación sostenida superior al 70 %, mejora promedio de 11 % en el Índice EME de Bienestar. Clientes: Comfama, EPM (Empresas Públicas de Medellín), Protección, Haceb, Globant, Corbeta.",
-       "en": "Results according to the client companies: sustained participation above 70%, average improvement of 11% in the EME Wellbeing Index. Clients: Comfama, EPM (Empresas Públicas de Medellín), Protección, Haceb, Globant, Corbeta."
+       "es": "Según las empresas clientes: más de 70 % de participación sostenida y 11 % de mejora promedio en el Índice EME de Bienestar. Clientes: Comfama, EPM, Protección, Haceb, Globant, Corbeta.",
+       "en": "According to the client companies: over 70% sustained participation and an average 11% improvement in the EME Wellbeing Index. Clients: Comfama, EPM, Protección, Haceb, Globant, Corbeta."
       }
      ]
     }
