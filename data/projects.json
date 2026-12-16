@@ -443,7 +443,20 @@
     }
    ],
    "links": [],
-   "media": []
+   "media": [
+    {
+     "type": "image",
+     "src": "img/casos/oq2-01.jpg",
+     "small": "img/casos/oq2-01-800.jpg",
+     "w": 1600,
+     "h": 656,
+     "alt": {
+      "es": "OQ2, Imaginas · Creamos: una persona con lentes de realidad virtual frente a una esfera de luz",
+      "en": "OQ2, Imaginas · Creamos: a person wearing virtual reality goggles in front of a sphere of light",
+      "TODO-REVISAR": true
+     }
+    }
+   ]
   },
   {
    "id": "marca-pais",
