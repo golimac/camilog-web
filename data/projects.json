@@ -257,13 +257,13 @@
      "src": "audio/eq-meditaciones-calidez.mp3",
      "size": "half",
      "alt": {
-      "es": "Equilibrio Elemental - Meditaciones: Calidez",
-      "en": "Equilibrio Elemental - Meditations: Warmth",
+      "es": "Equilibrio Elemental - Meditaciones",
+      "en": "Equilibrio Elemental - Meditations",
       "TODO-REVISAR": true
      },
      "caption": {
-      "es": "Equilibrio Elemental - Meditaciones: Calidez",
-      "en": "Equilibrio Elemental - Meditations: Warmth",
+      "es": "Equilibrio Elemental - Meditaciones",
+      "en": "Equilibrio Elemental - Meditations",
       "TODO-REVISAR": true
      }
     }
