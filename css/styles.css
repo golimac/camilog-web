@@ -67,7 +67,7 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
 .sec-hero{padding-top:calc(var(--head-h) + 36px);padding-bottom:40px;display:flex;flex-direction:column;min-height:100svh}
 .hero-name{font-size:15px;font-weight:500;margin-bottom:20px}
 .hero-title{font-size:clamp(3.6rem,17vw,5.2rem);font-weight:500;line-height:.88;letter-spacing:-.055em}
-.hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero-title .line{display:block;overflow:hidden;padding:.04em 0 .24em;margin-bottom:-.24em}
 .hero-title .line>span{display:block}
 .hero-side{margin-top:32px;display:flex;flex-direction:column;gap:24px;max-width:30ch}
 .hero-value{font-size:19px;line-height:1.25;letter-spacing:-.01em}
