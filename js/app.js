@@ -150,13 +150,12 @@ function renderProjects() {
         <span class="proj-name">${nameHTML(c)}</span>
         <span class="proj-role">${esc(pick(c.role))}</span>
         <span class="proj-year">${esc(c.years)}</span>
-        ${firstImage(c) ? `<span class="proj-thumb" aria-hidden="true"><img src="${esc(mediaSrc(firstImage(c)))}" alt="" loading="lazy"></span>` : ''}
       </a>`).join('')}</div>`;
 }
 
 function bindProjectHover() {
   const thumb = $('#hoverThumb');
-  return; /* la vista previa ahora vive dentro de cada fila (.proj-thumb) */
+  if (!(mqDesktop.matches && mqHover.matches)) return;
   let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
   const loop = () => {
     cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
