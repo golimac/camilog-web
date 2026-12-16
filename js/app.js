@@ -468,6 +468,8 @@ function renderCase(id) {
   const media = caseMedia(c);
   const fig = (m) => {
     const alt = esc(pick(m.alt)); const cap = m.caption ? `<figcaption class="mono">${esc(pick(m.caption))}</figcaption>` : '';
+    if (m.type === 'heading') return `<h3 class="media-heading mono">${esc(pick(m.caption))}</h3>`;
+    if (m.type === 'audio') return `<figure class="media audio${m.size === 'half' ? ' half' : ''}"><audio controls preload="none" src="${esc(m.src)}" aria-label="${alt}"></audio><figcaption class="mono">${esc(pick(m.caption))}</figcaption></figure>`;
     if (m.type === 'note') return `<p class="media-note mono">${esc(pick(m.caption))}</p>`;
     let el = '';
     if (m.type === 'video') el = `<video controls playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ''} ${m.alt ? `aria-label="${alt}"` : ''}><source src="${esc(m.src)}"></video>`;
