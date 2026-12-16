@@ -27,14 +27,7 @@ const T = (path) => pick(get(path));
 
 const ICON = {
   se: '<svg class="ar" viewBox="0 0 12 12" width="0.8em" height="0.8em" aria-hidden="true"><path d="M2 2l8 8M10 3.5V10H3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
-  ne: '<svg class="ar" viewBox="0 0 12 12" width="0.8em" height="0.8em" aria-hidden="true"><path d="M2 10l8-8M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
-  tabs: {
-    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
-    projects: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>',
-    music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg>',
-    contact: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>',
-    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
-  }
+  ne: '<svg class="ar" viewBox="0 0 12 12" width="0.8em" height="0.8em" aria-hidden="true"><path d="M2 10l8-8M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 };
 
 /* nombre de un caso: la nota opcional (nameNote) sale en tamaño menor */
@@ -406,11 +399,11 @@ function renderFooter() {
 /* ---------- barra inferior y menú en arco (móvil) ---------- */
 function renderTabbar() {
   const tabs = [
-    { id: 'inicio', key: 'home', ico: 'home' }, { id: 'proyectos', key: 'projects', ico: 'projects' },
-    { id: 'musica', key: 'music', ico: 'music' }, { id: 'contacto', key: 'contact', ico: 'contact' }
+    { id: 'inicio', key: 'home' }, { id: 'proyectos', key: 'projects' },
+    { id: 'musica', key: 'music' }, { id: 'contacto', key: 'contact' }
   ];
-  $('#tabbar').innerHTML = tabs.map((t) => `<a class="tab" href="#${t.id}" data-sec="${t.id}">${ICON.tabs[t.ico]}<span>${esc(T('nav.' + t.key))}</span></a>`).join('') +
-    `<button class="tab" type="button" id="tabMenu" aria-haspopup="dialog">${ICON.tabs.menu}<span>${esc(T('ui.menu'))}</span></button>`;
+  $('#tabbar').innerHTML = tabs.map((t) => `<a class="tab" href="#${t.id}" data-sec="${t.id}"><span class="n">${num(t.id)}</span><span class="l">${esc(T('nav.' + t.key))}</span></a>`).join('') +
+    `<button class="tab" type="button" id="tabMenu" aria-haspopup="dialog"><span class="n bars" aria-hidden="true"><i></i><i></i></span><span class="l">${esc(T('ui.menu'))}</span></button>`;
   $('#tabMenu').addEventListener('click', openMenu);
 }
 
