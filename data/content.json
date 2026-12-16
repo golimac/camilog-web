@@ -310,8 +310,8 @@
      "TODO-REVISAR": true
     },
     "text": {
-     "es": "Comprender qué hace falta.",
-     "en": "Understand what is missing.",
+     "es": "Hablo con quienes viven el problema y lo traduzco a un lenguaje que entienden por igual el negocio, el diseño y la tecnología.",
+     "en": "I talk with the people who live the problem and translate it into a language that business, design and technology understand equally.",
      "TODO-REVISAR": true
     }
    },
@@ -322,8 +322,8 @@
      "TODO-REVISAR": true
     },
     "text": {
-     "es": "Conceptualizar la solución.",
-     "en": "Conceptualize the solution.",
+     "es": "Decido qué se va a construir, para quién y cómo debe sentirse al usarlo. Una idea clara cabe en una frase y guía todo lo demás.",
+     "en": "I decide what will be built, for whom and how it should feel to use. A clear idea fits in one sentence and guides everything else.",
      "TODO-REVISAR": true
     }
    },
@@ -334,8 +334,8 @@
      "TODO-REVISAR": true
     },
     "text": {
-     "es": "Decidir cómo construirla y coordinar los recursos.",
-     "en": "Decide how to build it and coordinate the resources.",
+     "es": "Elijo las herramientas y reparto el trabajo entre diseño, desarrollo, contenido y sonido, con equipos o con IA según lo que pida cada pieza.",
+     "en": "I choose the tools and divide the work among design, development, content and sound, with teams or with AI depending on what each piece calls for.",
      "TODO-REVISAR": true
     }
    },
@@ -346,8 +346,8 @@
      "TODO-REVISAR": true
     },
     "text": {
-     "es": "Dirigir la producción.",
-     "en": "Direct the production.",
+     "es": "Reviso cada pieza con ojo de productor: qué se queda, qué se ajusta, qué se rehace. La calidad se decide en esas rondas.",
+     "en": "I review each piece with a producer's eye: what stays, what gets adjusted, what gets redone. Quality is decided in those rounds.",
      "TODO-REVISAR": true
     }
    },
@@ -358,8 +358,8 @@
      "TODO-REVISAR": true
     },
     "text": {
-     "es": "Entregar algo funcionando para que las personas lo usen.",
-     "en": "Deliver something that works so people can use it.",
+     "es": "Publico algo que funciona y lo pongo en manos de las personas. Lo que hacen con ello orienta el siguiente ajuste.",
+     "en": "I publish something that works and put it in people's hands. What they do with it guides the next adjustment.",
      "TODO-REVISAR": true
     }
    }
