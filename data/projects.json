@@ -165,6 +165,24 @@
       "en": "Equilibrio Elemental, a Sentido EME product",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/sentido-eme-04.jpg",
+     "small": "img/casos/sentido-eme-04-640.jpg",
+     "w": 1868,
+     "h": 898,
+     "size": "half",
+     "alt": {
+      "es": "Pantalla de inicio de la Lectura de Bienestar EME, con el gráfico de los cinco pilares y el botón para empezar",
+      "en": "Start screen of the EME Wellbeing Reading, with the five-pillar chart and the button to begin",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Lectura de Bienestar EME",
+      "en": "EME Wellbeing Reading",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
