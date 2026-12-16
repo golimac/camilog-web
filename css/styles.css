@@ -376,3 +376,11 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 
 .media.fifth img{aspect-ratio:4/5;object-fit:cover}
 @media (max-width:899px){.media.fifth{grid-column:span 1}}
+
+/* videos de YouTube: se carga el reproductor al hacer clic */
+.media.yt .yt-btn{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:var(--ink);cursor:pointer;overflow:hidden}
+.media.yt .yt-btn img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .6s var(--ease),opacity .3s}
+.media.yt .yt-btn:hover img{transform:scale(1.03);opacity:.85}
+.media.yt .yt-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:18px;padding-left:3px}
+.media.yt .yt-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.media.yt iframe{width:100%;aspect-ratio:16/9;border:0;background:var(--ink)}

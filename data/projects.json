@@ -639,6 +639,66 @@
       "en": "OQ2 spaces and experiences",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "youtube",
+     "id": "hPRGr2vcF1k",
+     "size": "half",
+     "caption": {
+      "es": "OQ2 Reel",
+      "en": "OQ2 Reel",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "PSrXgAZjbxs",
+     "size": "half",
+     "caption": {
+      "es": "El Tesoro Parque Comercial",
+      "en": "El Tesoro Parque Comercial",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "SnHEMEMFRoE",
+     "size": "half",
+     "caption": {
+      "es": "Ferias y Recorridos Virtuales",
+      "en": "Virtual Fairs and Tours",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "MZtDehpfG34",
+     "size": "half",
+     "caption": {
+      "es": "Alcaldía de Medellín (Secretaría de Movilidad)",
+      "en": "Alcaldía de Medellín (Mobility Secretariat)",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "XYXL3T6p5jw",
+     "size": "half",
+     "caption": {
+      "es": "Centro Comercial Viva Envigado",
+      "en": "Viva Envigado Shopping Center",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "HmukbRSL2O8",
+     "size": "half",
+     "caption": {
+      "es": "Alcaldía de Bello",
+      "en": "Alcaldía de Bello",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {

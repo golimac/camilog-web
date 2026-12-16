@@ -497,6 +497,7 @@ function renderCase(id) {
     const alt = esc(pick(m.alt)); const cap = m.caption ? `<figcaption class="mono">${esc(pick(m.caption))}</figcaption>` : '';
     if (m.type === 'heading') return `<h3 class="media-heading mono">${esc(pick(m.caption))}</h3>`;
     if (m.type === 'audio') return `<figure class="media audio${m.size === 'half' ? ' half' : ''}"><audio controls preload="none" src="${esc(m.src)}" aria-label="${alt}"></audio><figcaption class="mono">${esc(pick(m.caption))}</figcaption></figure>`;
+    if (m.type === 'youtube') return `<figure class="media yt${m.size === 'half' ? ' half' : ''}"><button type="button" class="yt-btn" data-yt="${esc(m.id)}" aria-label="${esc(T('music.play'))}: ${esc(pick(m.caption))}"><img src="https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="yt-play" aria-hidden="true">▶</span></button><figcaption class="mono">${esc(pick(m.caption))}</figcaption></figure>`;
     if (m.type === 'note') return `<p class="media-note mono">${esc(pick(m.caption))}</p>`;
     let el = '';
     if (m.type === 'video') el = `<video controls playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ''} ${m.alt ? `aria-label="${alt}"` : ''}><source src="${esc(m.src)}"></video>`;
@@ -519,6 +520,13 @@ function renderCase(id) {
       <button type="button" class="next" data-go="${next.id}"><span class="mono">${esc(T('ui.next'))} →</span><span>${esc(fullName(next))}</span></button>
     </div>`;
   bindTracks($('#caseInner'));
+  $$('.yt-btn', $('#caseInner')).forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+    b.replaceWith(f);
+    f.focus();
+  }));
   $('#caseClose').onclick = () => closeCase();
   $$('[data-go]', $('#caseInner')).forEach((b) => (b.onclick = () => {
     history.replaceState({ case: b.dataset.go }, '', '#proyectos/' + b.dataset.go);
