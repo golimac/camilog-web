@@ -290,8 +290,10 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
   .case-top{grid-area:top;position:sticky;top:0;background:var(--bg);padding:16px 0;margin:0 0 24px;z-index:2}
   .case-head{grid-area:head;align-self:start}
   .case-fields{grid-area:fields}
-  .case-gallery{grid-area:gallery;margin:72px 0 0;grid-template-columns:repeat(2,1fr);gap:var(--pad) 16px}
-  .media:not(.half){grid-column:1/-1}
+  .case-gallery{grid-area:gallery;margin:72px 0 0;grid-template-columns:repeat(4,1fr);gap:var(--pad) 16px}
+  .media{grid-column:1/-1}
+  .media.half{grid-column:span 2}
+  .media.quarter{grid-column:span 1}
   .case-pager{grid-area:pager;margin-top:72px}
   .field{grid-template-columns:200px 1fr;gap:24px}
   /* miniatura que sigue al cursor */
@@ -334,3 +336,6 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 .case-tagline + .case-role{margin-top:0}
 .field li strong{font-weight:600}
 .case-tagline{margin-bottom:36px}
+
+.media.quarter img{aspect-ratio:1/1;object-fit:cover}
+@media (max-width:899px){.case-gallery{grid-template-columns:repeat(2,1fr)}.media{grid-column:1/-1}.media.quarter{grid-column:span 1}}

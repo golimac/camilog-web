@@ -183,6 +183,78 @@
       "en": "EME Wellbeing Reading",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/equilibrio-optimismo.jpg",
+     "small": "img/casos/equilibrio-optimismo-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Un niño sonriente con alas de cartón y gorro de aviador, en una ladera verde",
+      "en": "A smiling boy with cardboard wings and an aviator cap on a green hillside",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Optimismo",
+      "en": "Optimism",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/equilibrio-calidez.jpg",
+     "small": "img/casos/equilibrio-calidez-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Una abuela riendo, abrazada por tres niños, en un corredor frente al mar",
+      "en": "A grandmother laughing, hugged by three children on a porch by the sea",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Calidez",
+      "en": "Warmth",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/equilibrio-valentia.jpg",
+     "small": "img/casos/equilibrio-valentia-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Una niña habla al micrófono frente a un auditorio lleno",
+      "en": "A girl speaking into a microphone in front of a full auditorium",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Valentía",
+      "en": "Courage",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/equilibrio-paz.jpg",
+     "small": "img/casos/equilibrio-paz-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Una mujer sonríe mirando por la ventana de un bus en un día de lluvia",
+      "en": "A woman smiles looking out of a bus window on a rainy day",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Paz",
+      "en": "Peace",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
