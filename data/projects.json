@@ -536,18 +536,6 @@
    "media": [
     {
      "type": "image",
-     "src": "img/casos/oq2-01.jpg",
-     "small": "img/casos/oq2-01-800.jpg",
-     "w": 1600,
-     "h": 656,
-     "alt": {
-      "es": "OQ2, Imaginas · Creamos: una persona con lentes de realidad virtual frente a una esfera de luz",
-      "en": "OQ2, Imaginas · Creamos: a person wearing virtual reality goggles in front of a sphere of light",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
      "src": "img/casos/oq2-web-vr.jpg",
      "small": "img/casos/oq2-web-vr-640.jpg",
      "w": 1400,
@@ -643,7 +631,7 @@
     {
      "type": "youtube",
      "id": "hPRGr2vcF1k",
-     "size": "half",
+     "size": "third",
      "caption": {
       "es": "OQ2 Reel",
       "en": "OQ2 Reel",
@@ -653,7 +641,7 @@
     {
      "type": "youtube",
      "id": "PSrXgAZjbxs",
-     "size": "half",
+     "size": "third",
      "caption": {
       "es": "El Tesoro Parque Comercial",
       "en": "El Tesoro Parque Comercial",
@@ -663,7 +651,7 @@
     {
      "type": "youtube",
      "id": "SnHEMEMFRoE",
-     "size": "half",
+     "size": "third",
      "caption": {
       "es": "Ferias y Recorridos Virtuales",
       "en": "Virtual Fairs and Tours",
@@ -673,7 +661,7 @@
     {
      "type": "youtube",
      "id": "MZtDehpfG34",
-     "size": "half",
+     "size": "third",
      "caption": {
       "es": "Alcaldía de Medellín (Secretaría de Movilidad)",
       "en": "Alcaldía de Medellín (Mobility Secretariat)",
@@ -683,7 +671,7 @@
     {
      "type": "youtube",
      "id": "XYXL3T6p5jw",
-     "size": "half",
+     "size": "third",
      "caption": {
       "es": "Centro Comercial Viva Envigado",
       "en": "Viva Envigado Shopping Center",
@@ -693,7 +681,7 @@
     {
      "type": "youtube",
      "id": "HmukbRSL2O8",
-     "size": "half",
+     "size": "third",
      "caption": {
       "es": "Alcaldía de Bello",
       "en": "Alcaldía de Bello",

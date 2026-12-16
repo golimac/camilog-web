@@ -497,13 +497,13 @@ function renderCase(id) {
     const alt = esc(pick(m.alt)); const cap = m.caption ? `<figcaption class="mono">${esc(pick(m.caption))}</figcaption>` : '';
     if (m.type === 'heading') return `<h3 class="media-heading mono">${esc(pick(m.caption))}</h3>`;
     if (m.type === 'audio') return `<figure class="media audio${m.size === 'half' ? ' half' : ''}"><audio controls preload="none" src="${esc(m.src)}" aria-label="${alt}"></audio><figcaption class="mono">${esc(pick(m.caption))}</figcaption></figure>`;
-    if (m.type === 'youtube') return `<figure class="media yt${m.size === 'half' ? ' half' : ''}"><button type="button" class="yt-btn" data-yt="${esc(m.id)}" aria-label="${esc(T('music.play'))}: ${esc(pick(m.caption))}"><img src="https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="yt-play" aria-hidden="true">▶</span></button><figcaption class="mono">${esc(pick(m.caption))}</figcaption></figure>`;
+    if (m.type === 'youtube') return `<figure class="media yt${m.size === 'third' ? ' third' : m.size === 'half' ? ' half' : ''}"><button type="button" class="yt-btn" data-yt="${esc(m.id)}" aria-label="${esc(T('music.play'))}: ${esc(pick(m.caption))}"><img src="https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="yt-play" aria-hidden="true">▶</span></button><figcaption class="mono">${esc(pick(m.caption))}</figcaption></figure>`;
     if (m.type === 'note') return `<p class="media-note mono">${esc(pick(m.caption))}</p>`;
     let el = '';
     if (m.type === 'video') el = `<video controls playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ''} ${m.alt ? `aria-label="${alt}"` : ''}><source src="${esc(m.src)}"></video>`;
     else if (m.type === 'embed') el = `<iframe src="${esc(m.src)}" title="${alt}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     else el = `<img src="${esc(m.src)}" ${m.small ? `srcset="${esc(m.small)} ${m.size === 'quarter' || m.size === 'fifth' ? 480 : 640}w, ${esc(m.src)} ${m.size === 'quarter' ? 1000 : m.size === 'fifth' ? 900 : 1600}w" sizes="${m.size === 'quarter' || m.size === 'fifth' ? '(min-width:900px) 18vw, 48vw' : '(min-width:900px) 45vw, 100vw'}"` : ''} alt="${alt}" ${m.w ? `width="${m.w}" height="${m.h}"` : ''} loading="lazy">`;
-    return `<figure class="media ${m.type}${m.size === 'half' ? ' half' : m.size === 'quarter' ? ' quarter' : m.size === 'fifth' ? ' fifth' : ''}">${el}${cap}</figure>`;
+    return `<figure class="media ${m.type}${m.size === 'half' ? ' half' : m.size === 'quarter' ? ' quarter' : m.size === 'fifth' ? ' fifth' : m.size === 'third' ? ' third' : ''}">${el}${cap}</figure>`;
   };
   const gallery = media.length ? `<div class="case-gallery">${media.map(fig).join('')}</div>` : '';
   $('#caseInner').innerHTML = `
