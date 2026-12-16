@@ -778,7 +778,38 @@
     }
    ],
    "links": [],
-   "media": []
+   "media": [
+    {
+     "type": "youtube",
+     "id": "bpFISus7p_o",
+     "size": "third",
+     "caption": {
+      "es": "Marca País Colombia",
+      "en": "Colombia Country Brand",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "CWdJIUJ0vaY",
+     "size": "third",
+     "caption": {
+      "es": "La Respuesta es Colombia",
+      "en": "The Answer is Colombia",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "wl129JJxiiM",
+     "size": "third",
+     "caption": {
+      "es": "Canción Marca País Colombia",
+      "en": "Colombia Country Brand song",
+      "TODO-REVISAR": true
+     }
+    }
+   ]
   },
   {
    "id": "movile",
