@@ -378,13 +378,22 @@ function renderFooter() {
 }
 
 /* ---------- barra inferior y menú en arco (móvil) ---------- */
+/* íconos de línea fina para la barra inferior móvil (sin texto visible) */
+const TAB_ICON = {
+  home: '<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 9.6V19.5h11.6V9.6"/><path d="M10 19.5v-5h4v5"/>',
+  projects: '<path d="M3.8 7.2a1 1 0 0 1 1-1h4.6l2 2.3h7.8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4.8a1 1 0 0 1-1-1z"/>',
+  music: '<path d="M9.2 17V6.2l9.6-2v10.6"/><circle cx="7" cy="17.2" r="2.2"/><circle cx="16.6" cy="15" r="2.2"/><path d="M9.2 9.4l9.6-2"/>',
+  contact: '<rect x="3.5" y="5.5" width="17" height="13" rx="1.6"/><path d="m4.2 7.2 7.8 5.8 7.8-5.8"/>',
+  menu: '<path d="M4.5 8.5h15"/><path d="M9.5 15.5h10"/>'
+};
 function renderTabbar() {
   const tabs = [
     { id: 'inicio', key: 'home' }, { id: 'proyectos', key: 'projects' },
     { id: 'musica', key: 'music' }, { id: 'contacto', key: 'contact' }
   ];
-  $('#tabbar').innerHTML = tabs.map((t) => `<a class="tab" href="#${t.id}" data-sec="${t.id}"><span class="n">${num(t.id)}</span><span class="l">${esc(T('nav.' + t.key))}</span></a>`).join('') +
-    `<button class="tab" type="button" id="tabMenu" aria-haspopup="dialog"><span class="n bars" aria-hidden="true"><i></i><i></i></span><span class="l">${esc(T('ui.menu'))}</span></button>`;
+  const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICON[k]}</svg>`;
+  $('#tabbar').innerHTML = tabs.map((t) => `<a class="tab" href="#${t.id}" data-sec="${t.id}" aria-label="${esc(T('nav.' + t.key))}" title="${esc(T('nav.' + t.key))}">${svg(t.key)}</a>`).join('') +
+    `<button class="tab" type="button" id="tabMenu" aria-haspopup="dialog" aria-label="${esc(T('ui.menu'))}" title="${esc(T('ui.menu'))}">${svg('menu')}</button>`;
   $('#tabMenu').addEventListener('click', openMenu);
 }
 
