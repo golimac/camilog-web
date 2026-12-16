@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas del cielo profundo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#cdb98a;--gold-hi:#ead9b8;--gold-lo:rgba(205,185,138,.28);--mute:#8f8aa6;--ink:#f1ebe0;--ivory:#ead9b8;--sub:#b3ab9c;--dim:#7d7668;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#05060b;color:var(--ink);overflow:hidden;
+    font-family:var(--serif);-webkit-font-smoothing:antialiased}
+  .frame{position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;isolation:isolate}
+  #sky{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s ease}
+  #sky.ready{opacity:1}
+  #sky.grab{cursor:grab}#sky.grabbing{cursor:grabbing}
+
+  /* Constelación y eclíptica */
+  #chart{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+  #ecliptic{fill:none;stroke:var(--gold);stroke-opacity:.16;stroke-width:1;stroke-dasharray:1 7;stroke-linecap:round}
+  #figure{transition:opacity .9s ease}
+  #figure line{stroke:var(--gold-hi);stroke-opacity:.34;stroke-width:.8}
+  #figure circle{fill:#f6ecd2}
+  #figure text{font-family:var(--mono);fill:var(--gold);letter-spacing:.2em;font-size:11px;text-transform:uppercase}
+  #figure .eclsel{fill:none;stroke:var(--gold-hi);stroke-opacity:.45;stroke-width:1.2;stroke-linecap:round}
+  #figure .eclTick{stroke:var(--gold);stroke-opacity:.35;stroke-width:1}
+  #figure .eclGlyph{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:11px;letter-spacing:0;fill:var(--gold);fill-opacity:.4;text-transform:none}
+  #figure .bodyGlyph{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:11px;letter-spacing:0;text-transform:none;fill-opacity:.85}
+  #figure .body{pointer-events:auto}
+  #figure .glyph{font-family:"Segoe UI Symbol","Noto Sans Symbols","DejaVu Sans",serif;font-size:13px;letter-spacing:0;fill:var(--gold-hi);fill-opacity:.8}
+
+  .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 55% at 12% 92%,rgba(4,5,10,.82),rgba(4,5,10,.45) 45%,transparent 75%)}
+  .hero{position:absolute;z-index:2;left:5.2%;bottom:9%;max-width:520px;pointer-events:none}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 20px;display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .hero h1{font-weight:400;font-size:clamp(40px,5vw,66px);line-height:1;letter-spacing:-.012em;margin:0 0 22px;text-shadow:0 2px 24px rgba(4,5,12,.6)}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--gold-hi)}
+  .hero .lede{font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:#c9c3d6;margin:0;max-width:24em;text-wrap:balance;text-shadow:0 1px 14px rgba(4,5,12,.7)}
+  .hints{list-style:none;margin:22px 0 0;padding:18px 0 0;max-width:24em;border-top:1px solid rgba(205,185,138,.18);display:grid;gap:7px}
+  .hints li{position:relative;padding-left:18px;font-family:var(--sans);font-size:13px;line-height:1.45;color:#8f8aa6;text-shadow:0 1px 10px rgba(4,5,12,.8)}
+  .hints li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--gold);opacity:.7}
+
+  /* ---------- Panel: carta del cielo ---------- */
+  .panel{position:absolute;z-index:4;width:320px;height:656px;border-radius:14px;user-select:none;-webkit-user-select:none;transform-origin:0 0;
+    background:#0b0a10;color:var(--ink);font-family:var(--sans);box-shadow:0 0 0 1px rgba(240,228,205,.13),0 40px 80px -30px rgba(0,0,0,.85)}
+  .panel .ab{position:absolute}
+  .mono{font-family:var(--mono)}
+  .lab{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap;pointer-events:none}
+  .hr{position:absolute;left:20px;right:20px;height:1px;background:rgba(240,228,205,.08)}
+  .ttl{left:22px;top:14px;font-family:var(--serif);font-style:italic;font-size:22px;pointer-events:none}
+  .grip{position:absolute;left:0;top:0;width:190px;height:48px;cursor:grab;touch-action:none}
+  .grip:active{cursor:grabbing}
+  .stamp{right:46px;top:17px;font-size:11px;color:var(--dim);cursor:pointer;transition:color .3s,background .2s;border:0;background:none;padding:4px 6px;border-radius:6px;display:flex;align-items:center;gap:6px;font-family:var(--mono)}
+  .stamp:hover,.stamp[aria-expanded=true]{background:rgba(240,228,205,.07)}
+  .dpop{position:absolute;right:14px;top:46px;width:240px;padding:12px;background:#17151c;border-radius:10px;z-index:6;box-shadow:0 0 0 1px rgba(240,228,205,.16),0 14px 34px rgba(0,0,0,.55)}
+  .dpop[hidden]{display:none}
+  .dhd{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .drow{display:flex;align-items:center;gap:4px;margin-top:9px;color:var(--dim);font-family:var(--mono)}
+  .drow input{width:36px;height:32px;padding:0;background:rgba(240,228,205,.05);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(240,228,205,.2);color:var(--ivory);font-family:var(--mono);font-size:16px;text-align:center;user-select:text;-webkit-user-select:text}
+  .drow input.y{width:58px}
+  .drow input:focus{outline:none;box-shadow:inset 0 0 0 1px #e6c784}
+  .dgo{margin-left:auto;height:32px;padding:0 13px;border:0;border-radius:6px;background:#e6c784;color:#17140d;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  .dbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+  .dbtns button{height:26px;padding:0;border:0;border-radius:5px;background:transparent;box-shadow:inset 0 0 0 1px rgba(240,228,205,.15);color:var(--sub);font-family:var(--mono);font-size:10px;cursor:pointer}
+  .dbtns button:hover{color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(240,228,205,.35)}
+  .derr{font-family:var(--mono);font-size:10px;color:#e47f95;margin-top:6px}
+  .derr:empty{display:none}
+  .note{left:20px;right:20px;top:331px;height:80px;box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;border-radius:10px;
+    background:rgba(240,228,205,.035);transition:background .25s}
+  .note.ex{background:rgba(240,228,205,.065)}
+  .note .nk{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .note.ex .nk{color:#cdb98a}
+  .note .nt{margin-top:7px;font-family:var(--sans);font-size:11.5px;line-height:1.5;color:#a39b8c;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .realc{font-size:.82em;letter-spacing:.12em;opacity:.62}
+  .tap{cursor:help}
+  .legend{position:absolute;left:20px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);pointer-events:none;display:flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:1.5px;display:block}
+  .stamp:hover{color:var(--sub)}
+  .stamp.away{color:#e6c784}
+  .stamp input{position:absolute;inset:-6px -4px;opacity:0;cursor:pointer;width:auto;font-size:16px}
+  #wheel.traveling{cursor:grabbing}
+  #wheel .sunh{fill:none;stroke:#ead9b8;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;opacity:.22;transition:opacity .35s}
+  #wheel:hover .sunh,#wheel.traveling .sunh{opacity:.6}
+  /* una sola vez: las flechas del Sol se encienden y vuelven a su tono, como un "aquí se agarra" */
+  #wheel.glint .sunh{animation:glint 2.2s ease-in-out both}
+  @keyframes glint{0%{opacity:.22}40%{opacity:.9;filter:drop-shadow(0 0 2.5px rgba(234,217,184,.8))}100%{opacity:.22}}
+  #wheel circle[r="98"]{transition:stroke .35s}
+  #wheel:hover circle[r="98"]{stroke:rgba(240,228,205,.4)}
+  .reset{position:absolute;right:20px;top:17px;width:22px;height:22px;border-radius:6px;border:0;padding:0;cursor:pointer;display:grid;place-items:center;
+    background:transparent;color:var(--sub);box-shadow:0 0 0 1px rgba(240,228,205,.18);transition:opacity .3s,color .3s}
+  .reset:disabled{opacity:.35;cursor:default}
+  .reset:not(:disabled):hover{color:var(--ivory);box-shadow:0 0 0 1px var(--ivory)}
+  #wheel{left:72px;top:60px;width:176px;height:176px;cursor:grab;touch-action:none;outline:none;overflow:visible}
+  .gl{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans",sans-serif;font-style:normal}
+  .switch{position:absolute;right:20px;top:248px;width:28px;height:16px;border-radius:8px;border:0;padding:0;cursor:pointer;background:transparent;box-shadow:0 0 0 1px rgba(240,228,205,.3);transition:background .25s,box-shadow .25s}
+  .switch i{position:absolute;left:3px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--dim);transition:transform .25s,background .25s}
+  .switch[aria-checked=true]{box-shadow:0 0 0 1px var(--ivory);background:rgba(234,217,184,.14)}
+  .switch[aria-checked=true] i{transform:translateX(12px);background:var(--ivory)}
+  .sun{left:0;right:0;top:250px;text-align:center;font-family:var(--serif);font-size:22px;line-height:1.1;white-space:nowrap}
+  .sun em{color:#d8c49a}
+  .sun .gl{font-size:15px;color:#d8c49a;letter-spacing:.15em;margin-left:8px}
+  .info{left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;white-space:nowrap}
+  .info b{font-weight:400;color:#d2c9b6}
+  .moonrow{left:0;right:0;top:301px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .moonrow svg{flex:none}
+  #rings{left:20px;top:424px;width:280px;height:70px}
+  .ring{position:absolute;top:0;width:93px;height:70px;cursor:ns-resize;touch-action:none;outline:none}
+  .stage{position:absolute;top:510px;text-align:center;font-family:var(--sans);font-size:11px;color:var(--mute);white-space:nowrap;pointer-events:none}
+  .spec{position:absolute;left:22px;top:556px;width:276px;height:14px;cursor:pointer;touch-action:none}
+  .spec .bar{position:absolute;left:0;right:0;top:6px;height:2.5px;border-radius:2px;opacity:.85;pointer-events:none}
+  .th{position:absolute;top:4.25px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#0b0a10;box-shadow:0 0 0 1.5px var(--c,#fff);cursor:ew-resize;outline:none;touch-action:none}
+  .th::before{content:"";position:absolute;inset:-9px}
+  .thl{position:absolute;top:16px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;white-space:nowrap;pointer-events:none}
+  .fader{position:absolute;height:20px;cursor:ew-resize;touch-action:none;outline:none}
+  .fader .t{position:absolute;left:0;right:0;top:10px;height:1px;background:rgba(240,228,205,.15)}
+  .fader .f{position:absolute;left:0;top:10px;height:1px;background:var(--ivory)}
+  .fader .k{position:absolute;top:5.5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#0b0a10;box-shadow:0 0 0 1.5px var(--ivory)}
+  .val{position:absolute;width:40px;text-align:right;font-family:var(--mono);font-size:10px;color:var(--ink)}
+  /* foco solo con teclado: un realce discreto en el propio control, sin cajas */
+  #wheel:focus,.ring:focus,.fader:focus,.th:focus{outline:none}
+  #wheel:focus-visible circle[r="98"]{stroke:rgba(234,217,184,.7)}
+  .ring:focus-visible path:first-of-type{stroke:rgba(234,217,184,.4)}
+  .fader:focus-visible .t{background:rgba(234,217,184,.45)}
+  .th:focus-visible{box-shadow:0 0 0 1.5px var(--c,#fff),0 0 0 4px rgba(234,217,184,.25)}
+  .panel button:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}
+  .nogl{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:16px;color:var(--mute);z-index:5}
+  .sheet{display:none}
+  @media (max-width:760px){
+    .hero{left:20px;right:20px;top:auto;bottom:88px;transition:opacity .35s}.hero h1{font-size:38px;margin-bottom:12px}.hero .lede{font-size:15px}.hints{display:none}
+    .eyebrow{font-size:10.5px;letter-spacing:.22em;white-space:nowrap;margin-bottom:10px}
+    .shade{background:linear-gradient(to top,rgba(4,5,10,.86) 0%,rgba(4,5,10,.55) 32%,transparent 55%)}
+    /* el panel se convierte en una hoja que sube desde abajo */
+    .sheet{display:flex;align-items:center;gap:9px;position:absolute;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);height:44px;padding:0 22px;border-radius:22px;border:0;cursor:pointer;
+      font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);
+      background:#0b0a10;box-shadow:0 0 0 1px rgba(240,228,205,.22),0 14px 30px -12px rgba(0,0,0,.9)}
+    .sheet svg{transition:transform .4s}
+    .open .sheet svg{transform:rotate(45deg)}
+    .panel{transition:opacity .35s,translate .35s cubic-bezier(.2,.8,.2,1)}
+    .frame:not(.open) .panel{opacity:0;translate:0 40px;pointer-events:none}
+    .open .hero{opacity:0}
+    .grip{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <canvas id="sky"></canvas>
+  <svg id="chart" aria-hidden="true"><path id="ecliptic"/><g id="figure"></g></svg>
+
+  <div class="shade"></div>
+  <div class="hero">
+    <p class="eyebrow" id="eyebrow">Observatorio</p>
+    <h1>Atlas del cielo <em>profundo</em></h1>
+    <p class="lede">Nebulosas de emisión, una galaxia espiral y la Vía Láctea, dibujadas en tiempo real.</p>
+    <ul class="hints">
+      <li>Arrastra la galaxia o la estrella de la nebulosa por el cielo</li>
+      <li>Elige un signo en la carta para ver su constelación</li>
+      <li>Gira la rueda para viajar en el tiempo</li>
+    </ul>
+  </div>
+
+  <button class="sheet" id="sheet" aria-expanded="false" aria-controls="panel"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg><span>Instrumentos</span></button>
+  <div class="panel" id="panel" role="group" aria-label="Controles del cielo profundo">
+    <div class="grip" id="grip" title="Arrastra el panel"></div>
+    <div class="ab ttl">Carta del cielo</div>
+    <button class="ab mono stamp" id="stampBtn" aria-haspopup="dialog" aria-expanded="false" title="Ir a una fecha"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="stamp"></span></button>
+    <div class="dpop" id="dpop" role="dialog" aria-label="Viajar a una fecha" hidden>
+      <div class="dhd">Viajar a una fecha</div>
+      <div class="drow"><input id="dD" inputmode="numeric" maxlength="2" placeholder="dd" aria-label="Día"><span>.</span><input id="dM" inputmode="numeric" maxlength="2" placeholder="mm" aria-label="Mes"><span>.</span><input id="dY" class="y" inputmode="numeric" maxlength="4" placeholder="aaaa" aria-label="Año"><button class="dgo" id="dGo">Ir</button></div>
+      <div class="dbtns"><button data-m="-12">−1 año</button><button data-m="-1">−1 mes</button><button data-m="1">+1 mes</button><button data-m="12">+1 año</button></div>
+      <div class="derr" id="dErr" aria-live="polite"></div>
+    </div>
+    <button class="reset" id="reset" aria-label="Restablecer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V9h4.5"/></svg></button>
+    <div class="hr" style="top:50px"></div>
+
+    <svg class="ab" id="wheel" viewBox="-104 -104 208 208" tabindex="0" role="slider" aria-label="Zodiaco. Toca un signo para elegirlo; gira la rueda para viajar en el tiempo"></svg>
+    <div class="ab sun tap" id="rTitle" aria-live="polite"></div>
+    <div class="ab info tap" id="rInfo" style="top:279px;color:var(--dim)"></div>
+    <div class="ab info tap moonrow" id="rMoon" style="color:var(--sub)"></div>
+    <div class="ab note" id="rNote" aria-live="polite"><div class="nk"></div><div class="nt"></div></div>
+    <div class="hr" style="top:423px"></div>
+
+    <div class="ab" id="rings">
+      <div class="ring" id="kNeb" style="left:0" tabindex="0" role="slider" aria-label="Nebulosa"><svg width="93" height="70"></svg></div>
+      <div class="ring" id="kGal" style="left:93px" tabindex="0" role="slider" aria-label="Estilo, de Hubble a Webb"><svg width="93" height="70"></svg></div>
+      <div class="ring" id="kTex" style="left:186px" tabindex="0" role="slider" aria-label="Exposición, de a simple vista a larga exposición"><svg width="93" height="70"></svg></div>
+    </div>
+    <div class="lab" style="left:20px;width:93px;top:494px;text-align:center">Nebulosa</div>
+    <div class="stage" id="stage-nebula" style="left:20px;width:93px"></div>
+    <div class="lab" style="left:113px;width:93px;top:494px;text-align:center">Estilo</div>
+    <div class="stage" id="stage-style" style="left:113px;width:93px"></div>
+    <div class="lab" style="left:206px;width:93px;top:494px;text-align:center">Exposición</div>
+    <div class="stage" id="stage-texture" style="left:206px;width:93px"></div>
+    <div class="hr" style="top:530px"></div>
+
+    <div class="lab" style="left:22px;top:541px">Emisión</div>
+    <div class="ab mono" style="right:22px;top:541px;font-size:10px;color:var(--dim)">λ nm</div>
+    <div class="spec" id="spec"><div class="bar" id="specBar"></div>
+      <div class="th" id="thA" tabindex="0" role="slider" aria-label="Primer gas de emisión"></div>
+      <div class="th" id="thB" tabindex="0" role="slider" aria-label="Segundo gas de emisión"></div>
+      <span class="thl" id="lA"></span><span class="thl" id="lB"></span></div>
+    <div class="hr" style="top:594px"></div>
+
+    <div class="lab" style="left:22px;top:606px">Estrellas</div><div class="val" id="vStars" style="left:66px;top:625px"></div>
+    <div class="fader" id="fStars" style="left:22px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Estrellas"><i class="t"></i><i class="f"></i><i class="k"></i></div>
+    <div class="lab" style="left:118px;top:606px">Deriva</div><div class="val" id="vDrift" style="left:162px;top:625px"></div>
+    <div class="fader" id="fDrift" style="left:118px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Deriva"><i class="t"></i><i class="f"></i><i class="k"></i></div>
+    <div class="lab" style="left:214px;top:606px">Meteoros</div><div class="val" id="vMet" style="left:258px;top:625px"></div>
+    <div class="fader" id="fMet" style="left:214px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Meteoros"><i class="t"></i><i class="f"></i><i class="k"></i></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Estado
+   ===================================================================== */
+const SIGNS=[
+  ['Aries','♈','21 mar – 19 abr','Fuego','Marte'],['Tauro','♉','20 abr – 20 may','Tierra','Venus'],
+  ['Géminis','♊','21 may – 20 jun','Aire','Mercurio'],['Cáncer','♋','21 jun – 22 jul','Agua','Luna'],
+  ['Leo','♌','23 jul – 22 ago','Fuego','Sol'],['Virgo','♍','23 ago – 22 sep','Tierra','Mercurio'],
+  ['Libra','♎','23 sep – 22 oct','Aire','Venus'],['Escorpio','♏','23 oct – 21 nov','Agua','Plutón'],
+  ['Sagitario','♐','22 nov – 21 dic','Fuego','Júpiter'],['Capricornio','♑','22 dic – 19 ene','Tierra','Saturno'],
+  ['Acuario','♒','20 ene – 18 feb','Aire','Urano'],['Piscis','♓','19 feb – 20 mar','Agua','Neptuno']];
+const VS16='︎';
+function todaysSign(d=new Date()){const m=d.getMonth()+1,day=d.getDate();
+  const starts=[[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22],[1,20],[2,19]];
+  let best=9;for(let i=0;i<12;i++){const[sm,sd]=starts[i],[nm,nd]=starts[(i+1)%12];
+    const v=m*100+day,a=sm*100+sd,b=nm*100+nd;if(a<b?(v>=a&&v<b):(v>=a||v<b)){best=i;break;}}return best;}
+
+// Figuras estilizadas de las 12 constelaciones (coordenadas 0–1, brillo relativo)
+const FIG=[
+  {s:[[.05,.72,.6],[.55,.38,1],[.78,.3,.8],[.86,.42,.5]],l:[[0,1],[1,2],[2,3]]},
+  {s:[[.54,.56,1],[.44,.47,.6],[.38,.56,.6],[.46,.64,.55],[.06,.16,.85],[.12,.82,.6],[.7,.44,.45],[.9,.3,.7]],l:[[2,1],[1,4],[2,3],[3,0],[0,5],[2,6],[6,7]]},
+  {s:[[.2,.1,.9],[.42,.08,1],[.22,.36,.5],[.44,.38,.55],[.24,.62,.5],[.52,.62,.55],[.16,.9,.6],[.64,.9,.7]],l:[[0,2],[2,4],[4,6],[1,3],[3,5],[5,7],[2,3]]},
+  {s:[[.5,.5,.6],[.48,.14,.55],[.56,.64,.5],[.22,.86,.6],[.8,.84,.55]],l:[[1,0],[0,2],[2,3],[2,4]]},
+  {s:[[.76,.76,1],[.72,.55,.8],[.78,.38,.6],[.7,.22,.6],[.58,.2,.5],[.55,.33,.5],[.4,.44,.6],[.1,.5,.85],[.36,.62,.6]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,0]]},
+  {s:[[.6,.86,1],[.5,.58,.6],[.35,.45,.6],[.14,.3,.5],[.7,.45,.55],[.86,.25,.6],[.4,.18,.5]],l:[[0,1],[1,2],[2,3],[1,4],[4,5],[2,6]]},
+  {s:[[.5,.12,.8],[.28,.42,.9],[.72,.46,.6],[.24,.82,.5],[.78,.86,.5]],l:[[0,1],[0,2],[1,2],[1,3],[2,4]]},
+  {s:[[.1,.1,.6],[.17,.03,.55],[.21,.22,.7],[.32,.35,1],[.4,.5,.6],[.45,.68,.6],[.55,.82,.6],[.7,.9,.6],[.83,.82,.65],[.87,.68,.8],[.79,.62,.5],[.08,.24,.5]],
+   l:[[2,0],[2,1],[2,11],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]]},
+  {s:[[.3,.45,.8],[.5,.4,.75],[.62,.56,.7],[.5,.72,.8],[.3,.72,.6],[.44,.24,.55],[.76,.44,.5],[.82,.64,.55],[.12,.42,.6]],l:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,5],[5,1],[2,6],[6,7],[7,3],[0,8]]},
+  {s:[[.1,.24,.75],[.24,.46,.6],[.5,.76,.6],[.64,.7,.55],[.86,.46,.6],[.92,.3,.8],[.7,.36,.5],[.4,.34,.5]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]},
+  {s:[[.08,.2,.6],[.3,.3,.8],[.46,.24,.8],[.6,.14,.55],[.55,.42,.6],[.4,.55,.5],[.62,.66,.55],[.5,.86,.6],[.78,.8,.5]],l:[[0,1],[1,2],[2,3],[2,4],[4,5],[5,6],[6,7],[6,8]]},
+  {s:[[.62,.88,.8],[.74,.55,.5],[.84,.24,.55],[.8,.1,.5],[.9,.04,.5],[.96,.15,.5],[.36,.72,.5],[.18,.58,.55],[.06,.48,.5],[.12,.38,.5],[.22,.44,.5]],
+   l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2],[0,6],[6,7],[7,8],[8,9],[9,10],[10,7]]}];
+
+/* Efemérides aproximadas (elementos orbitales medios, método de P. Schlyter).
+   Precisión de ~1° para los planetas y algo menos para la Luna: suficiente para una carta visual. */
+const RAD=Math.PI/180,norm=a=>((a%360)+360)%360;
+function kepler(M,e){let E=M+e*Math.sin(M)*(1+e*Math.cos(M));for(let i=0;i<6;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return E;}
+const ORB={ // N, i, w, a, e, M: [valor base, variación diaria]
+  mercury:[[48.3313,3.24587e-5],[7.0047,5e-8],[29.1241,1.01444e-5],[.387098,0],[.205635,5.59e-10],[168.6562,4.0923344368]],
+  venus:[[76.6799,2.4659e-5],[3.3946,2.75e-8],[54.891,1.38374e-5],[.72333,0],[.006773,-1.302e-9],[48.0052,1.6021302244]],
+  mars:[[49.5574,2.11081e-5],[1.8497,-1.78e-8],[286.5016,2.92961e-5],[1.523688,0],[.093405,2.516e-9],[18.6021,.5240207766]],
+  jupiter:[[100.4542,2.76854e-5],[1.303,-1.557e-7],[273.8777,1.64505e-5],[5.20256,0],[.048498,4.469e-9],[19.895,.0830853001]],
+  saturn:[[113.6634,2.3898e-5],[2.4886,-1.081e-7],[339.3939,2.97661e-5],[9.55475,0],[.055546,-9.499e-9],[316.967,.0334442282]]};
+function sky(date){
+  const d=date/864e5+2440587.5-2451543.5;            // días desde 2000 ene 0.0
+  const ws=282.9404+4.70935e-5*d,es=.016709-1.151e-9*d,Ms=norm(356.047+.9856002585*d)*RAD;
+  const Es=kepler(Ms,es),xv=Math.cos(Es)-es,yv=Math.sqrt(1-es*es)*Math.sin(Es);
+  const sun=norm(Math.atan2(yv,xv)/RAD+ws),rs=Math.hypot(xv,yv),xe=-rs*Math.cos(sun*RAD),ye=-rs*Math.sin(sun*RAD);
+  const out={sun};
+  for(const k in ORB){const[N,i,w,a,e,M]=ORB[k].map(([b,r])=>b+r*d);
+    const E=kepler(norm(M)*RAD,e),x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E),u=Math.atan2(y,x)+w*RAD,r=Math.hypot(x,y),n=N*RAD,ci=Math.cos(i*RAD);
+    const xh=r*(Math.cos(n)*Math.cos(u)-Math.sin(n)*Math.sin(u)*ci),yh=r*(Math.sin(n)*Math.cos(u)+Math.cos(n)*Math.sin(u)*ci);
+    out[k]=norm(Math.atan2(yh-ye,xh-xe)/RAD);}
+  const t=d-1.5,L=218.316+13.176396*t,Mm=(134.963+13.064993*t)*RAD,D=(297.850+12.190749*t)*RAD,F=(93.272+13.229350*t)*RAD;
+  out.moon=norm(L+6.289*Math.sin(Mm)+1.274*Math.sin(2*D-Mm)+.658*Math.sin(2*D)+.214*Math.sin(2*Mm)-.186*Math.sin(Ms)-.114*Math.sin(2*F)
+    +.059*Math.sin(2*D-2*Mm)+.057*Math.sin(2*D-Mm-Ms)+.053*Math.sin(2*D+Mm));
+  const el=norm(out.moon-sun);out.illum=(1-Math.cos(el*RAD))/2;out.waxing=el<180;
+  return out;}
+function phaseName(e){const f=e.illum,w=e.waxing;
+  return f<.03?'Luna nueva':f>.97?'Luna llena':Math.abs(f-.5)<.06?(w?'Cuarto creciente':'Cuarto menguante'):f<.5?(w?'Creciente':'Menguante'):(w?'Gibosa creciente':'Gibosa menguante');}
+
+const KEY='cosmos:state:v9';
+// En pantallas estrechas el cielo visible está arriba: posiciones propias mientras no se arrastren
+const MOBILE_POS={nebX:.56,nebY:.27,galX:.2,galY:.09};
+const DEFAULTS={nebula:.5,style:0,hueA:VNM(455),hueB:VNM(656),texture:.75,sign:Math.floor(sky(new Date()).sun/30),stars:.6,drift:.55,meteors:.3,lines:true,galX:.12,galY:.17,nebX:.33,nebY:.45,panelX:null,panelY:null};
+const S={...DEFAULTS,...(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}})()};
+for(const k of['nebula','style','hueA','hueB','texture','stars','drift','galX','galY','nebX','nebY']){const v=Number(S[k]);S[k]=Number.isFinite(v)?Math.min(1,Math.max(0,v)):DEFAULTS[k];}
+S.sign=((Math.round(Number(S.sign))||0)%12+12)%12;S.lines=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+// Espectro de emisión sobre un eje real de longitud de onda: 400, 450, … 700 nm
+const SPECTRUM=['#9b5cff','#4f7dff','#2fd1c5','#8fdc7a','#e9c46a','#ff5a6e','#e0479e'];
+function NM(v){return 400+300*v;} function VNM(nm){return (nm-400)/300;}
+const EMISSION=[[486,'Hβ'],[501,'OIII'],[589,'Na'],[656,'Hα'],[672,'SII']];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const SP=SPECTRUM.map(hex);
+function spectrumAt(h){const f=Math.min(1,Math.max(0,h))*6,i=Math.min(5,Math.floor(f)),k=f-i,s=k*k*(3-2*k);return SP[i].map((v,j)=>v+(SP[i+1][j]-v)*s);}
+const css=(c,a=1)=>`rgba(${c.map(v=>Math.round(v*255)).join(',')},${a})`;
+
+/* =====================================================================
+   Shaders
+   ===================================================================== */
+const VS=`#version 300 es
+in vec2 aPos; void main(){ gl_Position=vec4(aPos,0.,1.); }`;
+
+// Ruido 3D horneado: r Perlin-Worley · g celular · b/a Perlin suave
+const NOISE_FS=`#version 300 es
+precision highp float;
+uniform float uZ,uN; out vec4 o;
+vec3 hash3(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }
+float cellular(vec3 p,float n){ vec3 q=p*n,i=floor(q),f=fract(q); float d=9.;
+  for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){ vec3 c=vec3(x,y,z),r=c+hash3(mod(i+c,n)+17.3)-f; d=min(d,dot(r,r)); }
+  return 1.-clamp(sqrt(d),0.,1.); }
+float gdot(vec3 i,vec3 f,vec3 c,float n){ return dot(normalize(hash3(mod(i+c,n))*2.-1.),f-c); }
+float gradient(vec3 p,float n){ vec3 q=p*n,i=floor(q),f=fract(q),u=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(mix(gdot(i,f,vec3(0,0,0),n),gdot(i,f,vec3(1,0,0),n),u.x),mix(gdot(i,f,vec3(0,1,0),n),gdot(i,f,vec3(1,1,0),n),u.x),u.y),
+             mix(mix(gdot(i,f,vec3(0,0,1),n),gdot(i,f,vec3(1,0,1),n),u.x),mix(gdot(i,f,vec3(0,1,1),n),gdot(i,f,vec3(1,1,1),n),u.x),u.y),u.z); }
+float gfbm(vec3 p,float n,int oct){ float s=0.,a=.5,w=0.; for(int k=0;k<6;k++){ if(k>=oct)break; s+=a*gradient(p,n); w+=a; a*=.5; n*=2.; } return s/w*.5+.5; }
+float cfbm(vec3 p,float n){ return cellular(p,n)*.625+cellular(p,n*2.)*.25+cellular(p,n*4.)*.125; }
+void main(){
+  vec3 p=vec3(gl_FragCoord.xy/uN,(uZ+.5)/uN);
+  float g=clamp((gfbm(p,4.,5)-.5)*1.6+.5,0.,1.), w=cfbm(p,4.);
+  float pw=clamp((g-(w-1.))/(2.-w),0.,1.); pw=clamp((pw-.35)/.65,0.,1.);
+  o=clamp(vec4((pw-.5)*2.2,(cfbm(p,6.)-.45)*1.8,(gfbm(p+.37,4.,5)-.5)*3.,(gfbm(p+.71,3.,4)-.5)*3.)+.5,0.,1.);
+}`;
+
+const COMMON=`#version 300 es
+precision highp float; precision highp sampler3D;
+uniform highp vec2 uRes,uFrame; uniform highp float uTime,uT; uniform sampler3D uNoise; uniform vec2 uPar,uTL,uJolt; uniform float uStreak;
+out vec4 frag;
+highp vec2 cssPx(){ return vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*(uFrame/uRes); }
+highp float unitPx(){ return max(max(uFrame.x,uFrame.y)*.9,600.); }
+float N(vec3 p,int c){ vec4 v=texture(uNoise,p); return c==0?v.r:c==1?v.g:c==2?v.b:v.a; }
+// Banda de la Vía Láctea: diagonal suave que serpentea
+float band(highp vec2 p){ highp vec2 w=p/unitPx(); float d=dot(w-vec2(.35,.55)*uFrame/unitPx(),normalize(vec2(.42,1.)));
+  d+=(texture(uNoise,vec3(w*.4,.13)).b-.5)*.22; return exp(-d*d*26.); }
+`;
+
+// Pasada 1 (media resolución): nebulosa + galaxia + brillo de la Vía Láctea. rgb = emisión/2, a = transmitancia del polvo
+const NEB_FS=COMMON+`
+uniform vec3 uPal[7]; uniform float uNeb,uTex,uHueA,uHueB,uGal,uSty; uniform highp vec2 uNebPos; uniform highp vec2 uGalPos; uniform float uGalRot,uGalTilt;
+vec3 pal(float h){ float f=clamp(h,0.,1.)*6.; int i=min(5,int(floor(f))); float k=smoothstep(0.,1.,f-float(i)); return mix(uPal[i],uPal[i+1],k); }
+vec4 galaxy(highp vec2 p){
+  if(uGal<=.001) return vec4(0.);
+  float size=mix(.14,.42,uGal)*min(uFrame.x,uFrame.y)*1.25;
+  highp vec2 d=(p-uGalPos*uFrame)/size;
+  float c=cos(uGalRot),s=sin(uGalRot); d=vec2(c*d.x-s*d.y,s*d.x+c*d.y); d.y/=uGalTilt;
+  float r=length(d); if(r>1.6) return vec4(0.);
+  float th=atan(d.y,d.x);
+  float spin=th-log(r+.06)*2.6+uT*.012;
+  float n=texture(uNoise,vec3(d*.9+.5,.31)).b, n2=texture(uNoise,vec3(d*2.6+.2,.57)).r;
+  float arms=pow(.5+.5*cos(2.*spin+(n-.5)*1.6),2.6);
+  float disc=exp(-r*3.)*(1.-smoothstep(.9,1.5,r));
+  float core=exp(-r*r*70.)*1.5+exp(-r*11.)*.55;
+  float hii=pow(n2,7.)*arms*disc*6.;
+  float lane=pow(.5+.5*cos(2.*(spin+.42)+(n-.5)*2.),8.)*exp(-r*2.4)*smoothstep(.04,.18,r);
+  vec3 col=vec3(1.,.86,.66)*core+mix(vec3(.62,.72,1.),vec3(.95,.9,1.),n)*arms*disc*(.55+.6*n2)+pal(uHueA)*hii*.5+vec3(.75,.78,1.)*disc*.18;
+  float b=smoothstep(0.,.3,uGal)*mix(.7,1.35,uGal);
+  return vec4(col*b*(1.-lane*.65),lane*.55*b);
+}
+// ---------------------------------------------------------------------------------
+// Ciclo de vida de la nebulosa, controlado por uNeb (0 → 1):
+//   0    nube molecular: polvo oscuro que tapa las estrellas
+//   .25  protoestrellas: se encienden una a una dentro del polvo
+//   .5   región HII: el gas ionizado brilla con los dos colores de emisión
+//   .75  vientos estelares: la cavidad crece y los pilares se erosionan
+//   1    cúmulo abierto: el gas se dispersa y queda polvo azul de reflexión
+// ---------------------------------------------------------------------------------
+uniform vec4 uProto[8];   // estrellas jóvenes: x, y (px CSS), brillo 0–1, tamaño
+float NR(){ return .5*min(uFrame.x,uFrame.y); }
+float pillars(vec2 dir,float r,float z,float er){
+  float n=N(vec3(dir*.42+vec2(.13,.71),r*.5+z),0);
+  float n2=N(vec3(dir*1.1+vec2(.4,.2),r*1.3+z+.3),2);
+  float col=smoothstep(.6+er*.14,.76+er*.14,n*.7+n2*.4);
+  return col*smoothstep(.28,.48,r)*(1.-smoothstep(.78,1.05,r));
+}
+float dustField(vec2 ww,float z){ return smoothstep(.56,.84,N(vec3(ww*1.25+vec2(2.1,.4),z),0)); }
+// parámetros de la etapa: cobertura del gas, radio de la cavidad, pilares, erosión
+float stCov(){ return mix(.5,.42,smoothstep(0.,.4,uNeb))+.2*smoothstep(.55,1.,uNeb); }
+float stCav(){ return .16*smoothstep(.12,.45,uNeb)+.42*smoothstep(.55,.95,uNeb); }
+float stPil(){ return smoothstep(.18,.38,uNeb)*(1.-smoothstep(.8,.98,uNeb)); }
+float stEro(){ return smoothstep(.5,.9,uNeb); }
+// Densidad del gas en un punto (px CSS): masas algodonosas (Perlin-Worley, como las nubes del cielo de nubes)
+float cloudD(highp vec2 p,float t,out float strat){
+  float R=NR(); highp vec2 d=p-uNebPos*uFrame; float r=length(d)/R; vec2 dir=d/max(length(d),1.);
+  highp vec2 w=p/unitPx();
+  vec3 q=vec3(w*.5+vec2(t*.003,-t*.001),t*.0015);
+  vec2 warp=vec2(N(q,2),N(q+vec3(.37,.11,.5),3))-.5;
+  vec2 ww=w*.9+warp*.4;
+  float b1=N(vec3(ww*.75,q.z+.21),0), b2=N(vec3(ww*1.9+.3,q.z+.4),0), b3=N(vec3(ww*4.+.7,q.z+.6),2);
+  float bill=b1*.6+b2*.3+b3*.1;
+  float edgeN=N(vec3(dir*.35+w*.9,.73),2)*.6+N(vec3(w*.28+.4,.19),3)*.4;
+  float lop=N(vec3(uNebPos*1.7+dir*.3,.88),3);
+  float env=1.-smoothstep(.45,1.1,r*(1.25-lop*.6)+(edgeN-.5)*.75);
+  float wob=(b2-.5)*.22+(edgeN-.5)*.16, cr=stCav();
+  float cav=smoothstep(cr,cr+.26,r+wob);
+  float cov=stCov()-.06*uTex;
+  float gas=smoothstep(cov,cov+mix(.4,.14,uTex),bill);
+  strat=smoothstep(.2,.75,r-cr*.5+(b3-.5)*.3);
+  float P=pillars(dir,r,t*.0008,stEro())*stPil();
+  return clamp(gas*cav+P*1.2,0.,1.5)*env;
+}
+// Versión ligera para medir la sombra hacia la estrella central
+float cloudL(highp vec2 p,float t,vec2 warp,float z){
+  float R=NR(); highp vec2 d=p-uNebPos*uFrame; float r=length(d)/R; vec2 dir=d/max(length(d),1.);
+  vec2 ww=p/unitPx()*.9+warp*.4;
+  float b1=N(vec3(ww*.75,z+.21),0), b2=N(vec3(ww*1.9+.3,z+.4),0), cr=stCav();
+  float cav=smoothstep(cr,cr+.26,r+(b2-.5)*.22);
+  float cov=stCov()-.06*uTex;
+  return smoothstep(cov,cov+mix(.4,.14,uTex),b1*.65+b2*.35)*cav+pillars(dir,r,t*.0008,stEro())*stPil()*1.2;
+}
+void main(){
+  highp vec2 p=cssPx(); highp vec2 w=p/unitPx(); float t=uT, s=uNeb;
+  float md=min(uFrame.x,uFrame.y), R=NR();
+  highp vec2 c=uNebPos*uFrame, d=p-c; float dist=length(d), r=dist/R;
+  float strat=1., dens=cloudD(p,t,strat);
+  // Luz de la estrella central, con sombras (marcha hacia ella a través del gas)
+  float b0=uProto[0].z, tau=0.;
+  if(dens>.02&&b0>.01){ highp vec2 toStar=-d/max(dist,1.); float L=min(dist,R*.55), st=L/5.;
+    vec3 q=vec3(w*.5+vec2(t*.003,-t*.001),t*.0015); vec2 warp=vec2(N(q,2),N(q+vec3(.37,.11,.5),3))-.5;
+    for(int i=0;i<5;i++) tau+=cloudL(p+toStar*st*(float(i)+.5),t,warp,q.z)*st/R; }
+  float light=exp(-tau*mix(4.,13.,uTex));
+  float ion=smoothstep(.3,.55,s);                       // el gas se ioniza a partir de la etapa HII
+  float illum=b0/(1.+r*r*mix(14.,3.,ion));
+  // burbujas de luz alrededor de cada estrella joven (sin sombra: están dentro del gas)
+  float loc=0.;
+  for(int i=0;i<8;i++){ vec4 st=uProto[i]; if(st.z<.01) continue;
+    float dd=length(p-st.xy)/(md*abs(st.w)); loc+=st.z/(1.+dd*dd); }
+  vec3 cIn=pal(uHueB), cOut=pal(uHueA), gasC=mix(cIn,cOut,strat), starC=mix(vec3(1.),cIn,.35);
+  float refl=smoothstep(.78,1.,s);                      // al final, polvo de reflexión azul
+  vec3 em=gasC*dens*(light*illum*1.9*ion+.05*ion);
+  em+=mix(cOut,vec3(1.,.75,.6),.3)*(dens*2.2+.12)*loc*mix(1.,.12,ion);                        // gas iluminado por protoestrellas
+  em+=starC*dens*pow(light,4.)*illum*ion*smoothstep(.25,.9,dens)*1.3;                // bordes que miran a la estrella
+  em+=mix(cIn,vec3(1.),.5)*pow(N(vec3(w*3.6,.3),1),10.)*uTex*dens*light*illum*ion*2.5; // nudos brillantes
+  em=mix(em,vec3(.42,.58,1.)*(dens*(illum*4.+loc*1.4+.1)+loc*.1),refl*.8);
+  em+=mix(cOut,vec3(1.,.82,.7),.5)*dens*(1.-dens)*.22*(1.-ion);   // borde tenue de la nube oscura
+  float Dn=dustField(w*.9,t*.0015)*(1.-smoothstep(.5,1.1,r))*mix(.25,.6,uTex)*(1.-refl);
+  em*=1.-Dn*.8;
+  // el polvo es muy opaco al principio (tapa las estrellas) y se aclara al ionizarse
+  float T=exp(-dens*mix(4.2,mix(.6,2.2,uTex),smoothstep(.12,.55,s)))*(1.-Dn*.85);
+  // resplandor de fondo: la nube oscura se recorta contra él (como la Cabeza de Caballo)
+  float back=(1.-smoothstep(.25,1.45,r+(N(vec3(w*.5,.62),3)-.5)*.5))*(.45+.55*N(vec3(w*.7,.35),2));
+  em+=mix(cOut,vec3(.62,.36,.34),.35)*back*.75*(1.-ion*.8)*T;
+  // nebulosidad tenue en el resto del cielo
+  float a1=N(vec3(w*.4,.9),3), a2=N(vec3(w*.9+.2,.5),2);
+  float a3=N(vec3(w*.22+vec2(.3,.8),.47),2), veil=smoothstep(.42,.85,a1*.6+a3*.6)*(.4+.6*a2);
+  float fil=pow(1.-abs(N(vec3(w*.6+vec2(a3,a1)*.4,.29),3)*2.-1.),6.);            // filamentos finos dentro de los velos
+  em+=mix(cOut,mix(cOut,cIn,.45),a2*a2)*veil*(.2+.4*fil)*mix(.35,1.,ion)*(1.-(1.-smoothstep(.6,1.2,r))*.5);
+  // Vía Láctea
+  float bd=band(p+uTL*.12);
+  float mw=bd*(.55+.45*N(vec3(w*1.6,.77),2))*(1.-.6*smoothstep(.45,.75,N(vec3(w*2.2,.41),0)));
+  em+=vec3(.22,.27,.42)*mw*.55;
+  vec4 g=galaxy(p);
+  em+=g.rgb; T*=1.-g.a;
+  // Estilo: Hubble (luz visible) → Webb (infrarrojo). En infrarrojo el polvo brilla y se vuelve translúcido,
+  // y todo toma tonos ámbar y cobre.
+  float sty=uSty;
+  em+=vec3(.6,.3,.14)*(dens*(1.-dens*.35)*.42+Dn*.35)*sty*(1.-smoothstep(.7,1.4,r)*.5);
+  float lum=dot(em,vec3(.3,.5,.2));
+  vec3 ir=mix(vec3(.8,.22,.05)*lum*2.3,vec3(1.,.56,.22)*lum*1.8,smoothstep(.05,.3,lum));
+  ir=mix(ir,vec3(1.,.88,.7)*lum*1.4,smoothstep(.35,.8,lum));
+  ir+=vec3(.18,.32,.6)*(1.-smoothstep(.0,.1,lum))*lum*4.;               // cavidades con un leve tono azul
+  em=mix(em,ir,sty*.92);
+  T=mix(T,1.-(1.-T)*.28,sty);
+  frag=vec4(clamp(em*.5,0.,1.),T);
+}`;
+
+// Pasada 2 (resolución completa): fondo, estrellas, estrellas fugaces, grano
+const COMP_FS=COMMON+`
+uniform sampler2D uNebTex; uniform vec3 uStarCol; uniform float uExp,uSty; uniform float uStars,uScale,uMeteors,uNeb; uniform highp vec2 uNebPos;
+highp float h12(highp vec2 p){ highp vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+vec3 starCol(float t){ return t<.35?mix(vec3(.45,.65,1.),vec3(.9,.94,1.),t/.35):t<.72?mix(vec3(.9,.94,1.),vec3(1.,.88,.7),(t-.35)/.37):mix(vec3(1.,.82,.6),vec3(1.,.55,.32),(t-.72)/.28); }
+// Destellos de difracción: cruz de 4 puntas (Hubble) o estrella de 6 puntas con trazo horizontal (Webb)
+float spikeF(highp vec2 dv,float len){
+  float L=len*uScale;
+  float h=exp(-abs(dv.x)*1.3-abs(dv.y)/L)+exp(-abs(dv.y)*1.3-abs(dv.x)/L);
+  if(uSty<.01) return h;
+  float w=0.;
+  for(int k=0;k<3;k++){ float a=1.5708+float(k)*1.0472; vec2 u=vec2(cos(a),sin(a));
+    w+=exp(-abs(dot(dv,vec2(-u.y,u.x)))*1.3-abs(dot(dv,u))/(L*1.2)); }
+  w+=exp(-abs(dv.y)*1.6-abs(dv.x)/(L*.45))*.6;
+  return mix(h,w,uSty);
+}
+// Galaxias lejanas que aparecen en el fondo de las imágenes de Webb
+vec3 farGal(highp vec2 p){
+  highp vec2 c=floor(p/64.); float h=h12(c+91.7); if(h>.3) return vec3(0.);
+  highp vec2 sp=(c+.2+.6*vec2(h12(c+3.3),h12(c+8.1)))*64.;
+  float a=h12(c+5.2)*6.283, e=mix(.25,.9,h12(c+6.6)), sz=mix(1.4,3.6,pow(h12(c+1.9),2.));
+  highp vec2 d=p-sp; d=vec2(cos(a)*d.x-sin(a)*d.y,sin(a)*d.x+cos(a)*d.y); d.y/=e;
+  float g=exp(-dot(d,d)/(sz*sz));
+  return mix(vec3(1.,.62,.32),vec3(1.,.9,.78),h12(c+4.4))*g*.55;
+}
+vec3 stars(highp vec2 p,float cell,float share,float seed,float spikes,float tw){
+  highp vec2 c0=floor(p/cell); vec3 acc=vec3(0.);
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+    highp vec2 c=c0+vec2(i,j); float r=h12(c+seed); if(r>share) continue;
+    highp vec2 sp=(c+.15+.7*vec2(h12(c+seed+3.1),h12(c+seed+7.7)))*cell;
+    float m=pow(h12(c+seed+11.3),3.);
+    // en la capa cercana cada estrella tiene vida propia: su profundidad, su deriva y su pulso
+    if(spikes>0.){ float hd=h12(c+seed+13.7), hw=h12(c+seed+19.1), hp=h12(c+seed+23.9);
+      highp vec2 own=-(hd-.5)*(uPar*1.6+uJolt*3.)
+        +vec2(sin(uTime*(.09+.16*hw)+hw*40.),cos(uTime*(.07+.13*hd)+hd*30.))*mix(1.,7.,m);
+      sp+=clamp(own,-cell*.35,cell*.35);
+      m*=1.+.45*m*sin(uTime*(.17+.33*hp)+hp*50.)*sin(uTime*(.11+.19*hw)+hw*20.); }
+    vec3 col=starCol(h12(c+seed+5.5));
+    highp vec2 dv=(p-sp)*uScale;
+    // al viajar en el tiempo las estrellas se estiran en estelas; las cercanas, más
+    vec2 sd=vec2(.976,-.215); float al=dot(dv,sd); vec2 pe=dv-al*sd;
+    float strk=1.+uStreak*(cell<10.?3.:cell<50.?9.:22.);
+    float d2=dot(pe,pe)+al*al/(strk*strk);
+    float twk=1.-tw*(.5+.5*sin(uTime*(1.2+3.*h12(c+seed+2.))+r*40.))*.55;
+    float core=exp(-d2/(.55+1.6*m))*(.3+.95*m);
+    float halo=exp(-length(p-sp)/(1.2+5.*m))*.22*m;
+    float spk=spikes*m*m*spikeF(dv,10.);
+    acc+=col*(core+halo+spk*.55)*twk;
+  }
+  return acc;
+}
+// Estrellas jóvenes: rojizas mientras están envueltas en polvo, azul-blancas al despejarse
+uniform vec4 uProto[8];
+vec3 cluster(highp vec2 p){
+  vec3 acc=vec3(0.); float clear=smoothstep(.25,.7,uNeb), veil=mix(mix(.3,1.,smoothstep(.2,.48,uNeb)),1.,uSty);
+  vec3 col=mix(vec3(1.,.58,.42),uStarCol,clear);
+  for(int i=0;i<8;i++){ vec4 st=uProto[i]; if(st.z<.01) continue;
+    float fi=float(i), br=1.+.3*sin(uTime*(.38+.11*fi)+fi*2.3)*sin(uTime*(.19+.06*fi)+fi*1.1)+.06*sin(uTime*(1.3+.37*fi)+fi);  // crecen y decrecen, cada una a su ritmo
+    float m=st.z*br, young=step(st.w,0.);
+    highp vec2 dv=(p-st.xy)*uScale; float d2=dot(dv,dv);
+    float core=exp(-d2/(1.2+2.5*m))*(.7+1.5*m);
+    float halo=exp(-sqrt(d2)/(9.*uScale*br))*mix(.6,.18,clear)*m;
+    float spk=max(clear,uSty)*m*m*spikeF(dv,22.*br);
+    vec3 c1=mix(mix(col,vec3(.8,.88,1.),float(i>0)*clear*.5),vec3(1.,.55,.4),young*.75);
+    acc+=c1*(core+halo+spk*(1.-.6*young)*.9);
+  }
+  return acc*veil;
+}
+// Meteoros: con poca intensidad, sueltos y raros; al subir, más frecuentes y cada vez más salen
+// de un mismo radiante (como las Perseidas). De vez en cuando, una bola de fuego con estela persistente.
+vec3 meteorOne(highp vec2 p,float j,float r){
+  float per=mix(26.,2.4,pow(r,.7))*(1.+.35*h12(vec2(j,2.2)));
+  float tt=uTime+j*per*.37+h12(vec2(j,9.1))*per, k=floor(tt/per), ph=tt-k*per;
+  vec2 id=vec2(k,j);
+  float fire=step(h12(id+3.7),mix(.0,.07,smoothstep(.3,1.,r)));          // bola de fuego
+  float dur=mix(.75,1.15,h12(id+1.1))*(1.+fire*.9), train=fire*1.8+.35;
+  if(ph>dur+train) return vec3(0.);
+  float spd=mix(620.,1050.,h12(id+2.3))*(1.-fire*.35);
+  vec2 dir, s0;
+  if(h12(id+5.9)<.88*smoothstep(.4,.9,r)){                                 // desde el radiante
+    // el radiante queda fuera del cuadro, arriba a la derecha: en la parte visible del cielo
+    // los meteoros llegan casi paralelos, con apenas unos grados de diferencia
+    vec2 rad=vec2(1.25,-.55)*uFrame;
+    s0=vec2(mix(-.05,.78,h12(id+6.2)),mix(-.05,.6,h12(id+7.4)))*uFrame;
+    dir=normalize(s0-rad);
+  } else {                                                                 // suelto
+    float a=mix(2.5,3.0,h12(id+8.7)); if(h12(id+4.4)<.35) a=3.14159-a;
+    dir=vec2(cos(a),sin(a)); s0=vec2(h12(id+1.3),h12(id+4.1)*.55)*uFrame;
+  }
+  float travel=min(ph,dur)*spd;
+  highp vec2 v=p-s0; float along=dot(v,dir), across=dot(v,vec2(-dir.y,dir.x));
+  float bright=mix(.45,1.,h12(id+9.9))*(1.+fire*1.4);
+  vec3 col=mix(vec3(1.,.95,.85),vec3(.75,1.,.82),fire*.5);
+  vec3 acc=vec3(0.);
+  if(ph<dur){
+    float len=mix(90.,190.,h12(id+3.3))*min(1.,ph*3.)*(1.+fire*.6), behind=travel-along;
+    float fade=1.-ph/dur;
+    if(behind>=0.&&behind<len) acc+=col*exp(-across*across*uScale*uScale*(.9-fire*.5))*(1.-behind/len)*fade*bright*.9;
+    vec2 hv=v-dir*travel; acc+=col*exp(-dot(hv,hv)*mix(.5,.12,fire))*fade*bright;
+  }
+  // estela que queda brillando un momento en el camino
+  float tAge=ph-dur*.4; if(tAge>0.&&along>0.&&along<travel)
+    acc+=vec3(.6,.75,1.)*exp(-across*across*.25)*exp(-tAge*2.2/train)*.12*bright*(.4+fire);
+  return acc;
+}
+vec3 meteor(highp vec2 p){
+  if(uMeteors<=0.) return vec3(0.);
+  vec3 acc=vec3(0.); float n=1.+5.*uMeteors;
+  for(int i=0;i<6;i++){ if(float(i)>=n) break; acc+=meteorOne(p,float(i),uMeteors)*clamp(n-float(i),0.,1.); }
+  return acc;
+}
+void main(){
+  highp vec2 p=cssPx(); highp vec2 uv=gl_FragCoord.xy/uRes;
+  vec4 nb=texture(uNebTex,uv); vec3 em=nb.rgb*2.; float T=nb.a;
+  // Exposición: a simple vista el gas apenas se ve y sin color (el ojo no distingue color con poca luz);
+  // con prismáticos y telescopio aparece; en larga exposición, todo el color y las estrellas más débiles.
+  float E=uExp, eLong=smoothstep(.75,1.,E);
+  em*=mix(.16,1.,smoothstep(0.,.75,E))*mix(1.,1.4,eLong);
+  float lum=dot(em,vec3(.3,.55,.15));
+  em=mix(vec3(lum)*vec3(.9,.96,1.06),em,mix(.05,1.,smoothstep(.12,.65,E))*mix(1.,1.18,eLong));
+  float y=p.y/uFrame.y;
+  vec3 col=mix(vec3(.014,.024,.07),vec3(.003,.005,.02),smoothstep(0.,1.,y*.9+.05))*mix(.55,1.,smoothstep(0.,.7,uExp));
+  col+=vec3(.008,.014,.04)*(1.-length((uv-.5)*vec2(1.2,1.)));
+  float bd=band(p+uTL*.12), st=mix(.12,1.,uStars)*mix(1.,1.3,uSty);
+  vec3 s=stars(p+uPar*.25+uTL*.25,7.,(.10+.3*bd)*st,0.,0.,0.)*.5*mix(.35,1.15,smoothstep(.0,.8,E))
+        +stars(p+uPar*.55+uTL*.55,28.,.30*st,17.,0.,.25)*mix(.2,1.1,smoothstep(.05,.6,E))
+        +stars(p+uPar+uTL,120.,.5*st,41.,1.,.45)*1.5*mix(.85,1.15,eLong);
+  col+=em+(s+farGal(p+uPar*.15+uTL*.15)*uSty)*T+cluster(p)+meteor(p);
+  col=1.-exp(-col*1.15);                                         // tono suave
+  col=pow(col,vec3(.96));
+  float gLum=dot(col,vec3(.3,.55,.15)); col=max(mix(vec3(gLum),col,1.45),0.);   // color saturado, como una astrofoto procesada
+  highp vec2 g=floor(p*uScale);
+  col+=(h12(g+fract(uTime*.0))-.5)*mix(.014,.03,uExp);                          // grano fino estático
+  float vig=smoothstep(1.25,.35,length((uv-.5)*vec2(1.25,1.)));
+  frag=vec4(clamp(col*mix(.72,1.,vig),0.,1.),1.);
+}`;
+
+/* =====================================================================
+   WebGL
+   ===================================================================== */
+const frame=document.getElementById('frame'),canvas=document.getElementById('sky');
+const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});
+const coarse=matchMedia('(pointer: coarse)').matches, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function compile(fs){
+  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
+  const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,VS));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'aPos');gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]=gl.getUniformLocation(p,a.name);}
+  return{p,u};
+}
+let R=null;
+try{
+  if(!gl)throw new Error('sin webgl2');
+  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const NS=coarse?48:64,noise=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_3D,noise);gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,NS,NS,NS,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,k,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  const nb=compile(NOISE_FS),fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,NS,NS);gl.useProgram(nb.p);gl.uniform1f(nb.u.uN,NS);
+  for(let z=0;z<NS;z++){gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,noise,0,z);gl.uniform1f(nb.u.uZ,z);gl.drawArrays(gl.TRIANGLES,0,3);}
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_3D);
+  R={noise,neb:compile(NEB_FS),comp:compile(COMP_FS),tex:gl.createTexture(),fb,tw:0,th:0};
+}catch(e){console.warn(e);frame.insertAdjacentHTML('beforeend','<p class="nogl">Este navegador no puede dibujar el cielo (WebGL2).</p>');}
+
+let W=0,H=0,dpr=1,nebScale=coarse?.4:.5;
+function resize(){
+  const r=frame.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(coarse?1.5:2,devicePixelRatio||1);
+  canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));
+  if(R){const tw=Math.max(2,Math.round(W*nebScale)),th=Math.max(2,Math.round(H*nebScale));
+    if(tw!==R.tw||th!==R.th){R.tw=tw;R.th=th;gl.bindTexture(gl.TEXTURE_2D,R.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,tw,th,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+      for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,R.tex,0);}}
+  placePanel();drawChart();
+}
+
+const PAL=new Float32Array(SP.flat());
+let simT=30,clock=0,last=0,slow=0;
+const par={x:0,y:0,tx:0,ty:0};
+// desplazamiento del cielo al viajar en el tiempo (cada capa lo multiplica por su profundidad)
+const tl={x:0,y:0,tx:0,ty:0,streak:0};
+// la nebulosa (con sus estrellas jóvenes) es la capa más lejana: se mueve poco con el ratón y,
+// al viajar en el tiempo, se desliza un poco con un resorte y vuelve sola a su sitio
+const nOff={x:0,y:0,sx:0,sy:0};
+function pos(k){return W<760&&S[k]===DEFAULTS[k]?MOBILE_POS[k]:S[k];}
+// Estrellas jóvenes de la nebulosa: la central y siete más, repartidas con el ángulo áureo.
+// Cada una se enciende en su momento al girar la perilla, como las nubes que van apareciendo en el cielo de nubes.
+const PROTO_ON=[.1,.17,.22,.27,.31,.35,.39,.43];
+let nebAnim=S.nebula,styAnim=S.style;
+const protoBuf=new Float32Array(32);
+// Cúmulo irregular: la principal algo desplazada, dos grupitos y dos recién nacidas en el borde de la cavidad.
+// [x, y] en radios de la nebulosa (o 'rim' + ángulo), peso de brillo, tamaño de su burbuja de luz
+const PROTO_LAY=[[.05,-.03,1,.05],[.15,.08,.9,.035],[.21,.13,.6,.025],[.1,.15,.5,.02],
+  [-.22,-.1,.8,.032],[-.27,-.03,.5,.022],['rim',2.5,.65,.03],['rim',-.7,.55,.026]];
+// Cada estrella sigue a la nebulosa con su propio resorte: unas rápidas, otras perezosas, algunas rebotan.
+// Así, al mover la nebulosa el grupo se estira y se reacomoda en vez de moverse como un bloque.
+const P_OM=[3.4,1.5,2.3,1.05,1.9,1.25,.85,1.7],P_Z=[.95,.5,.68,.42,.6,.55,.4,.72],
+  pAnc=Array.from({length:8},()=>({x:NaN,y:NaN,vx:0,vy:0}));
+function stepProto(dt){const tx=pos('nebX')*W,ty=pos('nebY')*H;
+  for(let i=0;i<8;i++){const a=pAnc[i];if(isNaN(a.x)||reduce){a.x=tx;a.y=ty;a.vx=a.vy=0;continue;}
+    const w=P_OM[i],z=P_Z[i];for(let n=0;n<2;n++){const h=dt/2;
+      a.vx+=(w*w*(tx-a.x)-2*z*w*a.vx)*h;a.vy+=(w*w*(ty-a.y)-2*z*w*a.vy)*h;a.x+=a.vx*h;a.y+=a.vy*h;}}}
+function protoStars(){const md=Math.min(W,H),R=.5*md,s=nebAnim,
+    ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);},
+    rim=(.16*ss(.12,.45,s)+.42*ss(.55,.95,s)+.2)*R;
+  for(let i=0;i<8;i++){const L=PROTO_LAY[i],on=PROTO_ON[i],b=Math.min(1,Math.max(0,(s-on)/.05)),edge=L[0]==='rim';
+    const px=edge?Math.cos(L[1])*rim:L[0]*R,py=edge?Math.sin(L[1])*rim*.8:L[1]*R;
+    // no siguen al ratón como el gas: solo su deriva propia y, al viajar en el tiempo, un empujón
+    // con dirección y fuerza propias que se disipa
+    const ja=i*2.1+.4,jk=.5+1.3*((i*.437)%1),jx=nOff.sx*Math.cos(ja)-nOff.sy*Math.sin(ja),jy=nOff.sx*Math.sin(ja)+nOff.sy*Math.cos(ja),
+      w1=.12+.031*i,w2=.09+.027*((i*3)%5),
+      // frente al ratón cada una responde con su propia fuerza y su propio ángulo: no se mueven en bloque
+      dp=[.75,1.5,1.05,1.9,1.25,.65,1.7,.9][i],th=[.15,-.5,.4,-.25,.6,-.7,.3,-.4][i],
+      mx=(par.x*Math.cos(th)-par.y*Math.sin(th))*dp,my=(par.x*Math.sin(th)+par.y*Math.cos(th))*dp,
+      ox=jx*jk+mx+Math.sin(clock*w1+i*1.9)*(i?8:2),oy=jy*jk+my+Math.cos(clock*w2+i*2.7)*(i?6:1.6);
+    // tamaño negativo = recién nacida en el borde: se queda rojiza
+    const cx=isNaN(pAnc[i].x)?pos('nebX')*W:pAnc[i].x,cy=isNaN(pAnc[i].y)?pos('nebY')*H:pAnc[i].y;
+    protoBuf.set([cx+px+ox,cy+py+oy,b*b*(3-2*b)*L[2],(edge?-1:1)*(L[3]+.04*s)],i*4);}
+  return protoBuf;}
+// Con más exposición se revelan más detalles de la nebulosa (filamentos, nudos, sombras)
+const detailOf=e=>.75*Math.min(1,Math.max(0,(e-.3)/.7))**.9;
+function setCommon(u,w,h){gl.uniform2f(u.uRes,w,h);gl.uniform2f(u.uFrame,W,H);gl.uniform1f(u.uTime,clock);gl.uniform1f(u.uT,simT);gl.uniform2f(u.uPar,par.x,par.y);if(u.uTL)gl.uniform2f(u.uTL,tl.x,tl.y);if(u.uStreak)gl.uniform1f(u.uStreak,tl.streak);if(u.uJolt)gl.uniform2f(u.uJolt,nOff.sx,nOff.sy);gl.uniform2f(u.uNebPos,pos('nebX')+nOff.x/W,pos('nebY')+nOff.y/H);gl.uniform1f(u.uNeb,nebAnim);if(u.uProto)gl.uniform4fv(u.uProto,protoStars());if(u.uSty)gl.uniform1f(u.uSty,styAnim);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_3D,R.noise);gl.uniform1i(u.uNoise,0);}
+function draw(now){
+  const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+  if(!reduce){clock+=dt;simT+=dt*(S.drift*2.6);}
+  // la nebulosa pasa de una etapa a otra con suavidad
+  nebAnim=reduce?S.nebula:nebAnim+(S.nebula-nebAnim)*Math.min(1,dt*2.6);
+  styAnim=reduce?S.style:styAnim+(S.style-styAnim)*Math.min(1,dt*2.6);
+  par.x+=(par.tx-par.x)*Math.min(1,dt*3);par.y+=(par.ty-par.y)*Math.min(1,dt*3);
+  {const k=Math.min(1,dt*2.4),dx=(tl.tx-tl.x)*k,dy=(tl.ty-tl.y)*k;tl.x+=dx;tl.y+=dy;
+   const v=Math.hypot(dx,dy)/Math.max(dt,1e-3);tl.streak+=(Math.min(1,v/900)-tl.streak)*Math.min(1,dt*6);
+   if(!reduce)simT+=Math.hypot(dx,dy)*.02;
+   if(!reduce){nOff.sx+=dx*.1;nOff.sy+=dy*.1;const dmp=Math.exp(-dt*1.1);nOff.sx*=dmp;nOff.sy*=dmp;}
+   nOff.x=nOff.sx;nOff.y=nOff.sy;}
+  stepProto(dt);          // la nebulosa también fluye más rápido
+  if(dt>.034){if(++slow>30&&nebScale>.3){nebScale-=.05;slow=0;resize();}}else slow=Math.max(0,slow-1);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);gl.viewport(0,0,R.tw,R.th);
+  let u=R.neb.u;gl.useProgram(R.neb.p);setCommon(u,R.tw,R.th);
+  gl.uniform3fv(u.uPal,PAL);gl.uniform1f(u.uTex,detailOf(S.texture));gl.uniform1f(u.uHueA,S.hueA);gl.uniform1f(u.uHueB,S.hueB);
+  gl.uniform1f(u.uGal,.6);gl.uniform2f(u.uGalPos,pos('galX')+nOff.x*.8/W,pos('galY')+nOff.y*.8/H);gl.uniform1f(u.uGalRot,-.55);gl.uniform1f(u.uGalTilt,.42);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
+  u=R.comp.u;gl.useProgram(R.comp.p);setCommon(u,canvas.width,canvas.height);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R.tex);gl.uniform1i(u.uNebTex,1);
+  gl.uniform1f(u.uStars,S.stars);gl.uniform1f(u.uExp,S.texture);{const c=spectrumAt(S.hueA);gl.uniform3f(u.uStarCol,...c.map(v=>.7+.3*v));}gl.uniform1f(u.uScale,dpr);gl.uniform1f(u.uMeteors,reduce?0:S.meteors);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!canvas.classList.contains('ready'))canvas.classList.add('ready');
+  requestAnimationFrame(draw);
+}
+
+/* =====================================================================
+   Carta celeste: eclíptica + constelación del signo
+   ===================================================================== */
+const SVGNS='http://www.w3.org/2000/svg',fig=document.getElementById('figure'),ecl=document.getElementById('ecliptic');
+function eclipticPt(t){const a=[-40,H*.5],c=[W*.42,-H*.02],b=[W+40,H*.36];const m=1-t;return[m*m*a[0]+2*m*t*c[0]+t*t*b[0],m*m*a[1]+2*m*t*c[1]+t*t*b[1]];}
+function drawChart(){
+  if(!W)return;
+  ecl.setAttribute('d',`M${-40},${H*.5} Q${W*.42},${-H*.02} ${W+40},${H*.36}`);
+  ecl.style.opacity=S.lines?1:0;
+  const small=W<760,F=FIG[S.sign],size=small?Math.min(W*.26,96):Math.min(W*.2,H*.3),[cx,cy]=eclipticPt(.62);
+  // en móvil la figura va arriba a la derecha, sobre el titular
+  const ox=small?W-size-22:cx-size/2,oy=small?20:Math.max(16,cy-size*.45);
+  while(fig.firstChild)fig.removeChild(fig.firstChild);
+  const P=F.s.map(([x,y,m])=>[ox+x*size,oy+y*size,m]);
+  if(S.lines)for(const[a,b]of F.l){const l=document.createElementNS(SVGNS,'line');l.setAttribute('x1',P[a][0]);l.setAttribute('y1',P[a][1]);l.setAttribute('x2',P[b][0]);l.setAttribute('y2',P[b][1]);fig.appendChild(l);}
+  for(const[x,y,m]of P){const c=document.createElementNS(SVGNS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',(.9+1.6*m).toFixed(2));
+    c.setAttribute('fill-opacity',S.lines?.85:.55);c.style.filter=`drop-shadow(0 0 ${2+4*m}px rgba(246,236,210,.75))`;fig.appendChild(c);}
+  if(S.lines){const maxY=Math.max(...P.map(p=>p[1])),t=document.createElementNS(SVGNS,'text');
+    if(small){t.setAttribute('x',ox-14);t.setAttribute('y',oy+size*.55);t.setAttribute('text-anchor','end');}
+    else{t.setAttribute('x',ox+size/2);t.setAttribute('y',maxY+28);t.setAttribute('text-anchor','middle');}
+    const g=document.createElementNS(SVGNS,'tspan');g.setAttribute('class','glyph');g.textContent=SIGNS[S.sign][1]+VS16+'  ';t.appendChild(g);
+    t.appendChild(document.createTextNode(SIGNS[S.sign][0]));
+    // el Sol en este signo: ¿frente a qué constelación está de verdad?
+    if(typeof EPH!=='undefined'&&signOf(EPH.sun)===S.sign){const c=constAt(EPH.sun,skyDate()),u=document.createElementNS(SVGNS,'tspan');
+      u.setAttribute('x',t.getAttribute('x'));u.setAttribute('dy','1.6em');u.setAttribute('class','realc');
+      u.textContent=c===SIGNS[S.sign][0]?'el Sol está aquí':`el Sol está en ${c}`;t.appendChild(u);}
+    fig.appendChild(t);}
+  drawBodies();
+}
+// Cuerpos sobre la eclíptica del cielo: el tramo visible se centra en el signo elegido (unos 150°),
+// así los planetas que están en ese signo aparecen junto a su constelación.
+const SPAN=150,T_SIGN=.62;
+function eclT(lon){let d=norm(lon-(S.sign*30+15));if(d>180)d-=360;return T_SIGN-d/SPAN;}
+function svgEl(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||fig).appendChild(e);return e;}
+function moonPath(r,f,waxing){const rx=r*Math.abs(1-2*f),sw=f<.5?0:1;
+  return {d:`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${sw} 0 ${-r}Z`,flip:!waxing};}
+function drawBodies(){
+  if(typeof EPH==='undefined')return;
+  const g=svgEl('g',{class:'bodies'});
+  // tramo del signo elegido, resaltado, y marcas en los límites entre signos
+  const a=eclT(S.sign*30+30),b=eclT(S.sign*30);let dd='';
+  for(let k=0;k<=24;k++){const[x,y]=eclipticPt(a+(b-a)*k/24);dd+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+  svgEl('path',{d:dd,class:'eclsel',style:`opacity:${S.lines?1:.5}`},g);
+  for(let k=0;k<12;k++){const t=eclT(k*30);if(t<-.02||t>1.02)continue;const[x,y]=eclipticPt(t);
+    svgEl('line',{x1:x,y1:y-4,x2:x,y2:y+4,class:'eclTick'},g);
+    const tm=eclT(k*30+15);if(tm>.02&&tm<.98&&k!==S.sign){const[mx,my]=eclipticPt(tm);const tx=svgEl('text',{x:mx,y:my+18,class:'eclGlyph','text-anchor':'middle'},g);tx.textContent=SIGNS[k][1]+VS16;}}
+  for(const[k,gl,name,col]of BODIES){const t=eclT(EPH[k]);if(t<0||t>1)continue;const[x,y]=eclipticPt(t);
+    const bg=svgEl('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`,class:'body'},g);
+    if(k==='moon'){const m=moonPath(5,EPH.illum,EPH.waxing);
+      svgEl('circle',{r:5,fill:'rgba(20,20,30,.85)',stroke:'rgba(241,235,224,.35)','stroke-width':.6},bg);
+      svgEl('path',{d:m.d,fill:'#f1ebe0',transform:m.flip?'scale(-1 1)':''},bg);}
+    else if(k==='sun'){svgEl('circle',{r:4.5,fill:'none',stroke:col,'stroke-width':1},bg);svgEl('circle',{r:1.3,fill:col},bg);}
+    else svgEl('circle',{r:k==='venus'||k==='jupiter'?2.4:1.8,fill:col,style:`filter:drop-shadow(0 0 4px ${col})`},bg);
+    const lb=svgEl('text',{x:0,y:-11,'text-anchor':'middle',class:'bodyGlyph',fill:col},bg);lb.textContent=gl+VS16+(EPH.retro&&EPH.retro[k]?' ℞':'');
+    const tt=svgEl('title',{},bg);tt.textContent=`${name} · ${SIGNS[signOf(EPH[k])][0]} ${Math.floor(EPH[k]%30)}°${EPH.retro&&EPH.retro[k]?' · retrógrado':''}`;}
+}
+let figTimer=0;function changeFigure(){fig.style.opacity=0;clearTimeout(figTimer);figTimer=setTimeout(()=>{drawChart();fig.style.opacity=1;},reduce?0:380);}
+
+/* =====================================================================
+   Panel
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// Cuerpos de la carta: glifo, nombre y color
+const BODIES=[['sun','☉','Sol','#f1ebe0'],['moon','☽','Luna','#f1ebe0'],['mercury','☿','Mercurio','#c9c3b6'],['venus','♀','Venus','#c9b3d9'],
+  ['mars','♂','Marte','#e29a8a'],['jupiter','♃','Júpiter','#d8c49a'],['saturn','♄','Saturno','#a9b4c4']];
+// Aspectos: ángulo, orbe, armónico (turquesa) o de tensión (rosa)
+const ASPECTS=[[60,4,'#6fd8cc'],[90,6,'#e47f95'],[120,6,'#6fd8cc'],[180,7,'#e47f95']];
+// Viaje en el tiempo: null = ahora; si no, la fecha que se está mirando
+let travel=null;
+const T_MIN=Date.UTC(1900,0,1),T_MAX=Date.UTC(2100,11,31);
+const skyDate=()=>travel||new Date();
+// Posiciones del día y quién está retrógrado (comparando con el día siguiente)
+function skyAt(d){const e=sky(d),n=sky(new Date(d.getTime()+864e5));e.retro={};
+  for(const k of['mercury','venus','mars','jupiter','saturn'])e.retro[k]=norm(n[k]-e[k]+180)-180<0;return e;}
+let EPH=skyAt(new Date());
+const f1=n=>n.toFixed(1);
+// Aries a la izquierda y los signos en sentido antihorario, como en una carta astral
+const WP=(lon,r)=>{const a=(180-lon)*RAD;return[r*Math.cos(a),-r*Math.sin(a)];};
+const signOf=lon=>Math.floor(norm(lon)/30);
+
+let HITS={p:[],a:[]};
+function paintWheel(){
+  const sel=S.sign;let s='';HITS={p:[],a:[]};
+  const sec=(a0,a1,r0,r1)=>{const[x0,y0]=WP(a0,r1),[x1,y1]=WP(a1,r1),[x2,y2]=WP(a1,r0),[x3,y3]=WP(a0,r0);
+    return`M${f1(x0)} ${f1(y0)}A${r1} ${r1} 0 0 0 ${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}A${r0} ${r0} 0 0 1 ${f1(x3)} ${f1(y3)}Z`;};
+  s+=`<circle r="104" fill="transparent"/>`;
+  s+=`<path d="${sec(sel*30,sel*30+30,76,98)}" fill="rgba(216,196,154,.14)"/>`;
+  s+=`<circle r="98" fill="none" stroke="rgba(240,228,205,.28)"/><circle r="76" fill="none" stroke="rgba(240,228,205,.2)"/><circle r="44" fill="none" stroke="rgba(240,228,205,.12)"/>`;
+  for(let i=0;i<360;i+=5){const[a,b]=WP(i,98),[c,d]=WP(i,i%30?95:91);s+=`<line x1="${f1(a)}" y1="${f1(b)}" x2="${f1(c)}" y2="${f1(d)}" stroke="rgba(240,228,205,${i%30?.16:.3})"/>`;}
+  for(let i=0;i<12;i++){
+    const[a,b]=WP(i*30,76),[c,d]=WP(i*30,98),[e,f]=WP(i*30,44);
+    s+=`<line x1="${f1(a)}" y1="${f1(b)}" x2="${f1(c)}" y2="${f1(d)}" stroke="rgba(240,228,205,.2)"/>`;
+    s+=`<line x1="${f1(e)}" y1="${f1(f)}" x2="${f1(a)}" y2="${f1(b)}" stroke="rgba(240,228,205,${i%3?.07:.18})" ${i%3?'stroke-dasharray="2 3"':''}/>`;
+    const[x,y]=WP(i*30+15,86),on=i===sel;
+    s+=`<text class="gl" x="${f1(x)}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central" font-size="${on?13:11}" fill="${on?'#ead9b8':'#8d8676'}">${SIGNS[i][1]+VS16}</text>`;}
+  // aspectos entre cuerpos
+  if(S.lines)for(let i=0;i<BODIES.length;i++)for(let j=i+1;j<BODIES.length;j++){
+    const la=EPH[BODIES[i][0]],lb=EPH[BODIES[j][0]];let df=Math.abs(la-lb)%360;if(df>180)df=360-df;
+    for(const[ang,orb,col]of ASPECTS){const off=Math.abs(df-ang);if(off<=orb){const[a,b]=WP(la,44),[x,y]=WP(lb,44);
+      HITS.a.push({a:BODIES[i][0],b:BODIES[j][0],ang,p:[a,b],q:[x,y]});
+      s+=`<line x1="${f1(a)}" y1="${f1(b)}" x2="${f1(x)}" y2="${f1(y)}" stroke="${col}" stroke-width=".9" opacity="${(.85-.45*off/orb).toFixed(2)}"/>`;break;}}}
+  // planetas: si dos caen muy juntos, se escalonan en el radio
+  const order=BODIES.map(b=>[b,EPH[b[0]]]).sort((a,b)=>a[1]-b[1]);let prev=-99,alt=0;
+  for(const[[k,g,,col],lon]of order){
+    alt=lon-prev<11?alt+1:0;prev=lon;const r=[60,68,52][alt%3];
+    const[a,b]=WP(lon,44),[x,y]=WP(lon,r);
+    s+=`<circle cx="${f1(a)}" cy="${f1(b)}" r="1.8" fill="${col}"/><text class="gl" x="${f1(x)}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central" font-size="12" fill="${col}">${g+VS16}</text>`;
+    if(EPH.retro[k])s+=`<text x="${f1(x+6.5)}" y="${f1(y-5)}" font-size="6.5" font-family="var(--mono)" fill="#e6c784">℞</text>`;
+    HITS.p.push({k,x,y});}
+  // asa: el Sol se puede arrastrar por el borde; dos arcos tenues con punta lo sugieren
+  {const R=98,arm=(a0,a1)=>{let d='';for(let k=0;k<=6;k++){const[x,y]=WP(a0+(a1-a0)*k/6,R);d+=(k?'L':'M')+f1(x)+' '+f1(y);}
+     const t=WP(a1,R),u=WP(a1-Math.sign(a1-a0)*3.2,R+2.6),v=WP(a1-Math.sign(a1-a0)*3.2,R-2.6);
+     return`<path d="${d}"/><path d="M${f1(u[0])} ${f1(u[1])}L${f1(t[0])} ${f1(t[1])}L${f1(v[0])} ${f1(v[1])}"/>`;};
+   s+=`<g class="sunh">${arm(EPH.sun+6,EPH.sun+15)}${arm(EPH.sun-6,EPH.sun-15)}</g>`;}
+  const[kx,ky]=WP(EPH.sun,98);s+=`<circle cx="${f1(kx)}" cy="${f1(ky)}" r="4" fill="#0b0a10" stroke="#ead9b8" stroke-width="1.5"/>`;
+  $('wheel').innerHTML=s;
+  $('wheel').setAttribute('aria-valuetext',SIGNS[sel][0]);
+}
+function setSign(n){n=((n%12)+12)%12;if(n===S.sign)return;S.sign=n;paintWheel();paintReadout();changeFigure();changed();}
+{const w=$('wheel');
+  const at=e=>{const r=w.getBoundingClientRect();return[(e.clientX-r.left)/r.width*208-104,(e.clientY-r.top)/r.height*208-104];};
+  const lonAt=(x,y)=>norm(180-Math.atan2(-y,x)/RAD);
+  let g=null;   // gesto en curso
+  w.addEventListener('pointerdown',e=>{w.setPointerCapture(e.pointerId);const[x,y]=at(e);
+    g={x,y,lon:lonAt(x,y),moved:false,inner:Math.hypot(x,y)<20};e.preventDefault();});
+  w.addEventListener('pointermove',e=>{if(!g||!w.hasPointerCapture(e.pointerId))return;const[x,y]=at(e);
+    if(!g.moved&&Math.hypot(x-g.x,y-g.y)<7)return;
+    if(Math.hypot(x,y)<14)return;                                  // cerca del centro el ángulo es inestable
+    if(!g.moved){g.moved=true;w.classList.add('traveling');}
+    const lon=lonAt(x,y);let d=lon-g.lon;d=((d+540)%360)-180;g.lon=lon;
+    timeTravel(d/360*365.2422*864e5);});                          // una vuelta = un año: el Sol sigue al dedo
+  const hit=(x,y)=>{for(const h of HITS.p)if(Math.hypot(x-h.x,y-h.y)<8)return planetText(h.k);
+    if(Math.hypot(x,y)<46){let best=null,bd=4;for(const h of HITS.a){const[ax,ay]=h.p,[bx,by]=h.q,dx=bx-ax,dy=by-ay,
+      t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1))),dd=Math.hypot(x-ax-t*dx,y-ay-t*dy);if(dd<bd){bd=dd;best=h;}}
+      if(best)return aspectText(best);}
+    return null;};
+  w.addEventListener('pointermove',e=>{if(g||e.pointerType!=='mouse')return;const[x,y]=at(e),t=hit(x,y);
+    w.style.cursor=t?'help':'';if(t)explain(t);else if(rNote.classList.contains('ex')&&!noteT)unexplain();});
+  w.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!g&&!noteT)unexplain();});
+  const end=e=>{if(!g)return;const[ex,ey]=at(e),t=!g.moved&&hit(ex,ey);
+    if(t){explain(t,7000);}
+    else if(!g.moved&&!g.inner){setSign(signOf(lonAt(ex,ey)));}
+    if(g.moved){w.classList.remove('traveling');changeFigure();}g=null;};
+  w.addEventListener('pointerup',end);w.addEventListener('pointercancel',end);
+  w.addEventListener('keydown',e=>{
+    const day={ArrowRight:1,ArrowLeft:-1}[e.key],sg={ArrowUp:1,ArrowDown:-1}[e.key];
+    if(day){timeTravel(day*(e.shiftKey?30:1)*864e5);changeFigure();e.preventDefault();}
+    else if(sg){setSign(S.sign+sg);e.preventDefault();}});
+  let acc=0;w.addEventListener('wheel',e=>{e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>60){setSign(S.sign+Math.sign(acc));acc=0;}},{passive:false});}
+
+// Mueve la fecha del cielo; el signo elegido acompaña al Sol mientras viajas
+let travelRaf=0;
+function timeTravel(ms){
+  const t=Math.min(T_MAX,Math.max(T_MIN,skyDate().getTime()+ms));
+  setTravel(new Date(t));}
+function setTravel(d){
+  const before=skyDate().getTime();
+  travel=d&&Math.abs(d-Date.now())>6e4?d:null;
+  EPH=skyAt(skyDate());
+  if(!reduce){const days=(skyDate().getTime()-before)/864e5,m=Math.sign(days)*Math.min(Math.abs(days)*1.1,900);
+    tl.tx+=m*.976;tl.ty-=m*.215;}
+  const ss=signOf(EPH.sun);if(travel&&ss!==S.sign)S.sign=ss;
+  paintWheel();paintReadout();
+  if(!travelRaf)travelRaf=requestAnimationFrame(()=>{travelRaf=0;drawChart();});}
+// Destello inicial de las flechas del Sol, la primera vez que la rueda está a la vista
+{const KEY_G='cosmos:glint';let seen=false;try{seen=!!localStorage.getItem(KEY_G)}catch{}
+ const w=$('wheel');
+ if(!seen&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+   setTimeout(()=>{try{localStorage.setItem(KEY_G,'1')}catch{}w.classList.add('glint');setTimeout(()=>w.classList.remove('glint'),2300);},1200);},{threshold:.9});
+   io.observe(w);}}
+// Panel para escribir una fecha
+const dpop=$('dpop'),stampBtn=$('stampBtn');
+function fillDate(){const d=skyDate();$('dD').value=d.getDate();$('dM').value=d.getMonth()+1;$('dY').value=d.getFullYear();}
+function openDate(o){dpop.hidden=!o;stampBtn.setAttribute('aria-expanded',String(o));if(o){fillDate();$('dErr').textContent='';$('dY').focus();$('dY').select();}}
+stampBtn.addEventListener('click',()=>openDate(dpop.hidden));
+document.addEventListener('pointerdown',e=>{if(!dpop.hidden&&!dpop.contains(e.target)&&!stampBtn.contains(e.target))openDate(false);});
+dpop.addEventListener('keydown',e=>{if(e.key==='Escape'){openDate(false);stampBtn.focus();}else if(e.key==='Enter'&&e.target.tagName==='INPUT')goDate();});
+function goDate(){const d=+$('dD').value,m=+$('dM').value,y=+$('dY').value,t=new Date(y,m-1,d,12);
+  if(!d||!m||!y||t.getMonth()!==m-1||t.getDate()!==d){$('dErr').textContent='Esa fecha no existe';return;}
+  if(y<1900||y>2100){$('dErr').textContent='Elige un año entre 1900 y 2100';return;}
+  setTravel(t);changeFigure();openDate(false);}
+$('dGo').addEventListener('click',goDate);
+for(const id of['dD','dM','dY'])$(id).addEventListener('input',()=>{$('dErr').textContent='';});
+for(const b of dpop.querySelectorAll('[data-m]'))b.addEventListener('click',()=>{
+  const d=new Date(skyDate());d.setMonth(d.getMonth()+Number(b.dataset.m));
+  setTravel(new Date(Math.min(T_MAX,Math.max(T_MIN,d.getTime()))));changeFigure();fillDate();$('dErr').textContent='';});
+
+// Textos para todo público
+const PLANET_INFO={sun:'identidad y vitalidad',moon:'emociones e intuición',mercury:'comunicación y pensamiento',venus:'amor, belleza y valores',
+  mars:'acción, impulso y deseo',jupiter:'expansión, suerte y crecimiento',saturn:'estructura, disciplina y límites'};
+const ASP_INFO={60:['sextil','oportunidad'],90:['cuadratura','tensión y desafío'],120:['trígono','armonía y fluidez'],180:['oposición','polaridad, búsqueda de equilibrio']};
+const ELEM_INFO={Fuego:'pasión y acción',Tierra:'lo práctico y estable',Aire:'ideas y relaciones',Agua:'emoción e intuición'};
+// Constelaciones reales que cruza la eclíptica (longitud J2000 donde empieza cada una), incluida Ofiuco
+const CONSTS=[[29.1,'Aries'],[53.5,'Tauro'],[90.1,'Géminis'],[118.2,'Cáncer'],[138.1,'Leo'],[174.1,'Virgo'],[218,'Libra'],[241,'Escorpio'],
+  [248,'Ofiuco'],[266.3,'Sagitario'],[299.7,'Capricornio'],[327.9,'Acuario'],[351.6,'Piscis']];
+function constAt(lon,date){const l=norm(lon-1.397*(date.getFullYear()-2000)/100);let c='Piscis';for(const[a,n]of CONSTS)if(l>=a)c=n;return c;}
+const nameOf=k=>BODIES.find(b=>b[0]===k)[2];
+const joinY=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+function paintReadout(){
+  const z=SIGNS[S.sign],sunSign=signOf(EPH.sun);
+  $('rTitle').innerHTML=sunSign===S.sign?`Sol en ${z[0]} <em>${Math.floor(EPH.sun%30)}°</em>`:z[0];
+  $('rInfo').innerHTML=`${z[2]} · <b>${z[3]} · ${z[4]}</b>`;
+  {const m=moonPath(5.5,EPH.illum,EPH.waxing);
+   $('rMoon').innerHTML=`<svg width="13" height="13" viewBox="-6.5 -6.5 13 13" aria-hidden="true"><circle r="5.5" fill="rgba(240,228,205,.08)" stroke="rgba(240,228,205,.3)" stroke-width=".7"/><path d="${m.d}" fill="#e8dfcc" ${m.flip?'transform="scale(-1 1)"':''}/></svg><span>Luna ${phaseName(EPH).replace(/^Luna /,'').toLowerCase()} ${Math.round(EPH.illum*100)}% · en ${SIGNS[signOf(EPH.moon)][0]}</span>`;}
+  const d=skyDate(),p=n=>String(n).padStart(2,'0');
+  $('stamp').textContent=travel?`${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()}`
+    :`${p(d.getDate())}.${p(d.getMonth()+1)}.${String(d.getFullYear()).slice(2)} · ${p(d.getHours())}:${p(d.getMinutes())}`;
+  $('stampBtn').classList.toggle('away',!!travel);if(window.syncReset)syncReset();
+  paintNote();
+}
+// Ficha: por defecto, qué más hay en el signo; al tocar algo, qué significa ({k: etiqueta, t: texto})
+let noteT=0;const rNote=$('rNote');
+const RULER_INFO={Sol:'identidad y vitalidad',Luna:'emociones e intuición',Mercurio:'comunicación e ideas',Venus:'amor, belleza y valores',
+  Marte:'acción e impulso',Júpiter:'expansión, suerte y crecimiento',Saturno:'estructura y disciplina',Urano:'cambio y originalidad',Neptuno:'sueños e inspiración',Plutón:'transformación profunda'};
+const ASP_LONG={60:'Un ángulo de 60°: las dos energías se abren oportunidades mutuas.',90:'Un ángulo de 90°: una fricción que incomoda, pero empuja a actuar.',
+  120:'Un ángulo de 120°: las dos energías fluyen juntas con facilidad.',180:'Un ángulo de 180°: fuerzas que tiran en direcciones opuestas y piden equilibrio.'};
+function setNote(o){rNote.querySelector('.nk').textContent=o.k;rNote.querySelector('.nt').textContent=o.t;}
+function noteDefault(){
+  const z=SIGNS[S.sign],here=BODIES.filter(([k])=>k!=='sun'&&signOf(EPH[k])===S.sign);
+  if(here.length)return{k:`También en ${z[0]}`,t:here.length===1?`${here[0][2]}${EPH.retro[here[0][0]]?' ℞':''} · ${PLANET_INFO[here[0][0]]}`:`${joinY(here.map(([k,,n])=>n+(EPH.retro[k]?' ℞':'')))}. Toca cada uno en la rueda para saber más.`};
+  return{k:'Explora',t:'Toca un planeta, una línea de la rueda o un texto para saber qué significa.'};}
+let noteFn=null;
+function paintNote(){if(!rNote.classList.contains('ex'))setNote(noteDefault());else if(noteFn)setNote(noteFn());}
+function explain(o,ms){clearTimeout(noteT);noteFn=typeof o==='function'?o:null;setNote(noteFn?o():o);rNote.classList.add('ex');noteT=ms?setTimeout(unexplain,ms):0;}
+function unexplain(){clearTimeout(noteT);noteT=0;noteFn=null;rNote.classList.remove('ex');paintNote();}
+function planetText(k){if(k==='moon')return moonText();
+  const sg=SIGNS[signOf(EPH[k])][0],deg=Math.floor(EPH[k]%30),cap=PLANET_INFO[k][0].toUpperCase()+PLANET_INFO[k].slice(1);
+  if(k==='sun')return{k:`Sol · en ${sg} ${deg}°`,t:`${cap}. Recorre los doce signos en un año.`};
+  if(EPH.retro[k])return{k:`${nameOf(k)} ℞ · en ${sg} ${deg}° · retrógrado`,t:`${cap}. Visto desde la Tierra, ahora parece retroceder.`};
+  return{k:`${nameOf(k)} · en ${sg} ${deg}°`,t:`${cap}.`};}
+function aspectText(a){const[nm]=ASP_INFO[a.ang];return{k:`${nameOf(a.a)} — ${nameOf(a.b)} · ${nm}`,t:ASP_LONG[a.ang]};}
+function titleText(){const z=SIGNS[S.sign];
+  if(signOf(EPH.sun)!==S.sign)return{k:`${z[0]} · ${z[2]}`,t:`El Sol pasa por ${z[0]} en esas fechas. Gira la rueda para viajar hasta allí.`};
+  const c=constAt(EPH.sun,skyDate());
+  return c===z[0]?{k:'Signo y cielo real',t:`El Sol está en el signo de ${z[0]} y, esta vez, también frente a su constelación.`}
+    :{k:'Signo y cielo real',t:`Por signo es ${z[0]}, pero en el cielo real el Sol está frente a ${c}.`};}
+function infoText(){const z=SIGNS[S.sign];
+  return{k:`${z[3]} · rige ${z[4]}`,t:`${(x=>x[0].toUpperCase()+x.slice(1))(ELEM_INFO[z[3]])}. ${z[4]} aporta ${RULER_INFO[z[4]]}.`};}
+function moonText(){const el=norm(EPH.moon-EPH.sun),sg=SIGNS[signOf(EPH.moon)][0],r=x=>Math.max(1,Math.round(x));
+  const nx=[[90,'cuarto creciente'],[180,'luna llena'],[270,'cuarto menguante'],[360,'luna nueva']].find(([a])=>a>el+3)||[360,'luna nueva'],
+    days=r((nx[0]-el)/12.19),when=`${nx[1]} en ${days} ${days===1?'día':'días'}`;
+  const see=EPH.illum<.03?'No se ve: está junto al Sol':el<80?'Se ve al atardecer, hacia el oeste'
+    :el<100?'Se ve de tarde y hasta medianoche':el<170?'Se ve desde el atardecer'
+    :el<190?'Se ve toda la noche':el<260?'Sale de noche y se ve hasta el alba'
+    :el<280?'Sale a medianoche y se ve de mañana':'Se ve antes del alba, hacia el este';
+  return{k:`Luna · ${phaseName(EPH)} · en ${sg}`,t:`${see}. ${when[0].toUpperCase()+when.slice(1)}.`};}
+for(const[id,fn]of[['rTitle',titleText],['rInfo',infoText],['rMoon',moonText]]){const el=$(id);
+  el.addEventListener('click',()=>explain(fn,7000));
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')explain(fn);});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')unexplain();});}
+// El cielo cambia con el tiempo: se recalcula cada minuto
+setInterval(()=>{if(travel)return;EPH=skyAt(new Date());paintWheel();paintReadout();drawChart();},60000);
+
+// Anillos pequeños: nebulosa, galaxia y textura
+const NEB_STAGES=[[.15,'Nube molecular'],[.38,'Protoestrellas'],[.62,'Región HII'],[.86,'Vientos estelares'],[1.01,'Cúmulo abierto']];
+const nebStage=v=>NEB_STAGES.find(([lim])=>v<lim)[1];
+const EXP_STAGES=[[.2,'A simple vista'],[.45,'Prismáticos'],[.8,'Telescopio'],[1.01,'Larga exposición']];
+const expStage=v=>EXP_STAGES.find(([lim])=>v<lim)[1];
+const STY_STAGES=[[.3,'Hubble'],[.7,'Hubble + Webb'],[1.01,'Webb']];
+const styStage=v=>STY_STAGES.find(([lim])=>v<lim)[1];
+const styText=v=>v<.3?'Hubble, luz visible':v<.7?'Hubble y Webb combinados':'Webb, infrarrojo';
+const rings={
+  nebula:{el:$('kNeb'),cols:()=>[css(spectrumAt(S.hueA)),css(spectrumAt(S.hueB))],text:()=>nebStage(S.nebula),stage:()=>nebStage(S.nebula)},
+  style:{el:$('kGal'),cols:()=>['#5fd0c8','#ff9a4a'],text:()=>styText(S.style),stage:()=>styStage(S.style)},
+  texture:{el:$('kTex'),cols:()=>['#55524c','#f6f0e4'],text:()=>expStage(S.texture),stage:()=>expStage(S.texture)}};
+function paintRing(key){const R=rings[key],v=S[key],[c1,c2]=R.cols(),r=22,cx=46.5,cy=34,a0=-225,a=a0+Math.max(.001,v)*270;
+  const X=d=>f1(cx+r*Math.cos(d*RAD)),Y=d=>f1(cy+r*Math.sin(d*RAD));
+  R.el.querySelector('svg').innerHTML=`<defs><linearGradient id="rg-${key}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <path d="M${X(a0)} ${Y(a0)}A${r} ${r} 0 1 1 ${X(45)} ${Y(45)}" fill="none" stroke="rgba(240,228,205,.12)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M${X(a0)} ${Y(a0)}A${r} ${r} 0 ${v>2/3?1:0} 1 ${X(a)} ${Y(a)}" fill="none" stroke="url(#rg-${key})" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="${cx}" y="38" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="12" fill="#f1ebe0">${v>=.995?'1.0':'.'+String(Math.round(v*100)).padStart(2,'0')}</text>`;
+  R.el.setAttribute('aria-valuetext',R.text());
+  const sg=document.getElementById('stage-'+key);if(sg&&R.stage)sg.textContent=R.stage();}
+for(const key in rings){const el=rings[key].el;let sx,sy,sv;
+  const set=v=>{S[key]=clamp(v,0,1);paintRing(key);changed();};
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;sv=S[key];e.preventDefault();});
+  el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))set(sv+((e.clientX-sx)-(e.clientY-sy))/180);});
+  el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){set(S[key]+d*.02*(e.shiftKey?5:1));e.preventDefault();}});
+  el.addEventListener('wheel',e=>{e.preventDefault();set(S[key]-e.deltaY/2000);},{passive:false});}
+
+// Espectro de emisión: dos marcadores sobre 400–700 nm
+const spec=$('spec'),thA=$('thA'),thB=$('thB');
+$('specBar').style.background=`linear-gradient(90deg,${Array.from({length:25},(_,i)=>css(spectrumAt(i/24))).join(',')})`;
+const vAt=cx=>{const r=spec.getBoundingClientRect();return clamp((cx-r.left)/r.width,0,1);};
+function lineName(v){const nm=NM(v);let b=null;for(const l of EMISSION)if(Math.abs(l[0]-nm)<=6&&(!b||Math.abs(l[0]-nm)<Math.abs(b[0]-nm)))b=l;return b?`${b[1]} ${Math.round(nm)}`:`${Math.round(nm)}`;}
+function paintSpec(){const w=276;
+  for(const[th,lb,key]of[[thA,$('lA'),'hueA'],[thB,$('lB'),'hueB']]){const v=S[key],x=v*w,col=css(spectrumAt(v));
+    th.style.left=x+'px';th.style.setProperty('--c',col);th.setAttribute('aria-valuetext',`${lineName(v)} nanómetros`);
+    lb.textContent=lineName(v);lb.style.color=col;lb.style.left=clamp(x,22,w-22)+'px';}
+  // si las etiquetas se pisan, la segunda baja un poco
+  $('lB').style.top=Math.abs(S.hueA-S.hueB)*w<58?'31px':'19px';}
+const nebChanged=()=>{paintSpec();paintRing('nebula');changed();};
+for(const[th,key]of[[thA,'hueA'],[thB,'hueB']]){
+  th.addEventListener('pointerdown',e=>{th.setPointerCapture(e.pointerId);e.stopPropagation();e.preventDefault();});
+  th.addEventListener('pointermove',e=>{if(!th.hasPointerCapture(e.pointerId))return;S[key]=vAt(e.clientX);nebChanged();});
+  th.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){S[key]=clamp(S[key]+d/300*(e.shiftKey?10:1),0,1);nebChanged();e.preventDefault();}});}
+spec.addEventListener('pointerdown',e=>{if(e.target!==spec)return;const v=vAt(e.clientX),key=Math.abs(v-S.hueA)<Math.abs(v-S.hueB)?'hueA':'hueB';
+  S[key]=v;nebChanged();spec.setPointerCapture(e.pointerId);
+  const mv=ev=>{S[key]=vAt(ev.clientX);nebChanged();};
+  const up=()=>{spec.removeEventListener('pointermove',mv);spec.removeEventListener('pointerup',up);};
+  spec.addEventListener('pointermove',mv);spec.addEventListener('pointerup',up);});
+
+// Deslizadores finos con tope circular
+const faders={stars:[$('fStars'),$('vStars')],drift:[$('fDrift'),$('vDrift')],meteors:[$('fMet'),$('vMet')]};
+function paintFader(key){const[el,val]=faders[key],v=S[key];
+  el.querySelector('.f').style.width=v*100+'%';el.querySelector('.k').style.left=v*100+'%';
+  val.textContent=v>=.995?'1.0':'.'+String(Math.round(v*100)).padStart(2,'0');el.setAttribute('aria-valuetext',`${Math.round(v*100)}%`);}
+for(const key in faders){const el=faders[key][0];
+  const setX=cx=>{const r=el.getBoundingClientRect();S[key]=clamp((cx-r.left)/r.width,0,1);paintFader(key);changed();};
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);setX(e.clientX);e.preventDefault();});
+  el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))setX(e.clientX);});
+  el.addEventListener('keydown',e=>{const d={ArrowRight:.02,ArrowUp:.02,ArrowLeft:-.02,ArrowDown:-.02}[e.key];if(d){S[key]=clamp(S[key]+d*(e.shiftKey?5:1),0,1);paintFader(key);changed();e.preventDefault();}});}
+
+// Arrastrar por el cielo la nebulosa (desde su estrella) o la galaxia
+let drag=null;
+function pickAt(x,y){
+  if(Math.hypot(x-pos('nebX')*W,y-pos('nebY')*H)<Math.max(34,Math.min(W,H)*.06))return['nebX','nebY'];
+  const g=Math.min(W,H)*.25;if(Math.hypot(x-pos('galX')*W,y-pos('galY')*H)<g*.6)return['galX','galY'];
+  return null;}
+canvas.addEventListener('pointermove',e=>{const r=frame.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(drag){S[drag.k[0]]=clamp((x-drag.dx)/W,.02,.98);S[drag.k[1]]=clamp((y-drag.dy)/H,.02,.98);changed();return;}
+  canvas.classList.toggle('grab',!!pickAt(x,y));
+  if(!reduce){par.tx=-(x/W-.5)*16;par.ty=-(y/H-.5)*10;}});
+canvas.addEventListener('pointerdown',e=>{const r=frame.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=pickAt(x,y);
+  if(!k)return;canvas.setPointerCapture(e.pointerId);drag={k,dx:x-pos(k[0])*W,dy:y-pos(k[1])*H};canvas.classList.add('grabbing');});
+canvas.addEventListener('pointerup',()=>{drag=null;canvas.classList.remove('grabbing');});
+
+// Panel arrastrable y escalado en pantallas pequeñas
+const panel=$('panel'),grip=$('grip');
+function placePanel(){const small=W<760,k=Math.min(1,(W-24)/320,(small?H-86:H*.96)/656);panel.style.transform=`scale(${k})`;
+  const pw=320*k,ph=656*k;
+  // en móvil la hoja se apoya sobre el botón "Instrumentos" y no se arrastra
+  let x=small?(W-pw)/2:S.panelX??W-pw-Math.max(32,W*.06),y=small?H-ph-74:S.panelY??(H-ph)/2;
+  panel.style.left=clamp(x,8,Math.max(8,W-pw-8))+'px';panel.style.top=clamp(y,8,Math.max(8,H-ph-8))+'px';}
+grip.addEventListener('pointerdown',e=>{grip.setPointerCapture(e.pointerId);const x0=e.clientX-panel.offsetLeft,y0=e.clientY-panel.offsetTop;
+  const mv=ev=>{S.panelX=ev.clientX-x0;S.panelY=ev.clientY-y0;placePanel();changed();};
+  const up=()=>{grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up);};grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up);});
+
+// Hoja de instrumentos en móvil
+const sheet=$('sheet'),frameEl=$('frame');
+sheet.addEventListener('click',()=>{const o=frameEl.classList.toggle('open');sheet.setAttribute('aria-expanded',o);sheet.querySelector('span').textContent=o?'Cerrar':'Instrumentos';});
+
+// Reiniciar
+const resetBtn=$('reset');
+const atDefaults=()=>Object.keys(DEFAULTS).every(k=>S[k]===DEFAULTS[k]||(typeof S[k]==='number'&&typeof DEFAULTS[k]==='number'&&Math.abs(S[k]-DEFAULTS[k])<1e-6));
+window.syncReset=()=>{resetBtn.disabled=atDefaults()&&!travel;};
+let saveT=0;function changed(){syncReset();clearTimeout(saveT);saveT=setTimeout(save,200);}
+// Restablecer: perillas a sus valores iniciales y la fecha de vuelta a hoy
+resetBtn.addEventListener('click',()=>{openDate(false);setTravel(null);Object.assign(S,DEFAULTS,{sign:signOf(EPH.sun)});paintAll();changeFigure();changed();});
+
+const MONTHS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+{const d=new Date();$('eyebrow').textContent=`Observatorio · ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;}
+function paintAll(){paintWheel();for(const k in rings)paintRing(k);paintSpec();for(const k in faders)paintFader(k);paintReadout();placePanel();}
+addEventListener('resize',()=>{resize();paintAll();});
+new ResizeObserver(()=>resize()).observe(frame);
+resize();paintAll();drawChart();changed();
+if(document.fonts)document.fonts.ready.then(()=>{paintAll();drawChart();});
+if(R)requestAnimationFrame(draw);
+</script>
+</body>
+</html>

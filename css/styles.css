@@ -95,8 +95,14 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 
 /* Laboratorio */
 .lab-grid{display:grid;gap:12px;margin-top:40px}
-.lab-piece{border:1px solid var(--line);padding:18px}
-.lab-piece h3{font-size:1.4rem;letter-spacing:-.03em;font-weight:500}
+.lab-piece{display:grid;gap:16px;align-content:start}
+.lab-img{display:block;overflow:hidden;background:var(--tile);aspect-ratio:2/1}
+.lab-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s ease,transform .8s var(--ease)}
+.lab-piece:hover .lab-img img,.lab-piece:focus-visible .lab-img img{filter:none}
+.lab-body{display:grid;gap:12px;justify-items:start}
+.lab-body .mono{color:var(--mute)}
+.lab-body h3{font-size:clamp(1.8rem,4vw,3.4rem);letter-spacing:-.04em;font-weight:500;line-height:1}
+.lab-text{color:var(--mute);max-width:44ch}
 .lab-empty{margin-top:32px;color:var(--mute)}
 
 /* Qué hago */
@@ -268,7 +274,10 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
   .path-row .go{grid-column:4;grid-row:1;text-align:right}
   a.path-row:hover{background:var(--ink);color:var(--bg);padding-left:16px;padding-right:16px;margin-inline:-16px}
   a.path-row:hover .period,a.path-row:hover p{color:#b9b9b4}
-  .lab-grid{grid-template-columns:repeat(3,1fr)}
+  .lab-grid{grid-template-columns:repeat(2,1fr);gap:var(--pad)}
+  .lab-grid.solo{grid-template-columns:1fr}
+  .solo .lab-piece{grid-template-columns:7fr 5fr;gap:var(--pad);align-items:end}
+  .lab-piece:hover .lab-img img{transform:scale(1.02)}
   .p-now{grid-template-columns:1fr minmax(320px,40%);align-items:end}
   .contact-row{grid-template-columns:200px 1fr auto;gap:0 24px;padding:28px 0}
   .contact-row .mono{grid-column:1}

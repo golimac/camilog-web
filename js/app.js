@@ -179,15 +179,20 @@ function bindProjectHover() {
 /* ---------- laboratorio ---------- */
 function renderLab() {
   if (!SECTIONS.some((s) => s.id === 'laboratorio')) { $('#laboratorio').innerHTML = ''; return; }
+  const external = (u) => /^https?:/.test(u);
   const pieces = LAB.pieces.map((p) => `
-    <article class="lab-piece reveal">
-      ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}
-      <h3>${esc(pick(p.title))}</h3><p class="mute">${esc(pick(p.text))}</p>
-      ${p.url ? `<p><a class="arrow-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(pick(p.title))} ${ICON.ne}</a></p>` : ''}
-    </article>`).join('');
+    <a class="lab-piece reveal" href="${esc(p.url || '#')}" ${external(p.url || '') ? 'target="_blank" rel="noopener"' : ''}>
+      ${p.image ? `<span class="lab-img"><img src="${esc(p.image)}" ${p.imageSmall ? `srcset="${esc(p.imageSmall)} 700w, ${esc(p.image)} 1400w" sizes="(min-width:900px) 60vw, 100vw"` : ''} alt="${esc(pick(p.alt) || '')}" loading="lazy"></span>` : ''}
+      <span class="lab-body">
+        <span class="mono">${pad2(LAB.pieces.indexOf(p) + 1)}</span>
+        <h3>${esc(pick(p.title))}</h3>
+        <span class="lab-text">${esc(pick(p.text))}</span>
+        ${p.url ? `<span class="arrow-link">${esc(pick(p.cta) || pick(p.title))} ${external(p.url) ? ICON.ne : ICON.se}</span>` : ''}
+      </span>
+    </a>`).join('');
   $('#laboratorio').innerHTML = head('laboratorio', 'lab-title', 'lab') +
     `<p class="lead reveal">${esc(T('lab.intro'))}</p>` +
-    (pieces ? `<div class="lab-grid">${pieces}</div>` : `<p class="lab-empty mono">${esc(T('lab.empty'))}</p>`);
+    (pieces ? `<div class="lab-grid${LAB.pieces.length === 1 ? ' solo' : ''}">${pieces}</div>` : `<p class="lab-empty mono">${esc(T('lab.empty'))}</p>`);
 }
 
 /* ---------- qué hago ---------- */

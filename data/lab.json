@@ -1,4 +1,31 @@
 {
-  "_nota": "Cada pieza: { \"id\": \"tonify\", \"title\": {\"es\":\"\",\"en\":\"\"}, \"text\": {\"es\":\"\",\"en\":\"\"}, \"image\": \"img/lab/tonify.jpg\", \"url\": \"https://...\" }. Hasta que haya tres piezas reales, la sección queda oculta.",
-  "pieces": []
+ "_nota": "Cada pieza: { \"id\": \"tonify\", \"title\": {\"es\":\"\",\"en\":\"\"}, \"text\": {\"es\":\"\",\"en\":\"\"}, \"image\": \"img/lab/tonify.jpg\", \"url\": \"https://...\" }. Hasta que haya tres piezas reales, la sección queda oculta.",
+ "pieces": [
+  {
+   "id": "atlas",
+   "title": {
+    "es": "Atlas del cielo profundo",
+    "en": "Deep sky atlas",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "Nebulosas de emisión, una galaxia espiral y la Vía Láctea, dibujadas en tiempo real.",
+    "en": "Emission nebulae, a spiral galaxy and the Milky Way, drawn in real time.",
+    "TODO-REVISAR": true
+   },
+   "image": "img/lab/atlas.jpg",
+   "imageSmall": "img/lab/atlas-700.jpg",
+   "url": "lab/atlas/",
+   "cta": {
+    "es": "Abrir el atlas",
+    "en": "Open the atlas",
+    "TODO-REVISAR": true
+   },
+   "alt": {
+    "es": "Captura del Atlas del cielo profundo: nebulosa, galaxia espiral y carta del cielo",
+    "en": "Screenshot of the Deep sky atlas: nebula, spiral galaxy and sky chart",
+    "TODO-REVISAR": true
+   }
+  }
+ ]
 }

@@ -16,7 +16,7 @@
     "_nota": "Poner aquí la ruta del PDF cuando exista, por ejemplo \"cv/Camilo-Galeano-CV-ES.pdf\". Mientras sea null, el botón aparece como 'Próximamente'."
   },
   "lab": {
-    "minPieces": 3,
-    "_nota": "El Laboratorio creativo aparece en el menú solo cuando data/lab.json tiene al menos este número de piezas. Para revisarlo antes, abre la página con ?lab=1."
+    "minPieces": 1,
+    "_nota": "El Laboratorio creativo aparece en el menú cuando data/lab.json tiene al menos este número de piezas (ahora 1). Para volver a pedir tres, cambia minPieces a 3. ?lab=1 lo fuerza para previsualizar."
   }
 }
