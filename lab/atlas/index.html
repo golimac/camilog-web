@@ -13,7 +13,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#05060b;color:var(--ink);overflow:hidden;
     font-family:var(--serif);-webkit-font-smoothing:antialiased}
-  .frame{position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;isolation:isolate}
+  .frame{position:relative;width:100%;height:100vh;height:100dvh;min-height:560px;overflow:hidden;isolation:isolate}
   #sky{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s ease}
   #sky.ready{opacity:1}
   #sky.grab{cursor:grab}#sky.grabbing{cursor:grabbing}
@@ -143,6 +143,12 @@
     .frame:not(.open) .panel{opacity:0;translate:0 40px;pointer-events:none}
     .open .hero{opacity:0}
     .grip{display:none}
+    /* hoja compacta: solo la carta, la rueda y las tres perillas */
+    .panel.compact{height:540px}
+    .panel.compact .mx{display:none}
+    #figure text{font-size:12.5px}
+    #figure .glyph{font-size:15px}
+    #figure .eclGlyph,#figure .bodyGlyph{font-size:13px}
   }
 </style>
 </head>
@@ -195,22 +201,22 @@
     <div class="stage" id="stage-style" style="left:113px;width:93px"></div>
     <div class="lab" style="left:206px;width:93px;top:494px;text-align:center">Exposición</div>
     <div class="stage" id="stage-texture" style="left:206px;width:93px"></div>
-    <div class="hr" style="top:530px"></div>
+    <div class="hr mx" style="top:530px"></div>
 
-    <div class="lab" style="left:22px;top:541px">Emisión</div>
-    <div class="ab mono" style="right:22px;top:541px;font-size:10px;color:var(--dim)">λ nm</div>
-    <div class="spec" id="spec"><div class="bar" id="specBar"></div>
+    <div class="lab mx" style="left:22px;top:541px">Emisión</div>
+    <div class="ab mono mx" style="right:22px;top:541px;font-size:10px;color:var(--dim)">λ nm</div>
+    <div class="spec mx" id="spec"><div class="bar" id="specBar"></div>
       <div class="th" id="thA" tabindex="0" role="slider" aria-label="Primer gas de emisión"></div>
       <div class="th" id="thB" tabindex="0" role="slider" aria-label="Segundo gas de emisión"></div>
       <span class="thl" id="lA"></span><span class="thl" id="lB"></span></div>
-    <div class="hr" style="top:594px"></div>
+    <div class="hr mx" style="top:594px"></div>
 
-    <div class="lab" style="left:22px;top:606px">Estrellas</div><div class="val" id="vStars" style="left:66px;top:625px"></div>
-    <div class="fader" id="fStars" style="left:22px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Estrellas"><i class="t"></i><i class="f"></i><i class="k"></i></div>
-    <div class="lab" style="left:118px;top:606px">Deriva</div><div class="val" id="vDrift" style="left:162px;top:625px"></div>
-    <div class="fader" id="fDrift" style="left:118px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Deriva"><i class="t"></i><i class="f"></i><i class="k"></i></div>
-    <div class="lab" style="left:214px;top:606px">Meteoros</div><div class="val" id="vMet" style="left:258px;top:625px"></div>
-    <div class="fader" id="fMet" style="left:214px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Meteoros"><i class="t"></i><i class="f"></i><i class="k"></i></div>
+    <div class="lab mx" style="left:22px;top:606px">Estrellas</div><div class="val mx" id="vStars" style="left:66px;top:625px"></div>
+    <div class="fader mx" id="fStars" style="left:22px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Estrellas"><i class="t"></i><i class="f"></i><i class="k"></i></div>
+    <div class="lab mx" style="left:118px;top:606px">Deriva</div><div class="val mx" id="vDrift" style="left:162px;top:625px"></div>
+    <div class="fader mx" id="fDrift" style="left:118px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Deriva"><i class="t"></i><i class="f"></i><i class="k"></i></div>
+    <div class="lab mx" style="left:214px;top:606px">Meteoros</div><div class="val mx" id="vMet" style="left:258px;top:625px"></div>
+    <div class="fader mx" id="fMet" style="left:214px;top:620px;width:58px" tabindex="0" role="slider" aria-label="Meteoros"><i class="t"></i><i class="f"></i><i class="k"></i></div>
   </div>
 </div>
 
@@ -279,7 +285,7 @@ function phaseName(e){const f=e.illum,w=e.waxing;
 
 const KEY='cosmos:state:v9';
 // En pantallas estrechas el cielo visible está arriba: posiciones propias mientras no se arrastren
-const MOBILE_POS={nebX:.56,nebY:.27,galX:.2,galY:.09};
+const MOBILE_POS={nebX:.5,nebY:.4,galX:.24,galY:.1};
 const DEFAULTS={nebula:.5,style:0,hueA:VNM(455),hueB:VNM(656),texture:.75,sign:Math.floor(sky(new Date()).sun/30),stars:.6,drift:.55,meteors:.3,lines:true,galX:.12,galY:.17,nebX:.33,nebY:.45,panelX:null,panelY:null};
 const S={...DEFAULTS,...(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}})()};
 for(const k of['nebula','style','hueA','hueB','texture','stars','drift','galX','galY','nebX','nebY']){const v=Number(S[k]);S[k]=Number.isFinite(v)?Math.min(1,Math.max(0,v)):DEFAULTS[k];}
@@ -324,6 +330,7 @@ void main(){
 
 const COMMON=`#version 300 es
 precision highp float; precision highp sampler3D;
+uniform highp float uMd;
 uniform highp vec2 uRes,uFrame; uniform highp float uTime,uT; uniform sampler3D uNoise; uniform vec2 uPar,uTL,uJolt; uniform float uStreak;
 out vec4 frag;
 highp vec2 cssPx(){ return vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*(uFrame/uRes); }
@@ -340,7 +347,7 @@ uniform vec3 uPal[7]; uniform float uNeb,uTex,uHueA,uHueB,uGal,uSty; uniform hig
 vec3 pal(float h){ float f=clamp(h,0.,1.)*6.; int i=min(5,int(floor(f))); float k=smoothstep(0.,1.,f-float(i)); return mix(uPal[i],uPal[i+1],k); }
 vec4 galaxy(highp vec2 p){
   if(uGal<=.001) return vec4(0.);
-  float size=mix(.14,.42,uGal)*min(uFrame.x,uFrame.y)*1.25;
+  float size=mix(.14,.42,uGal)*uMd*1.25;
   highp vec2 d=(p-uGalPos*uFrame)/size;
   float c=cos(uGalRot),s=sin(uGalRot); d=vec2(c*d.x-s*d.y,s*d.x+c*d.y); d.y/=uGalTilt;
   float r=length(d); if(r>1.6) return vec4(0.);
@@ -365,7 +372,7 @@ vec4 galaxy(highp vec2 p){
 //   1    cúmulo abierto: el gas se dispersa y queda polvo azul de reflexión
 // ---------------------------------------------------------------------------------
 uniform vec4 uProto[8];   // estrellas jóvenes: x, y (px CSS), brillo 0–1, tamaño
-float NR(){ return .5*min(uFrame.x,uFrame.y); }
+float NR(){ return .5*uMd; }
 float pillars(vec2 dir,float r,float z,float er){
   float n=N(vec3(dir*.42+vec2(.13,.71),r*.5+z),0);
   float n2=N(vec3(dir*1.1+vec2(.4,.2),r*1.3+z+.3),2);
@@ -409,7 +416,7 @@ float cloudL(highp vec2 p,float t,vec2 warp,float z){
 }
 void main(){
   highp vec2 p=cssPx(); highp vec2 w=p/unitPx(); float t=uT, s=uNeb;
-  float md=min(uFrame.x,uFrame.y), R=NR();
+  float md=uMd, R=NR();
   highp vec2 c=uNebPos*uFrame, d=p-c; float dist=length(d), r=dist/R;
   float strat=1., dens=cloudD(p,t,strat);
   // Luz de la estrella central, con sombras (marcha hacia ella a través del gas)
@@ -630,7 +637,7 @@ try{
 
 let W=0,H=0,dpr=1,nebScale=coarse?.32:.5;
 // calidad adaptativa: si los fotogramas tardan, baja la resolución enseguida (no tras 30 fotogramas lentos)
-const q={res:1,acc:0,n:0,t:0,skip:coarse?1:0,f:0};
+const q={res:1,acc:0,n:0,t:0,skip:coarse?1:0,f:0,key:''};
 function resize(){
   const r=frame.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(coarse?1:2,devicePixelRatio||1)*q.res;
   canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));
@@ -649,6 +656,8 @@ const tl={x:0,y:0,tx:0,ty:0,streak:0};
 // la nebulosa (con sus estrellas jóvenes) es la capa más lejana: se mueve poco con el ratón y,
 // al viajar en el tiempo, se desliza un poco con un resorte y vuelve sola a su sitio
 const nOff={x:0,y:0,sx:0,sy:0};
+// base de tamaño del cielo: en escritorio es el lado corto; en un móvil vertical, algo mayor para llenar la pantalla
+const port=()=>W<760&&H>W*1.2, MD=()=>port()?Math.min(W*1.3,H*.62):Math.min(W,H);
 function pos(k){return W<760&&S[k]===DEFAULTS[k]?MOBILE_POS[k]:S[k];}
 // Estrellas jóvenes de la nebulosa: la central y siete más, repartidas con el ángulo áureo.
 // Cada una se enciende en su momento al girar la perilla, como las nubes que van apareciendo en el cielo de nubes.
@@ -667,7 +676,7 @@ function stepProto(dt){const tx=pos('nebX')*W,ty=pos('nebY')*H;
   for(let i=0;i<8;i++){const a=pAnc[i];if(isNaN(a.x)||reduce){a.x=tx;a.y=ty;a.vx=a.vy=0;continue;}
     const w=P_OM[i],z=P_Z[i];for(let n=0;n<2;n++){const h=dt/2;
       a.vx+=(w*w*(tx-a.x)-2*z*w*a.vx)*h;a.vy+=(w*w*(ty-a.y)-2*z*w*a.vy)*h;a.x+=a.vx*h;a.y+=a.vy*h;}}}
-function protoStars(){const md=Math.min(W,H),R=.5*md,s=nebAnim,
+function protoStars(){const md=MD(),R=.5*md,s=nebAnim,
     ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);},
     rim=(.16*ss(.12,.45,s)+.42*ss(.55,.95,s)+.2)*R;
   for(let i=0;i<8;i++){const L=PROTO_LAY[i],on=PROTO_ON[i],b=Math.min(1,Math.max(0,(s-on)/.05)),edge=L[0]==='rim';
@@ -686,9 +695,10 @@ function protoStars(){const md=Math.min(W,H),R=.5*md,s=nebAnim,
   return protoBuf;}
 // Con más exposición se revelan más detalles de la nebulosa (filamentos, nudos, sombras)
 const detailOf=e=>.75*Math.min(1,Math.max(0,(e-.3)/.7))**.9;
-function setCommon(u,w,h){gl.uniform2f(u.uRes,w,h);gl.uniform2f(u.uFrame,W,H);gl.uniform1f(u.uTime,clock);gl.uniform1f(u.uT,simT);gl.uniform2f(u.uPar,par.x,par.y);if(u.uTL)gl.uniform2f(u.uTL,tl.x,tl.y);if(u.uStreak)gl.uniform1f(u.uStreak,tl.streak);if(u.uJolt)gl.uniform2f(u.uJolt,nOff.sx,nOff.sy);gl.uniform2f(u.uNebPos,pos('nebX')+nOff.x/W,pos('nebY')+nOff.y/H);gl.uniform1f(u.uNeb,nebAnim);if(u.uProto)gl.uniform4fv(u.uProto,protoStars());if(u.uSty)gl.uniform1f(u.uSty,styAnim);
+function setCommon(u,w,h){gl.uniform2f(u.uRes,w,h);if(u.uMd)gl.uniform1f(u.uMd,MD());gl.uniform2f(u.uFrame,W,H);gl.uniform1f(u.uTime,clock);gl.uniform1f(u.uT,simT);gl.uniform2f(u.uPar,par.x,par.y);if(u.uTL)gl.uniform2f(u.uTL,tl.x,tl.y);if(u.uStreak)gl.uniform1f(u.uStreak,tl.streak);if(u.uJolt)gl.uniform2f(u.uJolt,nOff.sx,nOff.sy);gl.uniform2f(u.uNebPos,pos('nebX')+nOff.x/W,pos('nebY')+nOff.y/H);gl.uniform1f(u.uNeb,nebAnim);if(u.uProto)gl.uniform4fv(u.uProto,protoStars());if(u.uSty)gl.uniform1f(u.uSty,styAnim);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_3D,R.noise);gl.uniform1i(u.uNoise,0);}
 function draw(now){
+  if(coarse&&last&&now-last<30){requestAnimationFrame(draw);return;}   // móvil: 30 fps bastan para un cielo lento
   const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
   if(!reduce){clock+=dt;simT+=dt*(S.drift*2.6);}
   // la nebulosa pasa de una etapa a otra con suavidad
@@ -704,10 +714,11 @@ function draw(now){
   if(!coarse){if(dt>.034){if(++slow>30&&nebScale>.3){nebScale-=.05;slow=0;resize();}}else slow=Math.max(0,slow-1);}   // escritorio: igual que siempre
   else{const raw=last0?now-last0:16;last0=now;q.t+=raw;if(q.t>1200&&raw<250){q.acc+=raw;q.n++;}
    if(q.n>=12){const avg=q.acc/q.n;q.acc=q.n=0;
-     if(avg>40){if(nebScale>.2)nebScale=Math.max(.2,nebScale-.08);if(q.res>.55)q.res=Math.max(.55,q.res-.15);if(avg>60)q.skip=Math.min(2,q.skip+1);resize();}}}
+     if(avg>45){if(nebScale>.2)nebScale=Math.max(.2,nebScale-.08);if(q.res>.55)q.res=Math.max(.55,q.res-.15);if(avg>60)q.skip=Math.min(2,q.skip+1);resize();}}}
 
   let u;
-  if(q.f++%(q.skip+1)===0){   // en equipos lentos el gas (que cambia despacio) se recalcula un fotograma sí y otro no
+  const nk=coarse?[pos('nebX')*W+nOff.x,pos('nebY')*H+nOff.y,pos('galX')*W,pos('galY')*H,nebAnim*400,styAnim*400,S.hueA*400,S.hueB*400,S.texture*400,W,H].map(Math.round).join():'';
+  if(q.f++%(q.skip+1)===0||nk!==q.key){q.key=nk;   // en equipos lentos el gas (que cambia despacio) se recalcula un fotograma sí y otro no
   gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);gl.viewport(0,0,R.tw,R.th);
   u=R.neb.u;gl.useProgram(R.neb.p);setCommon(u,R.tw,R.th);
   gl.uniform3fv(u.uPal,PAL);gl.uniform1f(u.uTex,detailOf(S.texture));gl.uniform1f(u.uHueA,S.hueA);gl.uniform1f(u.uHueB,S.hueB);
@@ -733,7 +744,7 @@ function drawChart(){
   if(!W)return;
   ecl.setAttribute('d',`M${-40},${H*.5} Q${W*.42},${-H*.02} ${W+40},${H*.36}`);
   ecl.style.opacity=S.lines?1:0;
-  const small=W<760,F=FIG[S.sign],size=small?Math.min(W*.26,96):Math.min(W*.2,H*.3),[cx,cy]=eclipticPt(.62);
+  const small=W<760,F=FIG[S.sign],size=small?Math.min(W*.34,140):Math.min(W*.2,H*.3),[cx,cy]=eclipticPt(.62);
   // en móvil la figura va arriba a la derecha, sobre el titular
   const ox=small?W-size-22:cx-size/2,oy=small?20:Math.max(16,cy-size*.45);
   while(fig.firstChild)fig.removeChild(fig.firstChild);
@@ -1041,8 +1052,8 @@ for(const key in faders){const el=faders[key][0];
 // Arrastrar por el cielo la nebulosa (desde su estrella) o la galaxia
 let drag=null;
 function pickAt(x,y){
-  if(Math.hypot(x-pos('nebX')*W,y-pos('nebY')*H)<Math.max(34,Math.min(W,H)*.06))return['nebX','nebY'];
-  const g=Math.min(W,H)*.25;if(Math.hypot(x-pos('galX')*W,y-pos('galY')*H)<g*.6)return['galX','galY'];
+  if(Math.hypot(x-pos('nebX')*W,y-pos('nebY')*H)<Math.max(34,MD()*.06))return['nebX','nebY'];
+  const g=MD()*.25;if(Math.hypot(x-pos('galX')*W,y-pos('galY')*H)<g*.6)return['galX','galY'];
   return null;}
 canvas.addEventListener('pointermove',e=>{const r=frame.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   if(drag){S[drag.k[0]]=clamp((x-drag.dx)/W,.02,.98);S[drag.k[1]]=clamp((y-drag.dy)/H,.02,.98);changed();return;}
@@ -1054,8 +1065,9 @@ canvas.addEventListener('pointerup',()=>{drag=null;canvas.classList.remove('grab
 
 // Panel arrastrable y escalado en pantallas pequeñas
 const panel=$('panel'),grip=$('grip');
-function placePanel(){const small=W<760,k=Math.min(1,(W-24)/320,(small?H-86:H*.96)/656);panel.style.transform=`scale(${k})`;
-  const pw=320*k,ph=656*k;
+function placePanel(){const small=W<760,PH=small?540:656;panel.classList.toggle('compact',small);
+  const k=Math.min(small?1.3:1,(W-24)/320,(small?H-86:H*.96)/PH);panel.style.transform=`scale(${k})`;
+  const pw=320*k,ph=PH*k;
   // en móvil la hoja se apoya sobre el botón "Instrumentos" y no se arrastra
   let x=small?(W-pw)/2:S.panelX??W-pw-Math.max(32,W*.06),y=small?H-ph-74:S.panelY??(H-ph)/2;
   panel.style.left=clamp(x,8,Math.max(8,W-pw-8))+'px';panel.style.top=clamp(y,8,Math.max(8,H-ph-8))+'px';}
