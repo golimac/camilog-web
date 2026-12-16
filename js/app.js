@@ -451,6 +451,23 @@ function setInert(on, except) {
   if (!on) ['#menuScreen', '#caseOverlay', '#playerSheet'].forEach((s) => { const e = $(s); if (e) e.inert = false; });
 }
 
+let caseAudios = [];
+function bindTracks(root) {
+  $$('.trk', root).forEach((li) => {
+    const a = $('audio', li), btn = $('.trk-btn', li), bar = $('input', li), time = $('.trk-time', li), ic = $('span', btn);
+    caseAudios.push(a);
+    const sync = () => {
+      ic.textContent = a.paused ? '▶' : '❚❚'; li.classList.toggle('on', !a.paused);
+      time.textContent = a.duration ? `${fmt(a.currentTime)} / ${fmt(a.duration)}` : fmt(a.currentTime);
+      if (a.duration && document.activeElement !== bar) bar.value = (a.currentTime / a.duration) * 100;
+    };
+    btn.addEventListener('click', () => {
+      if (a.paused) { caseAudios.forEach((o) => o !== a && o.pause()); player.audio.pause(); a.play().catch(() => {}); } else a.pause();
+    });
+    bar.addEventListener('input', () => { if (a.duration) a.currentTime = (bar.value / 100) * a.duration; sync(); });
+    ['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended'].forEach((ev) => a.addEventListener(ev, sync));
+  });
+}
 function renderCase(id) {
   const i = PR.cases.findIndex((c) => c.id === id); if (i < 0) return;
   const c = PR.cases[i]; const L = (k) => T('projects.labels.' + k);
@@ -465,7 +482,17 @@ function renderCase(id) {
   }).join('');
   const links = c.links?.length ? `<div class="field"><span class="mono">${esc(L('links'))}</span><div class="links">${c.links.map((l) =>
     `<a class="arrow-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(pick(l.label))} ${ICON.ne}</a>`).join('')}</div></div>` : '';
-  const media = caseMedia(c);
+  const media = caseMedia(c).filter((m) => m.type !== 'audio' && m.type !== 'heading');
+  const audios = caseMedia(c).filter((m) => m.type === 'audio');
+  const audioHead = caseMedia(c).find((m) => m.type === 'heading');
+  caseAudios.forEach((a) => a.pause()); caseAudios = [];
+  const tracks = audios.length ? `<div class="field case-audio"><span class="mono">${esc(pick(audioHead?.caption) || '')}</span><ul class="tracks">${audios.map((m, k) => `
+      <li class="trk" data-k="${k}">
+        <button type="button" class="trk-btn" aria-label="${esc(T('music.play'))}: ${esc(pick(m.caption))}"><span aria-hidden="true">▶</span></button>
+        <div class="trk-body"><span class="trk-title">${esc(pick(m.caption))}</span>
+          <div class="trk-bar mono"><input type="range" min="0" max="100" step="0.1" value="0" aria-label="${esc(T('music.seek'))}: ${esc(pick(m.caption))}"><span class="trk-time">0:00</span></div></div>
+        <audio preload="none" src="${esc(m.src)}"></audio>
+      </li>`).join('')}</ul></div>` : '';
   const fig = (m) => {
     const alt = esc(pick(m.alt)); const cap = m.caption ? `<figcaption class="mono">${esc(pick(m.caption))}</figcaption>` : '';
     if (m.type === 'heading') return `<h3 class="media-heading mono">${esc(pick(m.caption))}</h3>`;
@@ -484,12 +511,13 @@ function renderCase(id) {
       <span class="case-meta mono"><span>${pad2(i + 1)} /${pad2(PR.cases.length)}</span><span>${esc(c.years)}</span></span>
     </div>
     <div class="case-head"><h2 class="case-name" id="caseTitle">${nameHTML(c)}</h2>${c.tagline ? `<p class="case-tagline">${esc(pick(c.tagline))}</p>` : ''}${c.tagline ? '' : `<p class="case-role">${esc(pick(c.role))}</p>`}</div>
-    <div class="case-fields">${fields}${links}</div>
+    <div class="case-fields">${fields}${tracks}${links}</div>
     ${gallery}
     <div class="case-pager">
       <button type="button" data-go="${prev.id}"><span class="mono">← ${esc(T('ui.prev'))}</span><span>${esc(fullName(prev))}</span></button>
       <button type="button" class="next" data-go="${next.id}"><span class="mono">${esc(T('ui.next'))} →</span><span>${esc(fullName(next))}</span></button>
     </div>`;
+  bindTracks($('#caseInner'));
   $('#caseClose').onclick = () => closeCase();
   $$('[data-go]', $('#caseInner')).forEach((b) => (b.onclick = () => {
     history.replaceState({ case: b.dataset.go }, '', '#proyectos/' + b.dataset.go);
@@ -511,7 +539,7 @@ function openCase(id, push = true, trigger) {
 }
 function doCloseCase() {
   const ov = overlay(); if (ov.hidden) return;
-  ov.classList.remove('open'); currentCase = null;
+  ov.classList.remove('open'); currentCase = null; caseAudios.forEach((a) => a.pause());
   const sheet = $('#caseSheet'); sheet.style.transform = '';
   setTimeout(() => { if (!ov.classList.contains('open')) ov.hidden = true; }, mqDesktop.matches ? 650 : 400);
   setInert(false); document.body.classList.remove('locked');

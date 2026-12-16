@@ -343,5 +343,18 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 @media (min-width:900px){.media-note{margin-top:calc(8px - var(--pad))}}
 @media (max-width:899px){.media-note{margin-top:-4px}}
 
-.media-heading{grid-column:1/-1;margin:24px 0 -4px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-size:13px}
-.media.audio audio{width:100%;height:44px}
+/* pistas de audio dentro del caso */
+.tracks{display:grid;gap:0}
+.trk{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.trk:first-child{border-top:0;padding-top:0}
+.trk:last-child{padding-bottom:0}
+.trk audio{display:none}
+.trk-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;font-size:12px;cursor:pointer;transition:background .2s,color .2s}
+.trk-btn:hover,.trk.on .trk-btn{background:var(--ink);color:var(--bg)}
+.trk-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.trk-title{font-size:19px;line-height:1.3}
+.trk-bar{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:6px;color:var(--mute)}
+.trk-bar input{width:100%;accent-color:var(--ink);height:16px;margin:0}
+.trk-time{min-width:13ch;text-align:right;white-space:nowrap}
+.field .trk::before{content:none}
+.field .trk{max-width:none}
