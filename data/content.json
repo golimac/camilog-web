@@ -110,8 +110,8 @@
    "TODO-REVISAR": true
   },
   "music": {
-   "es": "Música",
-   "en": "Music",
+   "es": "Musicalización y sonorización",
+   "en": "Music and sound design",
    "TODO-REVISAR": true
   },
   "contact": {
@@ -488,8 +488,8 @@
  },
  "music": {
   "title": {
-   "es": "Música",
-   "en": "Music",
+   "es": "Musicalización y sonorización",
+   "en": "Music and sound design",
    "TODO-REVISAR": true
   },
   "intro": {
