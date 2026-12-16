@@ -219,6 +219,11 @@
     "es": "Clientes",
     "en": "Clients",
     "TODO-REVISAR": true
+   },
+   "did": {
+    "es": "Lo que hice",
+    "en": "What I did",
+    "TODO-REVISAR": true
    }
   }
  },
@@ -324,8 +329,8 @@
      "en": "Sentido EME / Inanna"
     },
     "text": {
-     "es": "Director de Operaciones Tecnológicas. Consultor externo desde agosto de 2021, director desde enero de 2022 y, a partir de enero de 2027, consultor de tecnología de la marca.",
-     "en": "Director of Technology Operations. External consultant since August 2021, director since January 2022 and, from January 2027, technology consultant for the brand.",
+     "es": "Director de Operaciones Tecnológicas (CTO) y socio fundador.",
+     "en": "Director of Technology Operations (CTO) and founding partner.",
      "TODO-REVISAR": true
     },
     "case": "sentido-eme"
