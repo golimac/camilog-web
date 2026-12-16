@@ -34,13 +34,16 @@
      "key": "built",
      "list": [
       {
-       "es": "Índice EME de Bienestar",
-       "en": "EME Wellbeing Index",
-       "TODO-REVISAR": true
+       "es": "Equilibrio Elemental",
+       "en": "Equilibrio Elemental"
       },
       {
-       "es": "Lectura de Bienestar EME",
-       "en": "EME Wellbeing Reading",
+       "es": "Pulso",
+       "en": "Pulso"
+      },
+      {
+       "es": "Lectura de Bienestar EME (individual y organizacional)",
+       "en": "EME Wellbeing Reading (individual and organizational)",
        "TODO-REVISAR": true
       },
       {
@@ -50,18 +53,28 @@
       },
       {
        "es": "Pulso de Vida (demo)",
-       "en": "Pulso de Vida (demo)",
-       "TODO-REVISAR": true
+       "en": "Pulso de Vida (demo)"
       }
      ]
     },
     {
      "key": "result",
      "text": {
-      "es": "Participación sostenida superior al 70 % y mejora promedio de 11 % en el Índice EME de Bienestar. Resultado según la empresa.",
-      "en": "Sustained participation above 70% and an average 11% improvement in the EME Wellbeing Index. Result as reported by the company.",
+      "es": "Participación sostenida superior al 70 % y mejora promedio de 11 % en el Índice EME de Bienestar. Resultado según las empresas participantes.",
+      "en": "Sustained participation above 70% and an average 11% improvement in the EME Wellbeing Index. Result as reported by the participating companies.",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "key": "clients",
+     "names": [
+      "Comfama",
+      "Protección",
+      "EPM",
+      "Haceb",
+      "Globant",
+      "Corbeta"
+     ]
     }
    ],
    "links": [

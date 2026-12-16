@@ -327,3 +327,6 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 .proj-row:hover .name-note{color:#b9b9b4}
 .hover-thumb .name-note{display:block;font-size:.4em}
 @media (max-width:899px){.tile .name-note{display:block;margin:.25em 0 0;font-size:.6em}}
+
+.field .names{display:flex;flex-wrap:wrap;gap:4px 0;font-size:19px;line-height:1.35;max-width:none}
+.field .names span:not(:last-child)::after{content:"·";margin:0 .55em;color:var(--mute)}

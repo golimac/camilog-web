@@ -214,6 +214,11 @@
     "es": "Producto principal",
     "en": "Main product",
     "TODO-REVISAR": true
+   },
+   "clients": {
+    "es": "Clientes",
+    "en": "Clients",
+    "TODO-REVISAR": true
    }
   }
  },

@@ -458,6 +458,7 @@ function renderCase(id) {
   const fields = c.fields.map((f) => {
     let body = '';
     if (f.text) body = `<p>${esc(pick(f.text))}</p>`;
+    if (f.names) body = `<p class="names">${f.names.map((n) => `<span>${esc(n)}</span>`).join('')}</p>`;
     if (f.list) body = `<ul>${f.list.map((x, k) => `<li data-n="${pad2(k + 1)}">${esc(pick(x))}</li>`).join('')}</ul>`;
     return `<div class="field"><span class="mono">${esc(L(f.key))}</span><div>${body}</div></div>`;
   }).join('');
