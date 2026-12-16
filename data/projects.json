@@ -17,8 +17,8 @@
     {
      "key": "role",
      "text": {
-      "es": "Director de Operaciones Tecnológicas. Consultor externo desde agosto de 2021, director desde enero de 2022 y, a partir de enero de 2027, consultor de tecnología de la marca.",
-      "en": "Director of Technology Operations. External consultant since August 2021, director since January 2022 and, from January 2027, technology consultant for the brand.",
+      "es": "Director de Operaciones Tecnológicas. Consultor externo desde agosto de 2021, director desde enero de 2022 y, a partir de enero de 2027, consultor de tecnología de la marca. No diseñé la marca: me encargué de su cuidado y de crear piezas gráficas acordes, por ejemplo para redes.",
+      "en": "Director of Technology Operations. External consultant since August 2021, director since January 2022 and, from January 2027, technology consultant for the brand. I did not design the brand: I looked after it and created matching graphic pieces, for example for social media.",
       "TODO-REVISAR": true
      }
     },
@@ -89,7 +89,44 @@
      "href": "https://sentidoeme.com/equilibrio/"
     }
    ],
-   "media": []
+   "media": [
+    {
+     "type": "image",
+     "src": "img/casos/sentido-eme-01.jpg",
+     "small": "img/casos/sentido-eme-01-640.jpg",
+     "w": 1600,
+     "h": 900,
+     "size": "half",
+     "alt": {
+      "es": "Inicio de sentidoeme.com: logotipo de Sentido Eme en blanco sobre un degradado rosa y círculos concéntricos",
+      "en": "sentidoeme.com home: white Sentido Eme logo over a pink gradient with concentric circles",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Inicio de sentidoeme.com",
+      "en": "sentidoeme.com home",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/sentido-eme-02.jpg",
+     "small": "img/casos/sentido-eme-02-640.jpg",
+     "w": 1600,
+     "h": 900,
+     "size": "half",
+     "alt": {
+      "es": "Otra sección de sentidoeme.com: «Emocional, Mental, Espiritual» sobre un degradado azul",
+      "en": "Another section of sentidoeme.com: “Emotional, Mental, Spiritual” over a blue gradient",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Otra sección de sentidoeme.com",
+      "en": "Another section of sentidoeme.com",
+      "TODO-REVISAR": true
+     }
+    }
+   ]
   },
   {
    "id": "oq2",

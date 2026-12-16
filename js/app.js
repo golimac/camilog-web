@@ -37,7 +37,7 @@ const nameHTML = (c) => esc(pick(c.name)) + (c.nameNote ? ` <small class="name-n
 /* material visual de un caso: images (antiguo) y media se unen; cada pieza es image, video o embed */
 const caseMedia = (c) => [...(c.images || []).map((m) => ({ type: 'image', ...m })), ...(c.media || [])];
 const firstImage = (c) => caseMedia(c).find((m) => m.type === 'image' || m.poster);
-const mediaSrc = (m) => (m.type === 'image' ? m.src : m.poster);
+const mediaSrc = (m) => m.small || (m.type === 'image' ? m.src : m.poster); /* versión liviana para miniaturas */
 
 /* ---------- inicio ---------- */
 async function init() {
@@ -120,7 +120,7 @@ function renderHero() {
   const lines = get('hero.roleLines')[lang] || get('hero.roleLines').es;
   const tiles = PR.cases.map((c, i) => {
     const img = firstImage(c);
-    return `<a class="tile" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(fullName(c))}">
+    return `<a class="tile${img ? ' has-img' : ''}" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(fullName(c))}">
       <span class="mono">${pad2(i + 1)}</span>
       ${img ? `<img class="tile-img" src="${esc(mediaSrc(img))}" alt="" loading="lazy">` : ''}
       <span class="tile-name">${nameHTML(c)}</span></a>`;
@@ -469,7 +469,7 @@ function renderCase(id) {
     let el = '';
     if (m.type === 'video') el = `<video controls playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ''} ${m.alt ? `aria-label="${alt}"` : ''}><source src="${esc(m.src)}"></video>`;
     else if (m.type === 'embed') el = `<iframe src="${esc(m.src)}" title="${alt}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    else el = `<img src="${esc(m.src)}" alt="${alt}" ${m.w ? `width="${m.w}" height="${m.h}"` : ''} loading="lazy">`;
+    else el = `<img src="${esc(m.src)}" ${m.small ? `srcset="${esc(m.small)} 640w, ${esc(m.src)} 1600w" sizes="(min-width:900px) 45vw, 100vw"` : ''} alt="${alt}" ${m.w ? `width="${m.w}" height="${m.h}"` : ''} loading="lazy">`;
     return `<figure class="media ${m.type}${m.size === 'half' ? ' half' : ''}">${el}${cap}</figure>`;
   };
   const gallery = media.length ? `<div class="case-gallery">${media.map(fig).join('')}</div>` : '';
