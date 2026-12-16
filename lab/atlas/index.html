@@ -16,6 +16,7 @@
   .frame{position:relative;width:100%;height:100vh;height:100dvh;min-height:560px;overflow:hidden;isolation:isolate}
   #sky{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s ease}
   #sky.ready{opacity:1}
+  @media (pointer:coarse){#sky{touch-action:none}}
   #sky.grab{cursor:grab}#sky.grabbing{cursor:grabbing}
 
   /* Constelación y eclíptica */
@@ -146,6 +147,12 @@
     /* hoja compacta: solo la carta, la rueda y las tres perillas */
     .panel.compact{height:540px}
     .panel.compact .mx{display:none}
+    /* mientras ajustas algo, la hoja se vuelve transparente y solo queda el control que tocas */
+    .panel.compact{transition:opacity .35s,translate .35s cubic-bezier(.2,.8,.2,1),background-color .3s,box-shadow .3s}
+    .panel.compact>*,.panel.compact .ring{transition:opacity .3s}
+    .panel.compact.peek{background-color:transparent;box-shadow:0 0 0 1px transparent}
+    .panel.compact.peek>*:not(.keep),.panel.compact.peek .ring:not(.keep){opacity:0}
+    .panel.compact.peek .keep{text-shadow:0 1px 8px rgba(4,5,10,.9)}
     #figure text{font-size:12.5px}
     #figure .glyph{font-size:15px}
     #figure .eclGlyph,#figure .bodyGlyph{font-size:13px}
@@ -1052,19 +1059,29 @@ for(const key in faders){const el=faders[key][0];
 // Arrastrar por el cielo la nebulosa (desde su estrella) o la galaxia
 let drag=null;
 function pickAt(x,y){
-  if(Math.hypot(x-pos('nebX')*W,y-pos('nebY')*H)<Math.max(34,MD()*.06))return['nebX','nebY'];
-  const g=MD()*.25;if(Math.hypot(x-pos('galX')*W,y-pos('galY')*H)<g*.6)return['galX','galY'];
+  if(Math.hypot(x-pos('nebX')*W,y-pos('nebY')*H)<(coarse?Math.max(56,MD()*.16):Math.max(34,MD()*.06)))return['nebX','nebY'];
+  const g=MD()*.25;if(Math.hypot(x-pos('galX')*W,y-pos('galY')*H)<g*(coarse?.8:.6))return['galX','galY'];
   return null;}
 canvas.addEventListener('pointermove',e=>{const r=frame.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   if(drag){S[drag.k[0]]=clamp((x-drag.dx)/W,.02,.98);S[drag.k[1]]=clamp((y-drag.dy)/H,.02,.98);changed();return;}
   canvas.classList.toggle('grab',!!pickAt(x,y));
-  if(!reduce){par.tx=-(x/W-.5)*16;par.ty=-(y/H-.5)*10;}});
+  if(!reduce&&e.pointerType==='mouse'){par.tx=-(x/W-.5)*16;par.ty=-(y/H-.5)*10;}});
 canvas.addEventListener('pointerdown',e=>{const r=frame.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=pickAt(x,y);
   if(!k)return;canvas.setPointerCapture(e.pointerId);drag={k,dx:x-pos(k[0])*W,dy:y-pos(k[1])*H};canvas.classList.add('grabbing');});
-canvas.addEventListener('pointerup',()=>{drag=null;canvas.classList.remove('grabbing');});
+for(const ev of['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{drag=null;canvas.classList.remove('grabbing');});
 
 // Panel arrastrable y escalado en pantallas pequeñas
 const panel=$('panel'),grip=$('grip');
+// Móvil: al arrastrar la rueda o una perilla, la hoja se aparta para que se vea el cielo cambiar
+{const groups={wheel:['wheel','rTitle','stampBtn'],kNeb:['rings','kNeb','stage-nebula'],kGal:['rings','kGal','stage-style'],kTex:['rings','kTex','stage-texture']};
+ const labs=[...panel.querySelectorAll('.lab')].filter(l=>l.style.top==='494px');labs[0].dataset.k='kNeb';labs[1].dataset.k='kGal';labs[2].dataset.k='kTex';
+ let down=null,tm=0;
+ const end=()=>{down=null;clearTimeout(tm);tm=setTimeout(()=>{panel.classList.remove('peek');panel.querySelectorAll('.keep').forEach(e=>e.classList.remove('keep'));},350);};
+ for(const id in groups)$(id).addEventListener('pointerdown',e=>{if(!panel.classList.contains('compact'))return;clearTimeout(tm);if(down===null&&panel.classList.contains('peek')){panel.classList.remove('peek');panel.querySelectorAll('.keep').forEach(k=>k.classList.remove('keep'));}down={id,x:e.clientX,y:e.clientY};},true);
+ addEventListener('pointermove',e=>{if(!down||panel.classList.contains('peek'))return;
+   if(Math.hypot(e.clientX-down.x,e.clientY-down.y)<5)return;   // un toque corto (elegir un signo) no aparta la hoja
+   clearTimeout(tm);for(const k of groups[down.id])$(k).classList.add('keep');labs.forEach(l=>l.classList.toggle('keep',l.dataset.k===down.id));panel.classList.add('peek');},true);
+ addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);}
 function placePanel(){const small=W<760,PH=small?540:656;panel.classList.toggle('compact',small);
   const k=Math.min(small?1.3:1,(W-24)/320,(small?H-86:H*.96)/PH);panel.style.transform=`scale(${k})`;
   const pw=320*k,ph=PH*k;
