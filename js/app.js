@@ -41,6 +41,11 @@ const ICON = {
 const fullName = (c) => pick(c.name) + (c.nameNote ? ' ' + c.nameNote : '');
 const nameHTML = (c) => esc(pick(c.name)) + (c.nameNote ? ` <small class="name-note">${esc(c.nameNote)}</small>` : '');
 
+/* material visual de un caso: images (antiguo) y media se unen; cada pieza es image, video o embed */
+const caseMedia = (c) => [...(c.images || []).map((m) => ({ type: 'image', ...m })), ...(c.media || [])];
+const firstImage = (c) => caseMedia(c).find((m) => m.type === 'image' || m.poster);
+const mediaSrc = (m) => (m.type === 'image' ? m.src : m.poster);
+
 /* ---------- inicio ---------- */
 async function init() {
   [CFG, C, PR, LAB, MU] = await Promise.all([
@@ -122,10 +127,10 @@ function renderHeader() {
 function renderHero() {
   const lines = get('hero.roleLines')[lang] || get('hero.roleLines').es;
   const tiles = PR.cases.map((c, i) => {
-    const img = c.images?.[0];
+    const img = firstImage(c);
     return `<a class="tile" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(fullName(c))}">
       <span class="mono">${pad2(i + 1)}</span>
-      ${img ? `<img class="tile-img" src="${esc(img.src)}" alt="" loading="lazy">` : ''}
+      ${img ? `<img class="tile-img" src="${esc(mediaSrc(img))}" alt="" loading="lazy">` : ''}
       <span class="tile-name">${nameHTML(c)}</span></a>`;
   }).join('');
   $('#inicio').innerHTML = `
@@ -168,8 +173,8 @@ function bindProjectHover() {
   $$('.proj-row').forEach((row) => {
     const c = PR.cases[+row.dataset.i];
     row.addEventListener('mouseenter', (e) => {
-      const img = c.images?.[0];
-      thumb.innerHTML = img ? `<img src="${esc(img.src)}" alt="">` : `<div class="ht"><span class="mono">${pad2(+row.dataset.i + 1)}</span><b>${nameHTML(c)}</b></div>`;
+      const img = firstImage(c);
+      thumb.innerHTML = img ? `<img src="${esc(mediaSrc(img))}" alt="">` : `<div class="ht"><span class="mono">${pad2(+row.dataset.i + 1)}</span><b>${nameHTML(c)}</b></div>`;
       tx = cx = e.clientX + 24; ty = cy = e.clientY - 120;
       thumb.classList.add('on');
       if (!raf) raf = requestAnimationFrame(loop);
@@ -474,8 +479,16 @@ function renderCase(id) {
   }).join('');
   const links = c.links?.length ? `<div class="field"><span class="mono">${esc(L('links'))}</span><div class="links">${c.links.map((l) =>
     `<a class="arrow-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(pick(l.label))} ${ICON.ne}</a>`).join('')}</div></div>` : '';
-  const gallery = c.images?.length ? `<div class="case-gallery">${c.images.map((im) =>
-    `<img src="${esc(im.src)}" alt="${esc(pick(im.alt))}" ${im.w ? `width="${im.w}" height="${im.h}"` : ''} loading="lazy">`).join('')}</div>` : '';
+  const media = caseMedia(c);
+  const fig = (m) => {
+    const alt = esc(pick(m.alt)); const cap = m.caption ? `<figcaption class="mono">${esc(pick(m.caption))}</figcaption>` : '';
+    let el = '';
+    if (m.type === 'video') el = `<video controls playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ''} ${m.alt ? `aria-label="${alt}"` : ''}><source src="${esc(m.src)}"></video>`;
+    else if (m.type === 'embed') el = `<iframe src="${esc(m.src)}" title="${alt}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    else el = `<img src="${esc(m.src)}" alt="${alt}" ${m.w ? `width="${m.w}" height="${m.h}"` : ''} loading="lazy">`;
+    return `<figure class="media ${m.type}${m.size === 'half' ? ' half' : ''}">${el}${cap}</figure>`;
+  };
+  const gallery = media.length ? `<div class="case-gallery">${media.map(fig).join('')}</div>` : '';
   $('#caseInner').innerHTML = `
     <div class="case-top">
       <button class="case-close" type="button" id="caseClose">← ${esc(T('projects.title'))}</button>

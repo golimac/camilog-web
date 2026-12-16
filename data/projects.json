@@ -1,5 +1,5 @@
 {
- "_nota": "Cada caso admite images (lista de {src, alt{es,en}, w, h}) y pieces. Los campos sin dato verificable se omiten. Sin imágenes, el caso se muestra solo con texto.",
+ "_nota": "Cada caso admite material visual en media: [{type:'image', src, alt{es,en}, w, h, caption{es,en}, size:'half'} | {type:'video', src, poster, alt, caption} | {type:'embed', src (URL de YouTube o Vimeo), alt}]. Por defecto ocupa todo el ancho; size 'half' lo pone en media columna. Los campos sin dato verificable se omiten. Sin material, el caso se muestra solo con texto.",
  "cases": [
   {
    "id": "sentido-eme",
@@ -82,8 +82,7 @@
      "href": "https://sentidoeme.com/mi-lectura"
     }
    ],
-   "images": [],
-   "pieces": []
+   "media": []
   },
   {
    "id": "oq2",
@@ -136,8 +135,7 @@
     }
    ],
    "links": [],
-   "images": [],
-   "pieces": []
+   "media": []
   },
   {
    "id": "marca-pais",
@@ -170,8 +168,7 @@
     }
    ],
    "links": [],
-   "images": [],
-   "pieces": []
+   "media": []
   },
   {
    "id": "movile",
@@ -204,9 +201,8 @@
     }
    ],
    "links": [],
-   "images": [],
-   "pieces": [],
-   "nameNote": "(CycleLogic Mobile Solutions)"
+   "nameNote": "(CycleLogic Mobile Solutions)",
+   "media": []
   }
  ]
 }
