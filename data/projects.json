@@ -23,6 +23,14 @@
      }
     },
     {
+     "key": "product",
+     "text": {
+      "es": "Equilibrio Elemental: un proceso guiado de 6 semanas que llega por WhatsApp dos veces al día, con meditación y respiración por la mañana e introspección con música original por la noche.",
+      "en": "Equilibrio Elemental: a 6-week guided process delivered through WhatsApp twice a day, with meditation and breathing in the morning and guided introspection with original music at night.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
      "key": "built",
      "list": [
       {
@@ -123,6 +131,24 @@
      "caption": {
       "es": "Otra sección de sentidoeme.com",
       "en": "Another section of sentidoeme.com",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/sentido-eme-03.jpg",
+     "small": "img/casos/sentido-eme-03-640.jpg",
+     "w": 1276,
+     "h": 717,
+     "size": "half",
+     "alt": {
+      "es": "Logotipo de Equilibrio Elemental, de Sentido Eme, sobre un degradado violeta y turquesa",
+      "en": "Equilibrio Elemental logo, by Sentido Eme, over a violet and turquoise gradient",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Equilibrio Elemental, producto de Sentido EME",
+      "en": "Equilibrio Elemental, a Sentido EME product",
       "TODO-REVISAR": true
      }
     }

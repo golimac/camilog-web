@@ -209,6 +209,11 @@
     "es": "Enlaces",
     "en": "Links",
     "TODO-REVISAR": true
+   },
+   "product": {
+    "es": "Producto estrella",
+    "en": "Flagship product",
+    "TODO-REVISAR": true
    }
   }
  },
