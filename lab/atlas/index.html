@@ -414,9 +414,9 @@ void main(){
   float strat=1., dens=cloudD(p,t,strat);
   // Luz de la estrella central, con sombras (marcha hacia ella a través del gas)
   float b0=uProto[0].z, tau=0.;
-  if(dens>.02&&b0>.01){ highp vec2 toStar=-d/max(dist,1.); float L=min(dist,R*.55), st=L/5.;
+  if(dens>.02&&b0>.01){ highp vec2 toStar=-d/max(dist,1.); float L=min(dist,R*.55), st=L/float(MARCH);
     vec3 q=vec3(w*.5+vec2(t*.003,-t*.001),t*.0015); vec2 warp=vec2(N(q,2),N(q+vec3(.37,.11,.5),3))-.5;
-    for(int i=0;i<5;i++) tau+=cloudL(p+toStar*st*(float(i)+.5),t,warp,q.z)*st/R; }
+    for(int i=0;i<MARCH;i++) tau+=cloudL(p+toStar*st*(float(i)+.5),t,warp,q.z)*st/R; }
   float light=exp(-tau*mix(4.,13.,uTex));
   float ion=smoothstep(.3,.55,s);                       // el gas se ioniza a partir de la etapa HII
   float illum=b0/(1.+r*r*mix(14.,3.,ion));
@@ -625,22 +625,24 @@ try{
   const nb=compile(NOISE_FS),fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,NS,NS);gl.useProgram(nb.p);gl.uniform1f(nb.u.uN,NS);
   for(let z=0;z<NS;z++){gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,noise,0,z);gl.uniform1f(nb.u.uZ,z);gl.drawArrays(gl.TRIANGLES,0,3);}
   gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_3D);
-  R={noise,neb:compile(NEB_FS),comp:compile(COMP_FS),tex:gl.createTexture(),fb,tw:0,th:0};
+  R={noise,neb:compile(NEB_FS.replace('#version 300 es','#version 300 es\n#define MARCH '+(coarse?3:5))),comp:compile(COMP_FS),tex:gl.createTexture(),fb,tw:0,th:0};
 }catch(e){console.warn(e);frame.insertAdjacentHTML('beforeend','<p class="nogl">Este navegador no puede dibujar el cielo (WebGL2).</p>');}
 
-let W=0,H=0,dpr=1,nebScale=coarse?.4:.5;
+let W=0,H=0,dpr=1,nebScale=coarse?.32:.5;
+// calidad adaptativa: si los fotogramas tardan, baja la resolución enseguida (no tras 30 fotogramas lentos)
+const q={res:1,acc:0,n:0,t:0,skip:coarse?1:0,f:0};
 function resize(){
-  const r=frame.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(coarse?1.5:2,devicePixelRatio||1);
+  const r=frame.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(coarse?1:2,devicePixelRatio||1)*q.res;
   canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));
   if(R){const tw=Math.max(2,Math.round(W*nebScale)),th=Math.max(2,Math.round(H*nebScale));
-    if(tw!==R.tw||th!==R.th){R.tw=tw;R.th=th;gl.bindTexture(gl.TEXTURE_2D,R.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,tw,th,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+    if(tw!==R.tw||th!==R.th){R.tw=tw;R.th=th;q.f=0;gl.bindTexture(gl.TEXTURE_2D,R.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,tw,th,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
       for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
       gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,R.tex,0);}}
   placePanel();drawChart();
 }
 
 const PAL=new Float32Array(SP.flat());
-let simT=30,clock=0,last=0,slow=0;
+let simT=30,clock=0,last=0,slow=0,last0=0;
 const par={x:0,y:0,tx:0,ty:0};
 // desplazamiento del cielo al viajar en el tiempo (cada capa lo multiplica por su profundidad)
 const tl={x:0,y:0,tx:0,ty:0,streak:0};
@@ -699,13 +701,19 @@ function draw(now){
    if(!reduce){nOff.sx+=dx*.1;nOff.sy+=dy*.1;const dmp=Math.exp(-dt*1.1);nOff.sx*=dmp;nOff.sy*=dmp;}
    nOff.x=nOff.sx;nOff.y=nOff.sy;}
   stepProto(dt);          // la nebulosa también fluye más rápido
-  if(dt>.034){if(++slow>30&&nebScale>.3){nebScale-=.05;slow=0;resize();}}else slow=Math.max(0,slow-1);
+  if(!coarse){if(dt>.034){if(++slow>30&&nebScale>.3){nebScale-=.05;slow=0;resize();}}else slow=Math.max(0,slow-1);}   // escritorio: igual que siempre
+  else{const raw=last0?now-last0:16;last0=now;q.t+=raw;if(q.t>1200&&raw<250){q.acc+=raw;q.n++;}
+   if(q.n>=12){const avg=q.acc/q.n;q.acc=q.n=0;
+     if(avg>40){if(nebScale>.2)nebScale=Math.max(.2,nebScale-.08);if(q.res>.55)q.res=Math.max(.55,q.res-.15);if(avg>60)q.skip=Math.min(2,q.skip+1);resize();}}}
 
+  let u;
+  if(q.f++%(q.skip+1)===0){   // en equipos lentos el gas (que cambia despacio) se recalcula un fotograma sí y otro no
   gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);gl.viewport(0,0,R.tw,R.th);
-  let u=R.neb.u;gl.useProgram(R.neb.p);setCommon(u,R.tw,R.th);
+  u=R.neb.u;gl.useProgram(R.neb.p);setCommon(u,R.tw,R.th);
   gl.uniform3fv(u.uPal,PAL);gl.uniform1f(u.uTex,detailOf(S.texture));gl.uniform1f(u.uHueA,S.hueA);gl.uniform1f(u.uHueB,S.hueB);
   gl.uniform1f(u.uGal,.6);gl.uniform2f(u.uGalPos,pos('galX')+nOff.x*.8/W,pos('galY')+nOff.y*.8/H);gl.uniform1f(u.uGalRot,-.55);gl.uniform1f(u.uGalTilt,.42);
   gl.drawArrays(gl.TRIANGLES,0,3);
+  }
 
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
   u=R.comp.u;gl.useProgram(R.comp.p);setCommon(u,canvas.width,canvas.height);
