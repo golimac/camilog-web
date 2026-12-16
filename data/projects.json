@@ -266,6 +266,21 @@
       "en": "Equilibrio Elemental - Meditations",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "audio",
+     "src": "audio/pulso-vo-ia.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Pulso - Audio VO generado con IA",
+      "en": "Pulso - AI-generated voice-over audio",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Pulso - Audio VO generado con IA",
+      "en": "Pulso - AI-generated voice-over audio",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
