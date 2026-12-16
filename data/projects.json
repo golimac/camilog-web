@@ -533,6 +533,66 @@
       "en": "OQ2 web development",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-showroom-vr.jpg",
+     "small": "img/casos/oq2-showroom-vr-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Una persona con lentes de realidad virtual en el showroom, frente a una pantalla de Viviendas y Proyectos",
+      "en": "A person wearing virtual reality goggles in the showroom, in front of a Viviendas y Proyectos screen",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-cafe.jpg",
+     "small": "img/casos/oq2-cafe-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Una tableta con el menú interactivo de OQ Café",
+      "en": "A tablet showing the OQ Café interactive menu",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-estudio.jpg",
+     "small": "img/casos/oq2-estudio-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Estudio de audio de OQ2, con consola, monitor, parlante y audífonos",
+      "en": "OQ2 audio studio, with console, monitor, speaker and headphones",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-mesa-camaro.jpg",
+     "small": "img/casos/oq2-mesa-camaro-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Mesa interactiva con una pantalla táctil sobre el Chevrolet Camaro",
+      "en": "Interactive table with a touch screen about the Chevrolet Camaro",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "note",
+     "caption": {
+      "es": "Showroom Explore&Play y estudio de audio",
+      "en": "Explore&Play showroom and audio studio",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
