@@ -186,6 +186,79 @@
     },
     {
      "type": "image",
+     "src": "img/casos/redes-asi-funciona.jpg",
+     "small": "img/casos/redes-asi-funciona-480.jpg",
+     "w": 900,
+     "h": 1125,
+     "size": "fifth",
+     "alt": {
+      "es": "Pieza «Así funciona Equilibrio Elemental», con unos pulmones hechos de flores",
+      "en": "Graphic «Así funciona Equilibrio Elemental», with lungs made of flowers",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/redes-seis-semanas.jpg",
+     "small": "img/casos/redes-seis-semanas-480.jpg",
+     "w": 900,
+     "h": 1125,
+     "size": "fifth",
+     "alt": {
+      "es": "Pieza sobre Equilibrio Elemental, un proceso de 6 semanas por WhatsApp",
+      "en": "Graphic about Equilibrio Elemental, a 6-week process via WhatsApp",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/redes-cierra-el-ano.jpg",
+     "small": "img/casos/redes-cierra-el-ano-480.jpg",
+     "w": 900,
+     "h": 1125,
+     "size": "fifth",
+     "alt": {
+      "es": "Pieza «Cierra el año en Equilibrio», con una mujer riendo",
+      "en": "Graphic «Cierra el año en Equilibrio», with a laughing woman",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/redes-cierra-2026.jpg",
+     "small": "img/casos/redes-cierra-2026-480.jpg",
+     "w": 900,
+     "h": 1125,
+     "size": "fifth",
+     "alt": {
+      "es": "Pieza «Cierra el 2026 en Equilibrio», con un hombre de cara al cielo",
+      "en": "Graphic «Cierra el 2026 en Equilibrio», with a man facing the sky",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/redes-siete-de-diez.jpg",
+     "small": "img/casos/redes-siete-de-diez-480.jpg",
+     "w": 900,
+     "h": 1125,
+     "size": "fifth",
+     "alt": {
+      "es": "Pieza con el resultado: siete de cada diez personas sostienen Equilibrio Elemental",
+      "en": "Graphic with the result: seven out of ten people sustain Equilibrio Elemental",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "note",
+     "caption": {
+      "es": "Piezas para redes sociales y otras comunicaciones",
+      "en": "Pieces for social media and other communications",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
      "src": "img/casos/equilibrio-optimismo.jpg",
      "small": "img/casos/equilibrio-optimismo-480.jpg",
      "w": 1000,
