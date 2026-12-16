@@ -1,48 +1,10 @@
 {
- "_nota": "Cada tema: { \"title\": \"\", \"src\": \"audio/archivo.mp3\", \"note\": {\"es\":\"\",\"en\":\"\"} }. Las colecciones sin temas no se muestran en el reproductor.",
- "collections": [
-  {
-   "id": "eq-meditaciones",
-   "label": {
-    "es": "Equilibrio Elemental - Meditaciones",
-    "en": "Equilibrio Elemental - Meditations",
-    "TODO-REVISAR": true
-   },
-   "tracks": [
-    {
-     "title": "Calidez",
-     "src": "audio/eq-meditaciones-calidez.mp3"
-    }
-   ]
-  },
-  {
-   "id": "bandas",
-   "label": {
-    "es": "Bandas",
-    "en": "Bands"
-   },
-   "tracks": []
-  },
-  {
-   "id": "produccion",
-   "label": {
-    "es": "Producción para video y multimedia",
-    "en": "Production for video and multimedia"
-   },
-   "tracks": []
-  },
-  {
-   "id": "ia",
-   "label": {
-    "es": "Música creada con IA",
-    "en": "AI-created music"
-   },
-   "tracks": []
-  }
- ],
- "download": null,
- "_downloadEjemplo": {
-  "href": "downloads/Tono-Setup.exe",
-  "label": "Tono para Windows"
- }
+  "_nota": "Cada tema: { \"title\": \"\", \"src\": \"audio/archivo.mp3\", \"note\": {\"es\":\"\",\"en\":\"\"} }. Las colecciones sin temas no se muestran en el reproductor.",
+  "collections": [
+    { "id": "bandas", "label": { "es": "Bandas", "en": "Bands" }, "tracks": [] },
+    { "id": "produccion", "label": { "es": "Producción para video y multimedia", "en": "Production for video and multimedia" }, "tracks": [] },
+    { "id": "ia", "label": { "es": "Música creada con IA", "en": "AI-created music" }, "tracks": [] }
+  ],
+  "download": null,
+  "_downloadEjemplo": { "href": "downloads/Tono-Setup.exe", "label": "Tono para Windows" }
 }
