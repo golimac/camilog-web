@@ -166,7 +166,8 @@ function bindProjectHover() {
     const c = PR.cases[+row.dataset.i];
     row.addEventListener('mouseenter', (e) => {
       const img = firstImage(c);
-      thumb.innerHTML = img ? `<img src="${esc(mediaSrc(img))}" alt="">` : `<div class="ht"><span class="mono">${pad2(+row.dataset.i + 1)}</span><b>${nameHTML(c)}</b></div>`;
+      if (!img) return; /* sin imagen del caso no hay miniatura: nunca se muestra una tarjeta vacía */
+      thumb.innerHTML = `<img src="${esc(mediaSrc(img))}" alt="">`;
       tx = cx = e.clientX + 24; ty = cy = e.clientY - 120;
       thumb.classList.add('on');
       if (!raf) raf = requestAnimationFrame(loop);
