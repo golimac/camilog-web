@@ -322,3 +322,8 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .case-overlay{clip-path:none}
 }
+
+.name-note{display:block;font-size:max(.2em,15px);font-weight:400;letter-spacing:-.01em;line-height:1.2;color:var(--mute);margin-top:.5em}
+.tile .name-note{display:inline;font-size:.62em;margin:0 0 0 .3em}
+.proj-row:hover .name-note{color:#b9b9b4}
+.hover-thumb .name-note{display:block;font-size:.4em}

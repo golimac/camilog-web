@@ -37,6 +37,10 @@ const ICON = {
   }
 };
 
+/* nombre de un caso: la nota opcional (nameNote) sale en tamaño menor */
+const fullName = (c) => pick(c.name) + (c.nameNote ? ' ' + c.nameNote : '');
+const nameHTML = (c) => esc(pick(c.name)) + (c.nameNote ? ` <small class="name-note">${esc(c.nameNote)}</small>` : '');
+
 /* ---------- inicio ---------- */
 async function init() {
   [CFG, C, PR, LAB, MU] = await Promise.all([
@@ -119,10 +123,10 @@ function renderHero() {
   const lines = get('hero.roleLines')[lang] || get('hero.roleLines').es;
   const tiles = PR.cases.map((c, i) => {
     const img = c.images?.[0];
-    return `<a class="tile" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(pick(c.name))}">
+    return `<a class="tile" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(fullName(c))}">
       <span class="mono">${pad2(i + 1)}</span>
       ${img ? `<img class="tile-img" src="${esc(img.src)}" alt="" loading="lazy">` : ''}
-      <span class="tile-name">${esc(pick(c.name))}</span></a>`;
+      <span class="tile-name">${nameHTML(c)}</span></a>`;
   }).join('');
   $('#inicio').innerHTML = `
     <p class="hero-name">${esc(T('hero.name'))}</p>
@@ -146,7 +150,7 @@ function renderProjects() {
     <div class="proj-list">${PR.cases.map((c, i) => `
       <a class="proj-row reveal" href="#proyectos/${c.id}" data-case="${c.id}" data-i="${i}">
         <span class="mono">${pad2(i + 1)}</span>
-        <span class="proj-name">${esc(pick(c.name))}</span>
+        <span class="proj-name">${nameHTML(c)}</span>
         <span class="proj-role">${esc(pick(c.role))}</span>
         <span class="proj-year">${esc(c.years)}</span>
       </a>`).join('')}</div>`;
@@ -165,7 +169,7 @@ function bindProjectHover() {
     const c = PR.cases[+row.dataset.i];
     row.addEventListener('mouseenter', (e) => {
       const img = c.images?.[0];
-      thumb.innerHTML = img ? `<img src="${esc(img.src)}" alt="">` : `<div class="ht"><span class="mono">${pad2(+row.dataset.i + 1)}</span><b>${esc(pick(c.name))}</b></div>`;
+      thumb.innerHTML = img ? `<img src="${esc(img.src)}" alt="">` : `<div class="ht"><span class="mono">${pad2(+row.dataset.i + 1)}</span><b>${nameHTML(c)}</b></div>`;
       tx = cx = e.clientX + 24; ty = cy = e.clientY - 120;
       thumb.classList.add('on');
       if (!raf) raf = requestAnimationFrame(loop);
@@ -477,20 +481,20 @@ function renderCase(id) {
       <button class="case-close" type="button" id="caseClose">← ${esc(T('projects.title'))}</button>
       <span class="case-meta mono"><span>${pad2(i + 1)} /${pad2(PR.cases.length)}</span><span>${esc(c.years)}</span></span>
     </div>
-    <div class="case-head"><h2 class="case-name" id="caseTitle">${esc(pick(c.name))}</h2><p class="case-role">${esc(pick(c.role))}</p></div>
+    <div class="case-head"><h2 class="case-name" id="caseTitle">${nameHTML(c)}</h2><p class="case-role">${esc(pick(c.role))}</p></div>
     <div class="case-fields">${fields}${links}</div>
     ${gallery}
     <div class="case-pager">
-      <button type="button" data-go="${prev.id}"><span class="mono">← ${esc(T('ui.prev'))}</span><span>${esc(pick(prev.name))}</span></button>
-      <button type="button" class="next" data-go="${next.id}"><span class="mono">${esc(T('ui.next'))} →</span><span>${esc(pick(next.name))}</span></button>
+      <button type="button" data-go="${prev.id}"><span class="mono">← ${esc(T('ui.prev'))}</span><span>${esc(fullName(prev))}</span></button>
+      <button type="button" class="next" data-go="${next.id}"><span class="mono">${esc(T('ui.next'))} →</span><span>${esc(fullName(next))}</span></button>
     </div>`;
   $('#caseClose').onclick = () => closeCase();
   $$('[data-go]', $('#caseInner')).forEach((b) => (b.onclick = () => {
     history.replaceState({ case: b.dataset.go }, '', '#proyectos/' + b.dataset.go);
     currentCase = b.dataset.go; renderCase(currentCase); $('#caseSheet').scrollTo({ top: 0, behavior: 'instant' });
   }));
-  $('#caseSheet').setAttribute('aria-label', pick(c.name));
-  document.title = `${pick(c.name)} · ${T('meta.title')}`;
+  $('#caseSheet').setAttribute('aria-label', fullName(c));
+  document.title = `${fullName(c)} · ${T('meta.title')}`;
 }
 
 function openCase(id, push = true, trigger) {
