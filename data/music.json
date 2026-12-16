@@ -1,0 +1,10 @@
+{
+  "_nota": "Cada tema: { \"title\": \"\", \"src\": \"audio/archivo.mp3\", \"note\": {\"es\":\"\",\"en\":\"\"} }. Las colecciones sin temas no se muestran en el reproductor.",
+  "collections": [
+    { "id": "bandas", "label": { "es": "Bandas", "en": "Bands" }, "tracks": [] },
+    { "id": "produccion", "label": { "es": "Producción para video y multimedia", "en": "Production for video and multimedia" }, "tracks": [] },
+    { "id": "ia", "label": { "es": "Música creada con IA", "en": "AI-created music" }, "tracks": [] }
+  ],
+  "download": null,
+  "_downloadEjemplo": { "href": "downloads/Tono-Setup.exe", "label": "Tono para Windows" }
+}

@@ -1,0 +1,664 @@
+{
+ "_nota": "Textos del sitio. Cada texto tiene es y en. Donde aparece TODO-REVISAR, la versión en inglés es traducción pendiente de revisión. La frase de valor en inglés viene del CV.",
+ "meta": {
+  "title": {
+   "es": "Camilo Galeano · Productor Creativo Digital",
+   "en": "Camilo Galeano · Digital Creative Producer",
+   "TODO-REVISAR": true
+  },
+  "description": {
+   "es": "Tecnología, diseño, música e IA al servicio de ideas que funcionan.",
+   "en": "Technology, design, music and AI in service of ideas that work."
+  }
+ },
+ "ui": {
+  "skip": {
+   "es": "Saltar al contenido",
+   "en": "Skip to content",
+   "TODO-REVISAR": true
+  },
+  "menu": {
+   "es": "Menú",
+   "en": "Menu",
+   "TODO-REVISAR": true
+  },
+  "close": {
+   "es": "Cerrar",
+   "en": "Close",
+   "TODO-REVISAR": true
+  },
+  "back": {
+   "es": "Volver",
+   "en": "Back",
+   "TODO-REVISAR": true
+  },
+  "cv": {
+   "es": "CV en PDF",
+   "en": "CV in PDF",
+   "TODO-REVISAR": true
+  },
+  "talk": {
+   "es": "Hablemos",
+   "en": "Let's talk",
+   "TODO-REVISAR": true
+  },
+  "soon": {
+   "es": "Próximamente",
+   "en": "Coming soon",
+   "TODO-REVISAR": true
+  },
+  "langLabel": {
+   "es": "Idioma",
+   "en": "Language",
+   "TODO-REVISAR": true
+  },
+  "mainNav": {
+   "es": "Navegación principal",
+   "en": "Main navigation",
+   "TODO-REVISAR": true
+  },
+  "prev": {
+   "es": "Anterior",
+   "en": "Previous",
+   "TODO-REVISAR": true
+  },
+  "next": {
+   "es": "Siguiente",
+   "en": "Next",
+   "TODO-REVISAR": true
+  },
+  "case": {
+   "es": "Caso",
+   "en": "Case",
+   "TODO-REVISAR": true
+  },
+  "mobileNav": {
+   "es": "Barra de navegación",
+   "en": "Navigation bar",
+   "TODO-REVISAR": true
+  },
+  "sheetHandle": {
+   "es": "Desliza hacia abajo para cerrar",
+   "en": "Swipe down to close",
+   "TODO-REVISAR": true
+  }
+ },
+ "nav": {
+  "home": {
+   "es": "Inicio",
+   "en": "Home",
+   "TODO-REVISAR": true
+  },
+  "projects": {
+   "es": "Proyectos",
+   "en": "Projects",
+   "TODO-REVISAR": true
+  },
+  "lab": {
+   "es": "Laboratorio creativo",
+   "en": "Creative lab",
+   "TODO-REVISAR": true
+  },
+  "what": {
+   "es": "Qué hago",
+   "en": "What I do",
+   "TODO-REVISAR": true
+  },
+  "how": {
+   "es": "Cómo trabajo",
+   "en": "How I work",
+   "TODO-REVISAR": true
+  },
+  "path": {
+   "es": "Trayectoria",
+   "en": "Career",
+   "TODO-REVISAR": true
+  },
+  "music": {
+   "es": "Música",
+   "en": "Music",
+   "TODO-REVISAR": true
+  },
+  "contact": {
+   "es": "Contacto",
+   "en": "Contact",
+   "TODO-REVISAR": true
+  }
+ },
+ "hero": {
+  "name": {
+   "es": "Camilo Galeano",
+   "en": "Camilo Galeano"
+  },
+  "roleLines": {
+   "es": [
+    "Productor",
+    "Creativo",
+    "Digital"
+   ],
+   "en": [
+    "Digital",
+    "Creative",
+    "Producer"
+   ],
+   "TODO-REVISAR": true
+  },
+  "roleFull": {
+   "es": "Productor Creativo Digital",
+   "en": "Digital Creative Producer",
+   "TODO-REVISAR": true
+  },
+  "value": {
+   "es": "Tecnología, diseño, música e IA al servicio de ideas que funcionan.",
+   "en": "Technology, design, music and AI in service of ideas that work."
+  },
+  "projects": {
+   "es": "Ver proyectos",
+   "en": "View projects",
+   "TODO-REVISAR": true
+  },
+  "selection": {
+   "es": "Selección",
+   "en": "Selection",
+   "TODO-REVISAR": true
+  }
+ },
+ "projects": {
+  "title": {
+   "es": "Proyectos",
+   "en": "Projects",
+   "TODO-REVISAR": true
+  },
+  "open": {
+   "es": "Abrir caso",
+   "en": "Open case",
+   "TODO-REVISAR": true
+  },
+  "labels": {
+   "need": {
+    "es": "La necesidad",
+    "en": "The need",
+    "TODO-REVISAR": true
+   },
+   "proposal": {
+    "es": "Qué propuse",
+    "en": "What I proposed",
+    "TODO-REVISAR": true
+   },
+   "role": {
+    "es": "Mi papel",
+    "en": "My role",
+    "TODO-REVISAR": true
+   },
+   "built": {
+    "es": "Qué construí o dirigí",
+    "en": "What I built or led",
+    "TODO-REVISAR": true
+   },
+   "result": {
+    "es": "Resultado",
+    "en": "Result",
+    "TODO-REVISAR": true
+   },
+   "milestone": {
+    "es": "Hito",
+    "en": "Milestone",
+    "TODO-REVISAR": true
+   },
+   "chapter": {
+    "es": "Segundo capítulo",
+    "en": "Second chapter",
+    "TODO-REVISAR": true
+   },
+   "links": {
+    "es": "Enlaces",
+    "en": "Links",
+    "TODO-REVISAR": true
+   }
+  }
+ },
+ "lab": {
+  "title": {
+   "es": "Laboratorio creativo",
+   "en": "Creative lab",
+   "TODO-REVISAR": true
+  },
+  "intro": {
+   "es": "Exploraciones personales con IA: experimentos visuales, musicales, narrativos y audiovisuales. Lo que se muestra es el criterio detrás de cada exploración: concebir una idea, explorar posibilidades, dirigir un proceso y evaluar sus resultados. No todo tiene que volverse un proyecto comercial.",
+   "en": "Personal explorations with AI: visual, musical, narrative and audiovisual experiments. What is shown is the judgment behind each exploration: conceiving an idea, exploring possibilities, directing a process and evaluating the results. Not everything has to become a commercial project.",
+   "TODO-REVISAR": true
+  },
+  "empty": {
+   "es": "Las piezas llegan pronto.",
+   "en": "Pieces are coming soon.",
+   "TODO-REVISAR": true
+  }
+ },
+ "what": {
+  "title": {
+   "es": "Qué hago",
+   "en": "What I do",
+   "TODO-REVISAR": true
+  },
+  "items": [
+   {
+    "title": {
+     "es": "Productos digitales",
+     "en": "Digital products",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Aplicaciones web y de escritorio, páginas y herramientas, desde la idea hasta la publicación, con diseño UX/UI y desarrollo asistido por IA.",
+     "en": "Web and desktop applications, pages and tools, from idea to launch, with UX/UI design and AI-assisted development.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "title": {
+     "es": "Dirección y producción",
+     "en": "Direction and production",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Dirección y coordinación de proyectos digitales como product owner o project manager, con equipos de varios países, estrategia digital y QA.",
+     "en": "Direction and coordination of digital projects as product owner or project manager, with teams from several countries, digital strategy and QA.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "title": {
+     "es": "Imágenes, voces y contenidos con IA",
+     "en": "Images, voices and content with AI",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Imágenes, voces y locuciones originales para proyectos y marcas, con dirección creativa y curaduría propias.",
+     "en": "Original images, voices and voice-overs for projects and brands, with my own creative direction and curation.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "title": {
+     "es": "Producción musical, sonora y experiencias multimedia",
+     "en": "Music and sound production, and multimedia experiences",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Composición original, producción instrumental, musicalización y sonorización audiovisual con herramientas tradicionales y de IA, y experiencias interactivas con kioskos, pantallas táctiles, realidad virtual y aumentada.",
+     "en": "Original composition, instrumental production, scoring and audiovisual sound design with traditional and AI tools, and interactive experiences with kiosks, touch screens, virtual and augmented reality.",
+     "TODO-REVISAR": true
+    }
+   }
+  ]
+ },
+ "how": {
+  "title": {
+   "es": "Cómo trabajo",
+   "en": "How I work",
+   "TODO-REVISAR": true
+  },
+  "opening": {
+   "es": "Tomo una necesidad que aún no se ha traducido en una solución tecnológica, la conceptualizo, decido cómo construirla, dirijo su producción y la entrego funcionando para que las personas la usen.",
+   "en": "I take a need that has not yet been turned into a technology solution, conceptualize it, decide how to build it, direct its production and deliver it working so people can use it.",
+   "TODO-REVISAR": true
+  },
+  "steps": [
+   {
+    "title": {
+     "es": "Necesidad",
+     "en": "Need",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Comprender qué hace falta.",
+     "en": "Understand what is missing.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "title": {
+     "es": "Concepto",
+     "en": "Concept",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Conceptualizar la solución.",
+     "en": "Conceptualize the solution.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "title": {
+     "es": "Construcción",
+     "en": "Build",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Decidir cómo construirla y coordinar los recursos.",
+     "en": "Decide how to build it and coordinate the resources.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "title": {
+     "es": "Dirección",
+     "en": "Direction",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Dirigir la producción.",
+     "en": "Direct the production.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "title": {
+     "es": "Entrega",
+     "en": "Delivery",
+     "TODO-REVISAR": true
+    },
+    "text": {
+     "es": "Entregar algo funcionando para que las personas lo usen.",
+     "en": "Deliver something that works so people can use it.",
+     "TODO-REVISAR": true
+    }
+   }
+  ],
+  "closing": {
+   "es": "Integro inteligencia artificial en mis procesos de producción, siempre bajo mi criterio creativo y dirección.",
+   "en": "I integrate artificial intelligence into my production processes, always under my creative judgment and direction.",
+   "TODO-REVISAR": true
+  }
+ },
+ "path": {
+  "title": {
+   "es": "Trayectoria",
+   "en": "Career",
+   "TODO-REVISAR": true
+  },
+  "rows": [
+   {
+    "period": {
+     "es": "2021 – 2026",
+     "en": "2021 – 2026",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Sentido EME / Inanna",
+     "en": "Sentido EME / Inanna"
+    },
+    "text": {
+     "es": "Director de Operaciones Tecnológicas. Consultor externo desde agosto de 2021, director desde enero de 2022 y, a partir de enero de 2027, consultor de tecnología de la marca.",
+     "en": "Director of Technology Operations. External consultant since August 2021, director since January 2022 and, from January 2027, technology consultant for the brand.",
+     "TODO-REVISAR": true
+    },
+    "case": "sentido-eme"
+   },
+   {
+    "period": {
+     "es": "2015 – 2021",
+     "en": "2015 – 2021",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "OQ2",
+     "en": "OQ2"
+    },
+    "text": {
+     "es": "Director Creativo y Estrategia en una agencia de experiencias multimedia. Colaboración freelance en 2025.",
+     "en": "Creative and Strategy Director at a multimedia experiences agency. Freelance collaboration in 2025.",
+     "TODO-REVISAR": true
+    },
+    "case": "oq2"
+   },
+   {
+    "period": {
+     "es": "Nov 2011 – oct 2014",
+     "en": "Nov 2011 – Oct 2014",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Marca País Colombia",
+     "en": "Marca País Colombia"
+    },
+    "text": {
+     "es": "Director de Medios Digitales.",
+     "en": "Digital Media Director.",
+     "TODO-REVISAR": true
+    },
+    "case": "marca-pais"
+   },
+   {
+    "period": {
+     "es": "Ago 2004 – abr 2011",
+     "en": "Aug 2004 – Apr 2011",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Movile (CycleLogic Mobile Solutions)",
+     "en": "Movile (CycleLogic Mobile Solutions)"
+    },
+    "text": {
+     "es": "Business Manager de Producción y Diseño.",
+     "en": "Production and Design Business Manager.",
+     "TODO-REVISAR": true
+    },
+    "case": "movile"
+   },
+   {
+    "period": {
+     "es": "Ene 2001 – 2004",
+     "en": "Jan 2001 – 2004",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "StarMedia",
+     "en": "StarMedia"
+    },
+    "text": {
+     "es": "Desarrollador, Project Manager y Director de QA.",
+     "en": "Developer, Project Manager and QA Director.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "period": {
+     "es": "1999 – ene 2001",
+     "en": "1999 – Jan 2001",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Pegasso Multimedia y Diseño",
+     "en": "Pegasso Multimedia y Diseño"
+    },
+    "text": {
+     "es": "Empresa propia con un docente del SENA; multimedia y web para Discos Fuentes, Leonisa, Guía Cereza y la Universidad Cooperativa de Colombia; docencia en el SENA, la UPB y CESDE.",
+     "en": "Own company with an SENA instructor; multimedia and web for Discos Fuentes, Leonisa, Guía Cereza and Universidad Cooperativa de Colombia; teaching at SENA, UPB and CESDE.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "period": {
+     "es": "1997 – 1999",
+     "en": "1997 – 1999",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Susaeta Ediciones",
+     "en": "Susaeta Ediciones"
+    },
+    "text": {
+     "es": "Jefe de Preprensa Digital y Coordinador de Diseño.",
+     "en": "Head of Digital Prepress and Design Coordinator.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "period": {
+     "es": "1996 – 1997",
+     "en": "1996 – 1997",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Zeuz Multimedia",
+     "en": "Zeuz Multimedia"
+    },
+    "text": {
+     "es": "Desarrollador multimedia, con kioskos para Comfama y Renault.",
+     "en": "Multimedia developer, with kiosks for Comfama and Renault.",
+     "TODO-REVISAR": true
+    }
+   },
+   {
+    "period": {
+     "es": "1995",
+     "en": "1995",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Universidad EAFIT",
+     "en": "Universidad EAFIT"
+    },
+    "text": {
+     "es": "Desarrollador multimedia con Macromedia Director en el Proyecto Conexiones, de informática educativa con la UPB, e instalación de la primera sala de computadores multimedia con pantallas táctiles.",
+     "en": "Multimedia developer with Macromedia Director on Proyecto Conexiones, an educational computing project with UPB, and installation of the first multimedia computer lab with touch screens.",
+     "TODO-REVISAR": true
+    }
+   }
+  ],
+  "freelance": {
+   "es": "Freelance en distintos momentos, sin fechas: Tierra Nativa, Gotta Ingeniería, Pesquera El Golfo, Curso ECC (Entrenamiento en el Cultivo de la Compasión), Milamores Infusiones y Almacenes La Media Naranja.",
+   "en": "Freelance at different times, undated: Tierra Nativa, Gotta Ingeniería, Pesquera El Golfo, ECC Course (Compassion Cultivation Training), Milamores Infusiones and Almacenes La Media Naranja.",
+   "TODO-REVISAR": true
+  },
+  "cvLink": {
+   "es": "Ver el detalle en el CV en PDF",
+   "en": "See the full detail in the PDF CV",
+   "TODO-REVISAR": true
+  }
+ },
+ "music": {
+  "title": {
+   "es": "Música",
+   "en": "Music",
+   "TODO-REVISAR": true
+  },
+  "intro": {
+   "es": "Músico con más de 30 años de trayectoria, bajista y voces en bandas de rock de Medellín (eLSOTANO, Ciudad Pasarela, TJ Donner & The Low Hanging Mangoes); estudió guitarra (popular y algo de clásica) y toca teclado y batería a nivel básico.",
+   "en": "Musician with over 30 years of experience, bass player and vocalist in Medellín rock bands (eLSOTANO, Ciudad Pasarela, TJ Donner & The Low Hanging Mangoes); studied guitar (popular and some classical) and plays keyboard and drums at a basic level.",
+   "TODO-REVISAR": true
+  },
+  "soon": {
+   "es": "Las canciones llegan pronto.",
+   "en": "The songs are coming soon.",
+   "TODO-REVISAR": true
+  },
+  "player": {
+   "es": "Reproductor",
+   "en": "Player",
+   "TODO-REVISAR": true
+  },
+  "collections": {
+   "es": "Colecciones",
+   "en": "Collections",
+   "TODO-REVISAR": true
+  },
+  "play": {
+   "es": "Reproducir",
+   "en": "Play",
+   "TODO-REVISAR": true
+  },
+  "pause": {
+   "es": "Pausar",
+   "en": "Pause",
+   "TODO-REVISAR": true
+  },
+  "prevTrack": {
+   "es": "Tema anterior",
+   "en": "Previous track",
+   "TODO-REVISAR": true
+  },
+  "nextTrack": {
+   "es": "Tema siguiente",
+   "en": "Next track",
+   "TODO-REVISAR": true
+  },
+  "seek": {
+   "es": "Posición",
+   "en": "Position",
+   "TODO-REVISAR": true
+  },
+  "expand": {
+   "es": "Abrir reproductor",
+   "en": "Open player",
+   "TODO-REVISAR": true
+  },
+  "download": {
+   "es": "Descargar Tono",
+   "en": "Download Tono",
+   "TODO-REVISAR": true
+  },
+  "downloadNote": {
+   "es": "Los instaladores de Windows sin firma muestran un aviso de editor desconocido. Es esperado: elige «Más información» y luego «Ejecutar de todos modos».",
+   "en": "Unsigned Windows installers show an unknown-publisher warning. This is expected: choose “More info” and then “Run anyway”.",
+   "TODO-REVISAR": true
+  },
+  "tonoLabel": {
+   "es": "Tono",
+   "en": "Tono"
+  }
+ },
+ "contact": {
+  "title": {
+   "es": "Contacto",
+   "en": "Contact",
+   "TODO-REVISAR": true
+  },
+  "lead": {
+   "es": "Hablemos de proyectos, colaboraciones y oportunidades de trabajo.",
+   "en": "Let's talk about projects, collaborations and job opportunities.",
+   "TODO-REVISAR": true
+  },
+  "email": {
+   "es": "Correo",
+   "en": "Email",
+   "TODO-REVISAR": true
+  },
+  "copy": {
+   "es": "Copiar",
+   "en": "Copy",
+   "TODO-REVISAR": true
+  },
+  "copied": {
+   "es": "Copiado",
+   "en": "Copied",
+   "TODO-REVISAR": true
+  },
+  "copyLabel": {
+   "es": "Copiar el correo",
+   "en": "Copy email address",
+   "TODO-REVISAR": true
+  },
+  "linkedin": {
+   "es": "LinkedIn",
+   "en": "LinkedIn"
+  },
+  "cvEs": {
+   "es": "CV en español",
+   "en": "CV in Spanish",
+   "TODO-REVISAR": true
+  },
+  "cvEn": {
+   "es": "CV en inglés",
+   "en": "CV in English",
+   "TODO-REVISAR": true
+  }
+ },
+ "footer": {
+  "rights": {
+   "es": "Todos los derechos reservados.",
+   "en": "All rights reserved.",
+   "TODO-REVISAR": true
+  }
+ }
+}

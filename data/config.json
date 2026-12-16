@@ -1,0 +1,22 @@
+{
+  "site": {
+    "url": "https://camilog.vercel.app",
+    "defaultLang": "es",
+    "brand": "camilog",
+    "fullName": "Camilo Galeano"
+  },
+  "contact": {
+    "email": "camilog@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/golimac",
+    "linkedinLabel": "linkedin.com/in/golimac"
+  },
+  "cv": {
+    "es": null,
+    "en": null,
+    "_nota": "Poner aquí la ruta del PDF cuando exista, por ejemplo \"cv/Camilo-Galeano-CV-ES.pdf\". Mientras sea null, el botón aparece como 'Próximamente'."
+  },
+  "lab": {
+    "minPieces": 3,
+    "_nota": "El Laboratorio creativo aparece en el menú solo cuando data/lab.json tiene al menos este número de piezas. Para revisarlo antes, abre la página con ?lab=1."
+  }
+}

@@ -1,0 +1,604 @@
+/* camilog · aplicación de una sola página. Sin dependencias.
+   Los textos viven en data/*.json; aquí solo hay comportamiento. */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad2 = (n) => String(n).padStart(2, '0');
+
+const params = new URLSearchParams(location.search);
+const mqDesktop = matchMedia('(min-width:900px)');
+const mqHover = matchMedia('(hover:hover)');
+const mqReduce = matchMedia('(prefers-reduced-motion:reduce)');
+
+let CFG, C, PR, LAB, MU;
+let lang = 'es';
+let SECTIONS = [];
+
+/* ---------- datos y utilidades de texto ---------- */
+async function loadJSON(path) {
+  const r = await fetch(path, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(path + ' ' + r.status);
+  return r.json();
+}
+const pick = (node) => (node && typeof node === 'object' ? node[lang] ?? node.es ?? '' : node ?? '');
+const get = (path, root = C) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), root);
+const T = (path) => pick(get(path));
+
+const ICON = {
+  se: '<svg class="ar" viewBox="0 0 12 12" width="0.8em" height="0.8em" aria-hidden="true"><path d="M2 2l8 8M10 3.5V10H3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  ne: '<svg class="ar" viewBox="0 0 12 12" width="0.8em" height="0.8em" aria-hidden="true"><path d="M2 10l8-8M3.5 2H10v6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  tabs: {
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
+    projects: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>',
+    music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg>',
+    contact: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
+  }
+};
+
+/* ---------- inicio ---------- */
+async function init() {
+  [CFG, C, PR, LAB, MU] = await Promise.all([
+    loadJSON('data/config.json'), loadJSON('data/content.json'), loadJSON('data/projects.json'),
+    loadJSON('data/lab.json'), loadJSON('data/music.json')
+  ]);
+  const saved = localStorage.getItem('lang');
+  lang = saved === 'en' || saved === 'es' ? saved : navigator.language?.toLowerCase().startsWith('en') ? 'en' : CFG.site.defaultLang || 'es';
+
+  const labOn = LAB.pieces.length >= CFG.lab.minPieces || params.get('lab') === '1';
+  SECTIONS = [
+    { id: 'inicio', key: 'home' }, { id: 'proyectos', key: 'projects' },
+    labOn && { id: 'laboratorio', key: 'lab' },
+    { id: 'que-hago', key: 'what' }, { id: 'como-trabajo', key: 'how' }, { id: 'trayectoria', key: 'path' },
+    { id: 'musica', key: 'music' }, { id: 'contacto', key: 'contact' }
+  ].filter(Boolean);
+
+  const motion = mqDesktop.matches && mqHover.matches && !mqReduce.matches;
+  document.documentElement.classList.toggle('motion', motion);
+
+  renderAll();
+  bindGlobal();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('loaded')));
+  routeFromHash();
+}
+
+function renderAll() {
+  document.documentElement.lang = lang;
+  document.title = T('meta.title');
+  $('meta[name="description"]').content = T('meta.description');
+  $('meta[property="og:title"]').content = T('meta.title');
+  $('meta[property="og:description"]').content = T('meta.description');
+  $$('[data-i18n]').forEach((el) => (el.textContent = T(el.dataset.i18n)));
+  $('#deskNav').setAttribute('aria-label', T('ui.mainNav'));
+  $('#langSwitch').setAttribute('aria-label', T('ui.langLabel'));
+  $$('#langSwitch button, #menuFoot [data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#tabbar').setAttribute('aria-label', T('ui.mobileNav'));
+  $('#menuClose').setAttribute('aria-label', T('ui.close'));
+  $('#menuScreen').setAttribute('aria-label', T('ui.menu'));
+
+  renderHeader();
+  renderHero();
+  renderProjects();
+  renderLab();
+  renderWhat();
+  renderHow();
+  renderPath();
+  renderMusic();
+  renderContact();
+  renderFooter();
+  renderTabbar();
+  renderMenu();
+  $('#laboratorio').hidden = !SECTIONS.some((s) => s.id === 'laboratorio');
+  observeReveal();
+  observeSections();
+  bindProjectHover();
+  if (!$('#caseOverlay').hidden && currentCase) renderCase(currentCase);
+  renderMini();
+}
+
+const num = (id) => pad2(SECTIONS.findIndex((s) => s.id === id) + 1);
+const total = () => pad2(SECTIONS.length);
+const head = (id, titleId, key) => `
+  <div class="sec-head reveal"><span class="mono">${num(id)} /${total()}</span></div>
+  <h2 class="title reveal" id="${titleId}">${esc(T('nav.' + key))}</h2>`;
+
+/* ---------- encabezado ---------- */
+function renderHeader() {
+  $('#deskNav').innerHTML = SECTIONS.filter((s) => s.id !== 'inicio')
+    .map((s) => `<a href="#${s.id}" data-sec="${s.id}">${esc(T('nav.' + s.key))}</a>`).join('');
+  const cv = $('#cvHeader');
+  const url = CFG.cv[lang];
+  cv.innerHTML = `${esc(T('ui.cv'))} ${ICON.se}`;
+  if (url) { cv.href = url; cv.setAttribute('download', ''); cv.removeAttribute('title'); }
+  else { cv.href = '#contacto'; cv.removeAttribute('download'); cv.title = T('ui.soon'); }
+}
+
+/* ---------- inicio ---------- */
+function renderHero() {
+  const lines = get('hero.roleLines')[lang] || get('hero.roleLines').es;
+  const tiles = PR.cases.map((c, i) => {
+    const img = c.images?.[0];
+    return `<a class="tile" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(pick(c.name))}">
+      <span class="mono">${pad2(i + 1)}</span>
+      ${img ? `<img class="tile-img" src="${esc(img.src)}" alt="" loading="lazy">` : ''}
+      <span class="tile-name">${esc(pick(c.name))}</span></a>`;
+  }).join('');
+  $('#inicio').innerHTML = `
+    <p class="hero-name">${esc(T('hero.name'))}</p>
+    <h1 class="hero-title" id="hero-title">${lines.map((l) => `<span class="line"><span>${esc(l)}</span></span>`).join('')}</h1>
+    <div class="hero-side">
+      <p class="hero-value">${esc(T('hero.value'))}</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#contacto">${esc(T('ui.talk'))} ${ICON.se}</a>
+        <a class="btn" href="#proyectos">${esc(T('hero.projects'))} ${ICON.se}</a>
+      </div>
+    </div>
+    <div class="hero-sel">
+      <div class="sel-label mono"><span>${esc(T('hero.selection'))}</span><span>/${pad2(PR.cases.length)}</span></div>
+      <div class="sel-grid">${tiles}</div>
+    </div>`;
+}
+
+/* ---------- proyectos ---------- */
+function renderProjects() {
+  $('#proyectos').innerHTML = head('proyectos', 'projects-title', 'projects') + `
+    <div class="proj-list">${PR.cases.map((c, i) => `
+      <a class="proj-row reveal" href="#proyectos/${c.id}" data-case="${c.id}" data-i="${i}">
+        <span class="mono">${pad2(i + 1)}</span>
+        <span class="proj-name">${esc(pick(c.name))}</span>
+        <span class="proj-role">${esc(pick(c.role))}</span>
+        <span class="proj-year">${esc(c.years)}</span>
+      </a>`).join('')}</div>`;
+}
+
+function bindProjectHover() {
+  const thumb = $('#hoverThumb');
+  if (!(mqDesktop.matches && mqHover.matches)) return;
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const loop = () => {
+    cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
+    thumb.style.transform = `translate3d(${cx}px,${cy}px,0) scale(${thumb.classList.contains('on') ? 1 : 0.92})`;
+    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5 || thumb.classList.contains('on') ? requestAnimationFrame(loop) : 0;
+  };
+  $$('.proj-row').forEach((row) => {
+    const c = PR.cases[+row.dataset.i];
+    row.addEventListener('mouseenter', (e) => {
+      const img = c.images?.[0];
+      thumb.innerHTML = img ? `<img src="${esc(img.src)}" alt="">` : `<div class="ht"><span class="mono">${pad2(+row.dataset.i + 1)}</span><b>${esc(pick(c.name))}</b></div>`;
+      tx = cx = e.clientX + 24; ty = cy = e.clientY - 120;
+      thumb.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    row.addEventListener('mousemove', (e) => { tx = e.clientX + 24; ty = e.clientY - 120; });
+    row.addEventListener('mouseleave', () => thumb.classList.remove('on'));
+  });
+}
+
+/* ---------- laboratorio ---------- */
+function renderLab() {
+  if (!SECTIONS.some((s) => s.id === 'laboratorio')) { $('#laboratorio').innerHTML = ''; return; }
+  const pieces = LAB.pieces.map((p) => `
+    <article class="lab-piece reveal">
+      ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}
+      <h3>${esc(pick(p.title))}</h3><p class="mute">${esc(pick(p.text))}</p>
+      ${p.url ? `<p><a class="arrow-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(pick(p.title))} ${ICON.ne}</a></p>` : ''}
+    </article>`).join('');
+  $('#laboratorio').innerHTML = head('laboratorio', 'lab-title', 'lab') +
+    `<p class="lead reveal">${esc(T('lab.intro'))}</p>` +
+    (pieces ? `<div class="lab-grid">${pieces}</div>` : `<p class="lab-empty mono">${esc(T('lab.empty'))}</p>`);
+}
+
+/* ---------- qué hago ---------- */
+function renderWhat() {
+  const items = get('what.items');
+  $('#que-hago').innerHTML = head('que-hago', 'what-title', 'what') + `
+    <div class="what-grid">${items.map((it, i) => `
+      <article class="what-item reveal" style="--d:${i * 0.08}s">
+        <span class="mono">${pad2(i + 1)}</span>
+        <h3>${esc(pick(it.title))}</h3>
+        <p>${esc(pick(it.text))}</p>
+      </article>`).join('')}</div>`;
+}
+
+/* ---------- cómo trabajo ---------- */
+function renderHow() {
+  const steps = get('how.steps');
+  $('#como-trabajo').innerHTML = head('como-trabajo', 'how-title', 'how') + `
+    <div class="how-wrap">
+      <p class="lead how-open reveal">${esc(T('how.opening'))}</p>
+      <div class="reveal">
+        <ol class="how-list">${steps.map((s, i) => `
+          <li class="how-item">
+            <h3 style="margin:0;font-size:inherit;font-weight:inherit">
+              <button class="how-btn" type="button" aria-expanded="false" aria-controls="how-p${i}" id="how-b${i}">
+                <span class="mono">${pad2(i + 1)}</span><span class="h">${esc(pick(s.title))}</span><span class="plus" aria-hidden="true">+</span>
+              </button></h3>
+            <div class="how-panel" id="how-p${i}" role="region" aria-labelledby="how-b${i}"><div><p>${esc(pick(s.text))}</p></div></div>
+          </li>`).join('')}</ol>
+      </div>
+      <p class="lead how-close reveal">${esc(T('how.closing'))}</p>
+    </div>`;
+  $$('.how-btn').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.closest('.how-item').classList.toggle('open', open);
+  }));
+}
+
+/* ---------- trayectoria ---------- */
+function renderPath() {
+  const rows = get('path.rows');
+  const url = CFG.cv[lang];
+  $('#trayectoria').innerHTML = head('trayectoria', 'path-title', 'path') + `
+    <div class="path-list">${rows.map((r) => {
+      const inner = `<span class="period">${esc(pick(r.period))}</span><h3>${esc(pick(r.org))}</h3><p>${esc(pick(r.text))}</p>${r.case ? `<span class="go">${ICON.se}</span>` : ''}`;
+      return r.case
+        ? `<a class="path-row reveal" href="#proyectos/${r.case}" data-case="${r.case}">${inner}</a>`
+        : `<div class="path-row reveal">${inner}</div>`;
+    }).join('')}</div>
+    <p class="path-free reveal">${esc(T('path.freelance'))}</p>
+    <p class="path-cv reveal"><a class="arrow-link" href="${url ? esc(url) : '#contacto'}" ${url ? 'download' : ''}>${esc(T('path.cvLink'))} ${ICON.se}</a></p>`;
+}
+
+/* ---------- música y reproductor ---------- */
+const player = { audio: new Audio(), col: null, idx: 0, started: false, roots: [] };
+player.audio.preload = 'none';
+const activeCols = () => MU.collections.filter((c) => c.tracks?.length);
+const curTrack = () => {
+  const col = MU.collections.find((c) => c.id === player.col);
+  return col ? { col, t: col.tracks[player.idx] } : null;
+};
+const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${pad2(Math.floor(s % 60))}` : '0:00');
+
+function renderMusic() {
+  const cols = activeCols();
+  if (cols.length && !player.col) player.col = cols[0].id;
+  const dl = MU.download;
+  $('#musica').innerHTML = head('musica', 'music-title', 'music') + `
+    <p class="lead music-intro reveal">${esc(T('music.intro'))}</p>
+    ${cols.length ? '<div class="player reveal" id="playerInline"></div>' :
+      `<div class="music-soon reveal"><span class="mono">${esc(T('music.tonoLabel'))}</span><span>${esc(T('music.soon'))}</span></div>`}
+    ${dl ? `<div class="p-dl reveal"><a class="btn" href="${esc(dl.href)}" download>${esc(T('music.download'))} ${ICON.se}</a><small>${esc(T('music.downloadNote'))}</small></div>` : ''}`;
+  player.roots = [];
+  if (cols.length) mountPlayer($('#playerInline'));
+}
+
+function mountPlayer(el) {
+  const cols = activeCols();
+  el.innerHTML = `
+    <div class="p-tabs" role="tablist" aria-label="${esc(T('music.collections'))}">${cols.map((c) => `
+      <button class="p-tab" role="tab" type="button" data-col="${c.id}" aria-selected="${c.id === player.col}">${esc(pick(c.label))}</button>`).join('')}</div>
+    <div class="p-now">
+      <div><p class="mono mute" data-f="col"></p><p class="p-title" data-f="title" aria-live="polite"></p></div>
+      <div>
+        <div class="p-ctl">
+          <button class="p-btn" type="button" data-a="prev" aria-label="${esc(T('music.prevTrack'))}">⏮</button>
+          <button class="p-btn main" type="button" data-a="toggle" aria-label="${esc(T('music.play'))}">▶</button>
+          <button class="p-btn" type="button" data-a="next" aria-label="${esc(T('music.nextTrack'))}">⏭</button>
+        </div>
+        <div class="p-bar mono"><span data-f="cur">0:00</span><input type="range" min="0" max="100" step="0.1" value="0" data-f="seek" aria-label="${esc(T('music.seek'))}"><span data-f="dur">0:00</span></div>
+      </div>
+    </div>
+    <ul class="p-list" data-f="list"></ul>`;
+  el.addEventListener('click', onPlayerClick);
+  el.querySelector('[data-f="seek"]').addEventListener('input', (e) => {
+    if (isFinite(player.audio.duration)) player.audio.currentTime = (e.target.value / 100) * player.audio.duration;
+  });
+  player.roots.push(el);
+  syncPlayer();
+}
+
+function onPlayerClick(e) {
+  const tab = e.target.closest('[data-col]'); const act = e.target.closest('[data-a]'); const tr = e.target.closest('[data-i]');
+  if (tab) { player.col = tab.dataset.col; player.idx = 0; syncPlayer(); }
+  else if (tr) loadTrack(player.col, +tr.dataset.i, true);
+  else if (act) {
+    const a = act.dataset.a;
+    if (a === 'toggle') (player.started ? (player.audio.paused ? player.audio.play() : player.audio.pause()) : loadTrack(player.col, player.idx, true));
+    if (a === 'next') step(1);
+    if (a === 'prev') step(-1);
+  }
+}
+function step(d) {
+  const col = MU.collections.find((c) => c.id === player.col); if (!col) return;
+  loadTrack(col.id, (player.idx + d + col.tracks.length) % col.tracks.length, true);
+}
+function loadTrack(colId, idx, play) {
+  player.col = colId; player.idx = idx; player.started = true;
+  const x = curTrack(); if (!x) return;
+  player.audio.src = x.t.src;
+  if (play) player.audio.play().catch(() => {});
+  syncPlayer(); renderMini();
+}
+['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended'].forEach((ev) => player.audio.addEventListener(ev, () => {
+  if (ev === 'ended') step(1);
+  syncPlayer();
+}));
+
+function syncPlayer() {
+  const x = curTrack(); const playing = player.started && !player.audio.paused;
+  const pct = isFinite(player.audio.duration) && player.audio.duration ? (player.audio.currentTime / player.audio.duration) * 100 : 0;
+  player.roots.forEach((el) => {
+    if (!el.isConnected) return;
+    $$('.p-tab', el).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.col === player.col)));
+    if (x) {
+      $('[data-f="col"]', el).textContent = pick(x.col.label);
+      $('[data-f="title"]', el).textContent = x.t.title;
+      $('[data-f="list"]', el).innerHTML = x.col.tracks.map((t, i) => `
+        <li><button type="button" data-i="${i}" ${i === player.idx && player.started ? 'aria-current="true"' : ''}><span class="mono">${pad2(i + 1)}</span><span>${esc(t.title)}</span></button></li>`).join('');
+    }
+    const tg = $('[data-a="toggle"]', el);
+    tg.textContent = playing ? '❚❚' : '▶'; tg.setAttribute('aria-label', T(playing ? 'music.pause' : 'music.play'));
+    $('[data-f="cur"]', el).textContent = fmt(player.audio.currentTime);
+    $('[data-f="dur"]', el).textContent = fmt(player.audio.duration);
+    $('[data-f="seek"]', el).value = pct;
+  });
+  const mp = $('#miniPlayer .p-btn');
+  if (mp) { mp.textContent = playing ? '❚❚' : '▶'; mp.setAttribute('aria-label', T(playing ? 'music.pause' : 'music.play')); }
+}
+
+function renderMini() {
+  const box = $('#miniPlayer'); const x = curTrack();
+  if (!player.started || !x) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<button class="mp-open" type="button" aria-label="${esc(T('music.expand'))}"><span class="t">${esc(x.t.title)}</span><span class="mono">${esc(pick(x.col.label))}</span></button>
+    <button class="p-btn" type="button" aria-label="${esc(T('music.play'))}">▶</button>`;
+  $('.mp-open', box).onclick = openPlayerSheet;
+  $('.p-btn', box).onclick = () => (player.audio.paused ? player.audio.play() : player.audio.pause());
+  syncPlayer();
+}
+function openPlayerSheet() {
+  const sh = $('#playerSheet'); const inner = $('#playerSheetInner');
+  sh.hidden = false; mountPlayer(inner);
+  inner.insertAdjacentHTML('afterbegin', `<div class="case-top"><button class="case-close" type="button" id="psClose">${esc(T('ui.close'))}</button></div>`);
+  requestAnimationFrame(() => sh.classList.add('open'));
+  setInert(true); document.body.classList.add('locked');
+  const close = () => { sh.classList.remove('open'); setTimeout(() => { sh.hidden = true; player.roots = player.roots.filter((r) => r !== inner); }, 380); setInert(false); document.body.classList.remove('locked'); };
+  $('#psClose').onclick = close;
+  sh.onkeydown = (e) => e.key === 'Escape' && close();
+  $('#psClose').focus();
+}
+
+/* ---------- contacto ---------- */
+function renderContact() {
+  const em = CFG.contact.email;
+  const cvRow = (k, label) => {
+    const u = CFG.cv[k];
+    return `<div class="contact-row reveal"><span class="mono">${esc(T('ui.cv'))}</span>
+      <span class="val">${esc(T(label))}</span>
+      ${u ? `<a class="btn" href="${esc(u)}" download>PDF ${ICON.se}</a>` : `<span class="btn" aria-disabled="true">${esc(T('ui.soon'))}</span>`}</div>`;
+  };
+  $('#contacto').innerHTML = head('contacto', 'contact-title', 'contact') + `
+    <p class="contact-lead reveal">${esc(T('contact.lead'))}</p>
+    <div class="contact-list">
+      <div class="contact-row reveal"><span class="mono">${esc(T('contact.email'))}</span>
+        <a class="val" href="mailto:${esc(em)}">${esc(em)}</a>
+        <button class="btn copy-btn" type="button" id="copyBtn" aria-label="${esc(T('contact.copyLabel'))}">${esc(T('contact.copy'))}</button></div>
+      <div class="contact-row reveal"><span class="mono">${esc(T('contact.linkedin'))}</span>
+        <a class="val" href="${esc(CFG.contact.linkedin)}" target="_blank" rel="noopener">${esc(CFG.contact.linkedinLabel)}</a>
+        <a class="btn" href="${esc(CFG.contact.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${ICON.ne}</a></div>
+      ${cvRow('es', 'contact.cvEs')}${cvRow('en', 'contact.cvEn')}
+    </div>
+    <p class="sr-only" id="copyLive" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>`;
+  $('#copyBtn').addEventListener('click', async () => {
+    const b = $('#copyBtn');
+    try { await navigator.clipboard.writeText(em); }
+    catch { const t = document.createElement('textarea'); t.value = em; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    b.textContent = T('contact.copied'); $('#copyLive').textContent = T('contact.copied');
+    setTimeout(() => { b.textContent = T('contact.copy'); }, 2000);
+  });
+}
+
+function renderFooter() {
+  $('#footer').innerHTML = `<span>© ${new Date().getFullYear()} camilog · ${esc(T('hero.name'))}</span><span>${esc(T('footer.rights'))}</span>`;
+}
+
+/* ---------- barra inferior y menú en arco (móvil) ---------- */
+function renderTabbar() {
+  const tabs = [
+    { id: 'inicio', key: 'home', ico: 'home' }, { id: 'proyectos', key: 'projects', ico: 'projects' },
+    { id: 'musica', key: 'music', ico: 'music' }, { id: 'contacto', key: 'contact', ico: 'contact' }
+  ];
+  $('#tabbar').innerHTML = tabs.map((t) => `<a class="tab" href="#${t.id}" data-sec="${t.id}">${ICON.tabs[t.ico]}<span>${esc(T('nav.' + t.key))}</span></a>`).join('') +
+    `<button class="tab" type="button" id="tabMenu" aria-haspopup="dialog">${ICON.tabs.menu}<span>${esc(T('ui.menu'))}</span></button>`;
+  $('#tabMenu').addEventListener('click', openMenu);
+}
+
+function renderMenu() {
+  $('#arc').innerHTML = `<svg aria-hidden="true"><path id="arcPath"/></svg>` + SECTIONS.map((s, i) =>
+    `<a class="arc-item" href="#${s.id}" data-sec="${s.id}"><span class="n">${pad2(i + 1)}</span><span class="t">${esc(T('nav.' + s.key))}</span></a>`).join('');
+  $('#menuFoot').innerHTML = `<div class="lang" role="group" aria-label="${esc(T('ui.langLabel'))}">
+      <button type="button" data-lang="es" aria-pressed="${lang === 'es'}">ES</button><span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="${lang === 'en'}">EN</button></div>
+    <a class="btn" href="#contacto">${esc(T('ui.talk'))} ${ICON.se}</a>`;
+  $$('#arc .arc-item, #menuFoot .btn').forEach((a) => a.addEventListener('click', () => closeMenu(false)));
+}
+
+function layoutArc() {
+  const arc = $('#arc'); const W = arc.clientWidth, H = arc.clientHeight; if (!W || !H) return;
+  const items = $$('.arc-item', arc); const n = items.length;
+  const thm = 44 * Math.PI / 180; const topPad = 64, botPad = 24;
+  const R = (H - topPad - botPad) / 2 / Math.sin(thm);
+  const cy = topPad + (H - topPad - botPad) / 2; const x0 = Math.max(24, W * 0.09); const cx = x0 + R + 16;
+  items.forEach((it, i) => {
+    const th = n === 1 ? 0 : -thm + (2 * thm * i) / (n - 1);
+    const x = cx - R * Math.cos(th), y = cy + R * Math.sin(th);
+    const k = Math.abs(th) / thm;
+    it.style.left = x + 'px'; it.style.top = y + 'px';
+    it.style.setProperty('--fs', (32 - 12 * k).toFixed(1) + 'px');
+    it.style.maxWidth = (W - x - 16) + 'px';
+  });
+  const a = thm + 0.12; const px = (t) => cx - R * Math.cos(t) - 14, py = (t) => cy + R * Math.sin(t);
+  $('#arcPath').setAttribute('d', `M ${px(-a)} ${py(-a)} A ${R} ${R} 0 0 0 ${px(a)} ${py(a)}`);
+}
+function openMenu() {
+  const m = $('#menuScreen'); m.hidden = false; layoutArc();
+  requestAnimationFrame(() => m.classList.add('open'));
+  setInert(true, m); document.body.classList.add('locked');
+  $('#tabMenu')?.setAttribute('aria-expanded', 'true');
+  $('.arc-item[aria-current="true"], .arc-item', m).focus();
+}
+function closeMenu(restore = true) {
+  const m = $('#menuScreen'); m.classList.remove('open');
+  setTimeout(() => { m.hidden = true; }, 250);
+  setInert(false); document.body.classList.remove('locked');
+  $('#tabMenu')?.setAttribute('aria-expanded', 'false');
+  if (restore) $('#tabMenu')?.focus();
+}
+
+/* ---------- vista expandida de un caso ---------- */
+let currentCase = null, lastFocus = null;
+const overlay = () => $('#caseOverlay');
+
+function setInert(on, except) {
+  ['main', '.site-header', '#footer', '#tabbar', '#miniPlayer'].forEach((sel) => {
+    const el = $(sel); if (el) el.inert = on;
+  });
+  if (!on) ['#menuScreen', '#caseOverlay', '#playerSheet'].forEach((s) => { const e = $(s); if (e) e.inert = false; });
+}
+
+function renderCase(id) {
+  const i = PR.cases.findIndex((c) => c.id === id); if (i < 0) return;
+  const c = PR.cases[i]; const L = (k) => T('projects.labels.' + k);
+  const prev = PR.cases[(i - 1 + PR.cases.length) % PR.cases.length], next = PR.cases[(i + 1) % PR.cases.length];
+  const fields = c.fields.map((f) => {
+    let body = '';
+    if (f.text) body = `<p>${esc(pick(f.text))}</p>`;
+    if (f.list) body = `<ul>${f.list.map((x, k) => `<li data-n="${pad2(k + 1)}">${esc(pick(x))}</li>`).join('')}</ul>`;
+    return `<div class="field"><span class="mono">${esc(L(f.key))}</span><div>${body}</div></div>`;
+  }).join('');
+  const links = c.links?.length ? `<div class="field"><span class="mono">${esc(L('links'))}</span><div class="links">${c.links.map((l) =>
+    `<a class="arrow-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(pick(l.label))} ${ICON.ne}</a>`).join('')}</div></div>` : '';
+  const gallery = c.images?.length ? `<div class="case-gallery">${c.images.map((im) =>
+    `<img src="${esc(im.src)}" alt="${esc(pick(im.alt))}" ${im.w ? `width="${im.w}" height="${im.h}"` : ''} loading="lazy">`).join('')}</div>` : '';
+  $('#caseInner').innerHTML = `
+    <div class="case-top">
+      <button class="case-close" type="button" id="caseClose">← ${esc(T('projects.title'))}</button>
+      <span class="case-meta mono"><span>${pad2(i + 1)} /${pad2(PR.cases.length)}</span><span>${esc(c.years)}</span></span>
+    </div>
+    <div class="case-head"><h2 class="case-name" id="caseTitle">${esc(pick(c.name))}</h2><p class="case-role">${esc(pick(c.role))}</p></div>
+    <div class="case-fields">${fields}${links}</div>
+    ${gallery}
+    <div class="case-pager">
+      <button type="button" data-go="${prev.id}"><span class="mono">← ${esc(T('ui.prev'))}</span><span>${esc(pick(prev.name))}</span></button>
+      <button type="button" class="next" data-go="${next.id}"><span class="mono">${esc(T('ui.next'))} →</span><span>${esc(pick(next.name))}</span></button>
+    </div>`;
+  $('#caseClose').onclick = () => closeCase();
+  $$('[data-go]', $('#caseInner')).forEach((b) => (b.onclick = () => {
+    history.replaceState({ case: b.dataset.go }, '', '#proyectos/' + b.dataset.go);
+    currentCase = b.dataset.go; renderCase(currentCase); $('#caseSheet').scrollTo({ top: 0, behavior: 'instant' });
+  }));
+  $('#caseSheet').setAttribute('aria-label', pick(c.name));
+  document.title = `${pick(c.name)} · ${T('meta.title')}`;
+}
+
+function openCase(id, push = true, trigger) {
+  if (!PR.cases.some((c) => c.id === id)) return;
+  lastFocus = trigger || document.activeElement;
+  currentCase = id; renderCase(id);
+  const ov = overlay(); ov.hidden = false; ov.inert = false;
+  void ov.offsetWidth; ov.classList.add('open');
+  setInert(true); document.body.classList.add('locked');
+  if (push) history.pushState({ case: id }, '', '#proyectos/' + id);
+  $('#caseSheet').scrollTop = 0; $('#caseSheet').focus({ preventScroll: true });
+}
+function doCloseCase() {
+  const ov = overlay(); if (ov.hidden) return;
+  ov.classList.remove('open'); currentCase = null;
+  const sheet = $('#caseSheet'); sheet.style.transform = '';
+  setTimeout(() => { if (!ov.classList.contains('open')) ov.hidden = true; }, mqDesktop.matches ? 650 : 400);
+  setInert(false); document.body.classList.remove('locked');
+  document.title = T('meta.title');
+  lastFocus?.focus?.({ preventScroll: true });
+}
+function closeCase() {
+  if (history.state?.case) history.back(); else { history.replaceState(null, '', '#proyectos'); doCloseCase(); }
+}
+function routeFromHash() {
+  const m = location.hash.match(/^#proyectos\/([\w-]+)$/);
+  if (m && PR.cases.some((c) => c.id === m[1])) { history.replaceState(null, '', '#proyectos'); openCase(m[1], true); }
+}
+
+/* gesto de cerrar deslizando la hoja (móvil) */
+function bindSheetDrag() {
+  const sheet = $('#caseSheet'); let y0 = null, dy = 0, t0 = 0;
+  sheet.addEventListener('touchstart', (e) => {
+    if (mqDesktop.matches) return;
+    if (sheet.scrollTop <= 0 || e.target.closest('#sheetHandle')) { y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); }
+  }, { passive: true });
+  sheet.addEventListener('touchmove', (e) => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy > 0) { sheet.classList.add('dragging'); sheet.style.transform = `translateY(${dy}px)`; }
+  }, { passive: true });
+  sheet.addEventListener('touchend', () => {
+    if (y0 == null) return; sheet.classList.remove('dragging');
+    const fast = dy / Math.max(1, Date.now() - t0) > 0.6;
+    if (dy > 110 || (fast && dy > 40)) closeCase(); else sheet.style.transform = '';
+    y0 = null;
+  });
+}
+
+/* ---------- eventos globales ---------- */
+function bindGlobal() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-case]');
+    if (a) { e.preventDefault(); openCase(a.dataset.case, true, a); return; }
+    const lb = e.target.closest('[data-lang]');
+    if (lb) setLang(lb.dataset.lang);
+  });
+  overlay().addEventListener('click', (e) => { if (e.target === overlay() && !mqDesktop.matches) closeCase(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!$('#menuScreen').hidden) closeMenu();
+      else if (!overlay().hidden && overlay().classList.contains('open')) closeCase();
+      return;
+    }
+    if (e.key === 'Tab') trapFocus(e);
+  });
+  window.addEventListener('popstate', (e) => {
+    if (e.state?.case) { if (currentCase !== e.state.case || overlay().hidden) openCase(e.state.case, false); }
+    else if (!overlay().hidden) doCloseCase();
+  });
+  window.addEventListener('scroll', () => $('.site-header').classList.toggle('scrolled', scrollY > 8), { passive: true });
+  window.addEventListener('resize', () => { if (!$('#menuScreen').hidden) layoutArc(); });
+  bindSheetDrag();
+}
+function trapFocus(e) {
+  const box = !$('#menuScreen').hidden ? $('#menuScreen') : !$('#playerSheet').hidden ? $('#playerSheet') : !overlay().hidden ? overlay() : null;
+  if (!box) return;
+  const f = $$('a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])', box).filter((x) => x.offsetParent !== null || x === document.activeElement);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === box.firstElementChild)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+function setLang(l) {
+  if (l === lang) return;
+  lang = l; localStorage.setItem('lang', l); renderAll();
+}
+
+/* ---------- aparición al desplazarse y sección activa ---------- */
+let revealIO, secIO;
+function observeReveal() {
+  revealIO?.disconnect();
+  const els = $$('.reveal');
+  if (!document.documentElement.classList.contains('motion') || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+  revealIO = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  els.forEach((e) => revealIO.observe(e));
+}
+function observeSections() {
+  secIO?.disconnect();
+  secIO = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const id = en.target.id;
+    $$('[data-sec]').forEach((a) => (a.dataset.sec === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  SECTIONS.forEach((s) => secIO.observe($('#' + s.id)));
+}
+
+init().catch((err) => {
+  console.error(err);
+  $('#main').innerHTML = '<p style="padding:120px 24px">No se pudo cargar el contenido. Si abres el archivo directamente, usa un servidor local (por ejemplo, npx serve).</p>';
+});

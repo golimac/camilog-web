@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camilo Galeano · Productor Creativo Digital</title>
+<meta name="description" content="Tecnología, diseño, música e IA al servicio de ideas que funcionan.">
+<meta name="theme-color" content="#EEEEEA">
+<link rel="canonical" href="https://camilog.vercel.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="camilog">
+<meta property="og:title" content="Camilo Galeano · Productor Creativo Digital">
+<meta property="og:description" content="Tecnología, diseño, música e IA al servicio de ideas que funcionan.">
+<meta property="og:url" content="https://camilog.vercel.app/">
+<meta property="og:image" content="https://camilog.vercel.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Camilo Galeano · Productor Creativo Digital">
+<meta name="twitter:description" content="Tecnología, diseño, música e IA al servicio de ideas que funcionan.">
+<meta name="twitter:image" content="https://camilog.vercel.app/img/og.png">
+
+<link rel="preload" href="fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Camilo Galeano","jobTitle":"Productor Creativo Digital","url":"https://camilog.vercel.app","sameAs":["https://www.linkedin.com/in/golimac"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+<header class="site-header" id="top">
+  <a class="logo" href="#inicio" aria-label="camilog">camilog</a>
+  <nav class="desk-nav" id="deskNav" aria-label="Navegación principal"></nav>
+  <div class="header-tools">
+    <div class="lang" role="group" aria-label="Idioma" id="langSwitch">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="cv-link" id="cvHeader" href="#contacto"></a>
+    <a class="btn btn-solid" href="#contacto" data-i18n="ui.talk">Hablemos</a>
+  </div>
+</header>
+
+<main id="main">
+  <section id="inicio" class="sec sec-hero" aria-labelledby="hero-title"></section>
+  <section id="proyectos" class="sec sec-projects" aria-labelledby="projects-title"></section>
+  <section id="laboratorio" class="sec sec-lab" aria-labelledby="lab-title" hidden></section>
+  <section id="que-hago" class="sec sec-what" aria-labelledby="what-title"></section>
+  <section id="como-trabajo" class="sec sec-how" aria-labelledby="how-title"></section>
+  <section id="trayectoria" class="sec sec-path" aria-labelledby="path-title"></section>
+  <section id="musica" class="sec sec-music" aria-labelledby="music-title"></section>
+  <section id="contacto" class="sec sec-contact" aria-labelledby="contact-title"></section>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<noscript>
+  <div class="noscript">
+    <p><strong>Camilo Galeano</strong> · Productor Creativo Digital</p>
+    <p>Tecnología, diseño, música e IA al servicio de ideas que funcionan.</p>
+    <p><a href="mailto:camilog@gmail.com">camilog@gmail.com</a> · <a href="https://www.linkedin.com/in/golimac">LinkedIn</a></p>
+    <p>Esta página necesita JavaScript para mostrar su contenido.</p>
+  </div>
+</noscript>
+
+<!-- Vista expandida de un caso -->
+<div class="case-overlay" id="caseOverlay" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+  <div class="case-sheet" id="caseSheet" tabindex="-1">
+    <div class="sheet-handle" id="sheetHandle" aria-hidden="true"><span></span></div>
+    <div class="case-inner" id="caseInner"></div>
+  </div>
+</div>
+
+<!-- Menú móvil en arco -->
+<div class="menu-screen" id="menuScreen" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <button type="button" class="menu-close" id="menuClose" aria-label="Cerrar"></button>
+  <div class="arc" id="arc"></div>
+  <div class="menu-foot" id="menuFoot"></div>
+</div>
+
+<!-- Reproductor móvil: mini + hoja completa -->
+<div class="mini-player" id="miniPlayer" hidden></div>
+<div class="player-sheet" id="playerSheet" role="dialog" aria-modal="true" aria-label="Reproductor" hidden>
+  <div class="sheet-handle" aria-hidden="true"><span></span></div>
+  <div class="player-sheet-inner" id="playerSheetInner"></div>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Barra de navegación"></nav>
+
+<div class="hover-thumb" id="hoverThumb" aria-hidden="true"></div>
+
+<script src="js/app.js" type="module"></script>
+</body>
+</html>

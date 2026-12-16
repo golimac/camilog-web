@@ -1,0 +1,211 @@
+{
+ "_nota": "Cada caso admite images (lista de {src, alt{es,en}, w, h}) y pieces. Los campos sin dato verificable se omiten. Sin imágenes, el caso se muestra solo con texto.",
+ "cases": [
+  {
+   "id": "sentido-eme",
+   "name": {
+    "es": "Sentido EME",
+    "en": "Sentido EME"
+   },
+   "years": "2021 – 2026",
+   "role": {
+    "es": "Director de Operaciones Tecnológicas",
+    "en": "Director of Technology Operations",
+    "TODO-REVISAR": true
+   },
+   "fields": [
+    {
+     "key": "role",
+     "text": {
+      "es": "Director de Operaciones Tecnológicas. Consultor externo desde agosto de 2021, director desde enero de 2022 y, a partir de enero de 2027, consultor de tecnología de la marca.",
+      "en": "Director of Technology Operations. External consultant since August 2021, director since January 2022 and, from January 2027, technology consultant for the brand.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "key": "built",
+     "list": [
+      {
+       "es": "Índice EME de Bienestar",
+       "en": "EME Wellbeing Index",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Lectura de Bienestar EME",
+       "en": "EME Wellbeing Reading",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "CRM",
+       "en": "CRM",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Chatbot de Equilibrio Elemental",
+       "en": "Equilibrio Elemental chatbot",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Pulso de Vida (demo)",
+       "en": "Pulso de Vida (demo)",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Videos Pulso",
+       "en": "Pulso videos",
+       "TODO-REVISAR": true
+      }
+     ]
+    },
+    {
+     "key": "result",
+     "text": {
+      "es": "Participación sostenida superior al 70 % y mejora promedio de 11 % en el Índice EME de Bienestar. Resultado según la empresa.",
+      "en": "Sustained participation above 70% and an average 11% improvement in the EME Wellbeing Index. Result as reported by the company.",
+      "TODO-REVISAR": true
+     }
+    }
+   ],
+   "links": [
+    {
+     "label": {
+      "es": "sentidoeme.com",
+      "en": "sentidoeme.com"
+     },
+     "href": "https://sentidoeme.com"
+    },
+    {
+     "label": {
+      "es": "sentidoeme.com/mi-lectura",
+      "en": "sentidoeme.com/mi-lectura"
+     },
+     "href": "https://sentidoeme.com/mi-lectura"
+    }
+   ],
+   "images": [],
+   "pieces": []
+  },
+  {
+   "id": "oq2",
+   "name": {
+    "es": "OQ2",
+    "en": "OQ2"
+   },
+   "years": "2015 – 2021 · 2025",
+   "role": {
+    "es": "Director Creativo y Estrategia",
+    "en": "Creative and Strategy Director",
+    "TODO-REVISAR": true
+   },
+   "fields": [
+    {
+     "key": "role",
+     "text": {
+      "es": "Director Creativo y Estrategia (2015 – 2021) en una agencia de experiencias multimedia.",
+      "en": "Creative and Strategy Director (2015 – 2021) at a multimedia experiences agency.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "key": "built",
+     "list": [
+      {
+       "es": "Web interactiva para la Gobernación de Antioquia sobre las vías 4G",
+       "en": "Interactive website for the Gobernación de Antioquia about the 4G highways",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Showroom Explore&Play",
+       "en": "Explore&Play showroom",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Proyectos multimedia para marcas reconocidas",
+       "en": "Multimedia projects for well-known brands",
+       "TODO-REVISAR": true
+      }
+     ]
+    },
+    {
+     "key": "chapter",
+     "text": {
+      "es": "2025: música, sonorización, efectos y sincronización para videos de mapping que hizo OQ2, con música creada con IA.",
+      "en": "2025: music, sound design, effects and synchronization for mapping videos made by OQ2, with AI-created music.",
+      "TODO-REVISAR": true
+     }
+    }
+   ],
+   "links": [],
+   "images": [],
+   "pieces": []
+  },
+  {
+   "id": "marca-pais",
+   "name": {
+    "es": "Marca País Colombia",
+    "en": "Marca País Colombia"
+   },
+   "years": "2011 – 2014",
+   "role": {
+    "es": "Director de Medios Digitales",
+    "en": "Digital Media Director",
+    "TODO-REVISAR": true
+   },
+   "fields": [
+    {
+     "key": "role",
+     "text": {
+      "es": "Director de Medios Digitales (2011 – 2014), como parte del equipo de comunicación digital.",
+      "en": "Digital Media Director (2011 – 2014), as part of the digital communication team.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "key": "milestone",
+     "text": {
+      "es": "Lanzamiento de la marca el 7 de septiembre de 2012 en el estadio de Barranquilla.",
+      "en": "Brand launch on September 7, 2012 at the stadium in Barranquilla.",
+      "TODO-REVISAR": true
+     }
+    }
+   ],
+   "links": [],
+   "images": [],
+   "pieces": []
+  },
+  {
+   "id": "movile",
+   "name": {
+    "es": "Movile",
+    "en": "Movile"
+   },
+   "years": "2004 – 2011",
+   "role": {
+    "es": "Business Manager de Producción y Diseño",
+    "en": "Production and Design Business Manager",
+    "TODO-REVISAR": true
+   },
+   "fields": [
+    {
+     "key": "role",
+     "text": {
+      "es": "Business Manager de Producción y Diseño (2004 – 2011).",
+      "en": "Production and Design Business Manager (2004 – 2011).",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "key": "built",
+     "text": {
+      "es": "Equipo de unas 10 personas que producía contenido para portales móviles de operadores en 12 o 13 países de Latinoamérica y para fabricantes, más el diseño de piezas y minisitios móviles.",
+      "en": "A team of about 10 people producing content for mobile portals of carriers in 12 or 13 Latin American countries and for manufacturers, plus the design of mobile pieces and mini-sites.",
+      "TODO-REVISAR": true
+     }
+    }
+   ],
+   "links": [],
+   "images": [],
+   "pieces": []
+  }
+ ]
+}
