@@ -52,7 +52,7 @@ async function init() {
   SECTIONS = [
     { id: 'inicio', key: 'home' }, { id: 'proyectos', key: 'projects' },
     labOn && { id: 'laboratorio', key: 'lab' },
-    { id: 'que-hago', key: 'what' }, { id: 'como-trabajo', key: 'how' }, { id: 'trayectoria', key: 'path' },
+    { id: 'que-hago', key: 'what' }, { id: 'trayectoria', key: 'path' },
     { id: 'musica', key: 'music' }, { id: 'contacto', key: 'contact' }
   ].filter(Boolean);
 
@@ -84,7 +84,6 @@ function renderAll() {
   renderProjects();
   renderLab();
   renderWhat();
-  renderHow();
   renderPath();
   renderMusic();
   renderContact();
@@ -195,37 +194,14 @@ function renderLab() {
 function renderWhat() {
   const items = get('what.items');
   $('#que-hago').innerHTML = head('que-hago', 'what-title', 'what') + `
+    <p class="lead what-open reveal">${esc(T('what.opening'))}</p>
     <div class="what-grid">${items.map((it, i) => `
       <article class="what-item reveal" style="--d:${i * 0.08}s">
         <span class="mono">${pad2(i + 1)}</span>
         <h3>${esc(pick(it.title))}</h3>
         <p>${esc(pick(it.text))}</p>
-      </article>`).join('')}</div>`;
-}
-
-/* ---------- cómo trabajo ---------- */
-function renderHow() {
-  const steps = get('how.steps');
-  $('#como-trabajo').innerHTML = head('como-trabajo', 'how-title', 'how') + `
-    <div class="how-wrap">
-      <p class="lead how-open reveal">${esc(T('how.opening'))}</p>
-      <div class="reveal">
-        <ol class="how-list">${steps.map((s, i) => `
-          <li class="how-item">
-            <h3 style="margin:0;font-size:inherit;font-weight:inherit">
-              <button class="how-btn" type="button" aria-expanded="false" aria-controls="how-p${i}" id="how-b${i}">
-                <span class="mono">${pad2(i + 1)}</span><span class="h">${esc(pick(s.title))}</span><span class="plus" aria-hidden="true">+</span>
-              </button></h3>
-            <div class="how-panel" id="how-p${i}" role="region" aria-labelledby="how-b${i}"><div><p>${esc(pick(s.text))}</p></div></div>
-          </li>`).join('')}</ol>
-      </div>
-      <p class="lead how-close reveal">${esc(T('how.closing'))}</p>
-    </div>`;
-  $$('.how-btn').forEach((b) => b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open));
-    b.closest('.how-item').classList.toggle('open', open);
-  }));
+      </article>`).join('')}</div>
+    <p class="lead what-close reveal">${esc(T('what.closing'))}</p>`;
 }
 
 /* ---------- trayectoria ---------- */
