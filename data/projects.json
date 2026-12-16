@@ -499,6 +499,40 @@
       "en": "OQ2, Imaginas · Creamos: a person wearing virtual reality goggles in front of a sphere of light",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-web-vr.jpg",
+     "small": "img/casos/oq2-web-vr-640.jpg",
+     "w": 1400,
+     "h": 784,
+     "size": "half",
+     "alt": {
+      "es": "Sitio web de OQ2 con una escena 3D de realidad virtual y el logotipo en neón",
+      "en": "OQ2 website with a 3D virtual reality scene and the neon logo",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-web-home.jpg",
+     "small": "img/casos/oq2-web-home-640.jpg",
+     "w": 1400,
+     "h": 788,
+     "size": "half",
+     "alt": {
+      "es": "Sitio web de OQ2 con una mujer con lentes de realidad virtual y el menú a la izquierda",
+      "en": "OQ2 website with a woman wearing virtual reality goggles and the menu on the left",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "note",
+     "caption": {
+      "es": "Desarrollo web OQ2",
+      "en": "OQ2 web development",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
