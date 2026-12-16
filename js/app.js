@@ -511,8 +511,9 @@ function renderCase(id) {
       <span class="case-meta mono"><span>${pad2(i + 1)} /${pad2(PR.cases.length)}</span><span>${esc(c.years)}</span></span>
     </div>
     <div class="case-head"><h2 class="case-name" id="caseTitle">${nameHTML(c)}</h2>${c.tagline ? `<p class="case-tagline">${esc(pick(c.tagline))}</p>` : ''}${c.tagline ? '' : `<p class="case-role">${esc(pick(c.role))}</p>`}</div>
-    <div class="case-fields">${fields}${tracks}${links}</div>
+    <div class="case-fields">${fields}${links}</div>
     ${gallery}
+    ${tracks}
     <div class="case-pager">
       <button type="button" data-go="${prev.id}"><span class="mono">← ${esc(T('ui.prev'))}</span><span>${esc(fullName(prev))}</span></button>
       <button type="button" class="next" data-go="${next.id}"><span class="mono">${esc(T('ui.next'))} →</span><span>${esc(fullName(next))}</span></button>
