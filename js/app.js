@@ -129,9 +129,9 @@ function renderHero() {
       <span class="tile-name">${nameHTML(c)}</span></a>`;
   }).join('');
   $('#inicio').innerHTML = `
-    <p class="hero-name">${esc(T('hero.name'))}</p>
     <h1 class="hero-title" id="hero-title">${lines.map((l) => `<span class="line"><span>${esc(l)}</span></span>`).join('')}</h1>
     <div class="hero-side">
+      <p class="hero-name">${esc(T('hero.name'))}</p>
       <p class="hero-value">${esc(T('hero.value'))}</p>
       <div class="hero-cta">
         <a class="btn btn-solid" href="#contacto">${esc(T('ui.talk'))} ${ICON.se}</a>

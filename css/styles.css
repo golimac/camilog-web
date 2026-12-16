@@ -64,8 +64,8 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
 .lead{font-size:clamp(1.35rem,2.4vw,2.2rem);line-height:1.2;letter-spacing:-.02em;font-weight:400;max-width:34ch}
 
 /* Inicio */
-.sec-hero{padding-top:calc(var(--head-h) + 36px);padding-bottom:40px;display:flex;flex-direction:column;min-height:100svh}
-.hero-name{font-size:15px;font-weight:500;margin-bottom:20px}
+.sec-hero{padding-top:calc(var(--head-h) + 28px);padding-bottom:40px;display:flex;flex-direction:column;min-height:100svh}
+.hero-name{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin-bottom:-12px}
 .hero-title{font-size:clamp(3.6rem,17vw,5.2rem);font-weight:500;line-height:.88;letter-spacing:-.055em}
 .hero-title .line{display:block;overflow:hidden;padding:.04em 0 .24em;margin-bottom:-.24em}
 .hero-title .line>span{display:block}
@@ -249,8 +249,8 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
   .sec-contact{padding-bottom:100px}
   .sec.sec-projects{padding-left:0;padding-right:0}
   .site-footer{padding-bottom:32px}
-  .sec-hero{padding-top:calc(var(--head-h) + 40px);padding-bottom:48px;display:grid;grid-template-columns:1fr minmax(260px,24vw);grid-template-areas:"name name" "title side" "sel sel";align-content:stretch;column-gap:var(--pad);min-height:100vh}
-  .hero-name{grid-area:name;font-size:16px;margin-bottom:0;align-self:end}
+  .sec-hero{padding-top:calc(var(--head-h) + 40px);padding-bottom:48px;display:grid;grid-template-columns:1fr minmax(260px,24vw);grid-template-areas:"title side" "sel sel";align-content:stretch;column-gap:var(--pad);min-height:100vh}
+  .hero-name{font-size:clamp(17px,1.4vw,21px);margin-bottom:-14px}
   .hero-title{grid-area:title;font-size:clamp(5rem,min(13.2vw,20vh),15rem);align-self:center;margin-left:-.04em}
   .hero-side{grid-area:side;align-self:end;margin:0 0 .6vw;max-width:none}
   .hero-value{font-size:clamp(17px,1.4vw,21px)}
@@ -327,3 +327,4 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
 .tile .name-note{display:inline;font-size:.62em;margin:0 0 0 .3em}
 .proj-row:hover .name-note{color:#b9b9b4}
 .hover-thumb .name-note{display:block;font-size:.4em}
+@media (max-width:899px){.tile .name-note{display:block;margin:.25em 0 0;font-size:.6em}}
