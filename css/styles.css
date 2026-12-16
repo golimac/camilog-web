@@ -13,6 +13,8 @@
   --tab-h:calc(64px + env(safe-area-inset-bottom,0px));
   --head-h:64px;
   --ease:cubic-bezier(.2,.7,.1,1);
+  --title:clamp(2.6rem,9vw,7.5rem); /* títulos de sección */
+  --item:calc(var(--title)*.78); /* nombres de casos: un poco menores que el título de sección */
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--head-h)}
@@ -60,7 +62,7 @@ img{max-width:100%;display:block}
 .sec-hero{border-top:0}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
 .sec-head .mono{color:var(--mute)}
-h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045em;font-weight:500;margin-bottom:clamp(32px,5vw,72px)}
+h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weight:500;margin-bottom:clamp(32px,5vw,72px)}
 .lead{font-size:clamp(1.35rem,2.4vw,2.2rem);line-height:1.2;letter-spacing:-.02em;font-weight:400;max-width:34ch}
 
 /* Inicio */
@@ -87,7 +89,7 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
 .proj-list{border-bottom:1px solid var(--line)}
 .proj-row{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;padding:28px var(--pad);border-top:1px solid var(--line);transition:background .25s,color .25s;position:relative}
 .proj-row .mono{padding-top:.6em;color:var(--mute)}
-.proj-name{font-size:clamp(2.4rem,12.5vw,3.6rem);font-weight:500;letter-spacing:-.05em;line-height:.95}
+.proj-name{font-size:var(--item);font-weight:500;letter-spacing:-.05em;line-height:.95}
 .proj-role{grid-column:2;color:var(--mute);font-size:16px}
 .proj-year{grid-column:2;font-family:var(--mono);font-size:12px;color:var(--mute)}
 
@@ -174,7 +176,7 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
 .case-close{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px;font-weight:500}
 .case-close:hover{text-decoration:underline;text-underline-offset:4px}
 .case-meta{display:flex;gap:16px;color:var(--mute)}
-.case-name{font-size:clamp(3rem,16vw,5rem);font-weight:500;letter-spacing:-.055em;line-height:.9;margin-bottom:16px}
+.case-name{font-size:var(--item);font-weight:500;letter-spacing:-.055em;line-height:.9;margin-bottom:16px}
 .case-role{font-size:19px;color:var(--mute);margin-bottom:36px}
 .case-fields{border-top:1px solid var(--line)}
 .field{display:grid;gap:8px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -259,7 +261,7 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
   .tile{aspect-ratio:auto;height:clamp(84px,13vh,150px)}
   .proj-row{grid-template-columns:60px 1fr auto;grid-template-areas:"n name year" ". role .";padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(28px,3vw,44px);align-items:baseline}
   .proj-row .mono{grid-area:n;padding-top:0}
-  .proj-name{grid-area:name;font-size:clamp(4rem,10.5vw,12rem);line-height:.9}
+  .proj-name{grid-area:name;line-height:.9}
   .proj-year{grid-area:year;font-size:14px}
   .proj-role{grid-area:role;font-size:18px;margin-top:6px}
   .proj-row:hover{background:var(--ink);color:var(--bg)}
@@ -290,7 +292,6 @@ h2.title{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045
   .case-inner{padding:calc(var(--head-h) - 8px) var(--pad) 80px;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;grid-template-areas:"top top" "head fields" "head gallery" "pager pager";column-gap:var(--pad)}
   .case-top{grid-area:top;position:sticky;top:0;background:var(--bg);padding:16px 0;margin:0 0 24px;z-index:2}
   .case-head{grid-area:head;position:sticky;top:90px;align-self:start}
-  .case-name{font-size:clamp(4rem,8.5vw,9.5rem)}
   .case-fields{grid-area:fields}
   .case-gallery{grid-area:gallery;margin:36px 0 0}
   .case-pager{grid-area:pager;margin-top:72px}
