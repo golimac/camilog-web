@@ -339,3 +339,4 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 
 .media.quarter img{aspect-ratio:1/1;object-fit:cover}
 @media (max-width:899px){.case-gallery{grid-template-columns:repeat(2,1fr)}.media{grid-column:1/-1}.media.quarter{grid-column:span 1}}
+.media-note{color:var(--mute);margin:-4px 0 0;grid-column:1/-1}

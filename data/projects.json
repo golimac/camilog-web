@@ -195,11 +195,6 @@
       "es": "Un niño sonriente con alas de cartón y gorro de aviador, en una ladera verde",
       "en": "A smiling boy with cardboard wings and an aviator cap on a green hillside",
       "TODO-REVISAR": true
-     },
-     "caption": {
-      "es": "Optimismo",
-      "en": "Optimism",
-      "TODO-REVISAR": true
      }
     },
     {
@@ -212,11 +207,6 @@
      "alt": {
       "es": "Una abuela riendo, abrazada por tres niños, en un corredor frente al mar",
       "en": "A grandmother laughing, hugged by three children on a porch by the sea",
-      "TODO-REVISAR": true
-     },
-     "caption": {
-      "es": "Calidez",
-      "en": "Warmth",
       "TODO-REVISAR": true
      }
     },
@@ -231,11 +221,6 @@
       "es": "Una niña habla al micrófono frente a un auditorio lleno",
       "en": "A girl speaking into a microphone in front of a full auditorium",
       "TODO-REVISAR": true
-     },
-     "caption": {
-      "es": "Valentía",
-      "en": "Courage",
-      "TODO-REVISAR": true
      }
     },
     {
@@ -249,10 +234,13 @@
       "es": "Una mujer sonríe mirando por la ventana de un bus en un día de lluvia",
       "en": "A woman smiles looking out of a bus window on a rainy day",
       "TODO-REVISAR": true
-     },
+     }
+    },
+    {
+     "type": "note",
      "caption": {
-      "es": "Paz",
-      "en": "Peace",
+      "es": "Imágenes generadas con IA",
+      "en": "AI-generated images",
       "TODO-REVISAR": true
      }
     }
