@@ -44,11 +44,6 @@
        "TODO-REVISAR": true
       },
       {
-       "es": "CRM",
-       "en": "CRM",
-       "TODO-REVISAR": true
-      },
-      {
        "es": "Chatbot de Equilibrio Elemental",
        "en": "Equilibrio Elemental chatbot",
        "TODO-REVISAR": true
@@ -56,11 +51,6 @@
       {
        "es": "Pulso de Vida (demo)",
        "en": "Pulso de Vida (demo)",
-       "TODO-REVISAR": true
-      },
-      {
-       "es": "Videos Pulso",
-       "en": "Pulso videos",
        "TODO-REVISAR": true
       }
      ]
