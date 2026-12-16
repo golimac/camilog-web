@@ -17,8 +17,8 @@
     {
      "key": "role",
      "text": {
-      "es": "Director de Operaciones Tecnológicas. Consultor externo desde agosto de 2021 (bajo la marca Inanna), director desde enero de 2022 y, a partir de enero de 2027, consultor de tecnología de la marca. También me encargué de cuidar la identidad visual de Sentido EME, asegurando el uso correcto y consistente de la marca, y de diseñar y crear piezas gráficas para diferentes medios y necesidades, como redes sociales, presentaciones y otros materiales de comunicación.",
-      "en": "Director of Technology Operations. External consultant since August 2021 (under the Inanna brand), director since January 2022 and, from January 2027, technology consultant for the brand. I also took care of Sentido EME's visual identity, ensuring correct and consistent use of the brand, and designed and created graphic pieces for different media and needs, such as social media, presentations and other communication materials.",
+      "es": "Llegué en agosto de 2021 como consultor externo, bajo la marca Inanna. Desde enero de 2022 dirijo la operación tecnológica de la empresa y, a partir de enero de 2027, seré su consultor de tecnología.",
+      "en": "I joined in August 2021 as an external consultant, under the Inanna brand. Since January 2022 I have led the company's technology operations and, from January 2027, I will be its technology consultant.",
       "TODO-REVISAR": true
      }
     },
@@ -44,6 +44,11 @@
       {
        "es": "Hice el seguimiento de pilotos y lanzamientos: QA, correcciones e informes de resultados para los clientes.",
        "en": "Followed up on pilots and launches: QA, fixes and results reports for clients."
+      },
+      {
+       "es": "Me encargué de cuidar la identidad visual de Sentido EME, asegurando el uso correcto y consistente de la marca, y de diseñar y crear piezas gráficas para diferentes medios y necesidades, como redes sociales, presentaciones y otros materiales de comunicación.",
+       "en": "I took care of Sentido EME's visual identity, ensuring correct and consistent use of the brand, and designed and created graphic pieces for different media and needs, such as social media, presentations and other communication materials.",
+       "TODO-REVISAR": true
       },
       {
        "es": "Según las empresas clientes: más de 70 % de participación sostenida y 11 % de mejora promedio en el Índice EME de Bienestar. Clientes: Comfama, EPM, Protección, Haceb, Globant, Corbeta.",
