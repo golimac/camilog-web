@@ -269,6 +269,36 @@
     },
     {
      "type": "audio",
+     "src": "audio/eq-respiraciones.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Equilibrio Elemental - Respiraciones",
+      "en": "Equilibrio Elemental - Breathing",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Equilibrio Elemental - Respiraciones",
+      "en": "Equilibrio Elemental - Breathing",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/eq-musica.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Equilibrio Elemental - Música",
+      "en": "Equilibrio Elemental - Music",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Equilibrio Elemental - Música",
+      "en": "Equilibrio Elemental - Music",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
      "src": "audio/pulso-vo-ia.mp3",
      "size": "half",
      "alt": {
