@@ -408,8 +408,8 @@
     {
      "key": "rol",
      "text": {
-      "es": "Director Creativo y de Estrategia entre 2015 y 2021. Dirigí el área web de la empresa y participé en el desarrollo de sus experiencias interactivas, con un trabajo constante en audio: sonido, musicalización y sonorización. Más adelante asumí la relación con los clientes desde el showroom Explore&Play. En 2025 trabajé como freelance para la música y la sonorización de videos de mapping.",
-      "en": "Creative and Strategy Director between 2015 and 2021. I led the company's web area and took part in developing its interactive experiences, with constant work in audio: sound, music and sound design. Later I took on client relations from the Explore&Play showroom. In 2025 I worked as a freelancer on the music and sound design of mapping videos.",
+      "es": "Director Creativo y de Estrategia entre 2015 y 2021. Dirigí el área web de la empresa y participé en el desarrollo de sus experiencias interactivas, con trabajo constante en audio: sonido, musicalización y sonorización. Más adelante asumí la relación con clientes desde el showroom Explore&Play. En 2025 volví como freelance para música y sonorización de videos de mapping.",
+      "en": "Creative and Strategy Director between 2015 and 2021. I led the company's web area and took part in developing its interactive experiences, with constant work in audio: sound, music and sound design. Later I took on client relations from the Explore&Play showroom. In 2025 I returned as a freelancer for music and sound design of mapping videos.",
       "TODO-REVISAR": true
      }
     },
@@ -418,49 +418,73 @@
      "work": [
       {
        "area": {
-        "es": "Web",
-        "en": "Web",
+        "es": "Realidad virtual y video 360°",
+        "en": "Virtual reality and 360° video",
         "TODO-REVISAR": true
        },
        "text": {
-        "es": "Desarrollé, junto al equipo de diseño gráfico, páginas y aplicativos web para distintos clientes, entre ellos una web interactiva para la Gobernación de Antioquia sobre las vías 4G.",
-        "en": "Together with the graphic design team, I developed websites and web applications for different clients, including an interactive website for the Gobernación de Antioquia about the 4G highways.",
+        "es": "Participé en activaciones y videos de VR: lanzamiento del Nissan Qashqai con video 360° sincronizado para múltiples asistentes, salto en parapente de Chocolates Jet con arnés y ventiladores, trineo sincronizado de El Tesoro Parque Comercial, tren navideño de Los Molinos con al menos 20 visores en simultáneo, libro pop-up en VR de SURA Dinámica IPS y videos 360° para Soler, XM y Celsia.",
+        "en": "I took part in VR activations and videos: the Nissan Qashqai launch with 360° video synchronized for multiple attendees, the Chocolates Jet paragliding jump with harness and fans, the synchronized sled of El Tesoro Parque Comercial, the Christmas train of Los Molinos with at least 20 headsets at the same time, the VR pop-up book of SURA Dinámica IPS and 360° videos for Soler, XM and Celsia.",
         "TODO-REVISAR": true
        }
       },
       {
        "area": {
-        "es": "Multimedia y sonido",
-        "en": "Multimedia and sound",
+        "es": "Realidad aumentada y aplicaciones interactivas",
+        "en": "Augmented reality and interactive applications",
         "TODO-REVISAR": true
        },
        "text": {
-        "es": "Participé en kioskos, pantallas táctiles y experiencias interactivas desde distintas áreas: gráfica, video y video 360°, audio (música, locución, efectos de sonido y montaje) y programación.",
-        "en": "I took part in kiosks, touch screens and interactive experiences from different areas: graphics, video and 360° video, audio (music, voice-over, sound effects and editing) and programming.",
+        "es": "Participé en Renault KWID, donde los niños coloreaban un auto y lo recorrían en tablets sobre pista real; en Renault Koleos y Alaskan, con asesor interactivo 360°; y en Viva Envigado, con dragones pintados por los asistentes que se animaban en 3D y volaban a una pantalla gigante, y réplica gigante de un joystick Atari que controlaba juegos de 8 bits en una pared de pantallas.",
+        "en": "I took part in Renault KWID, where children colored a car and drove it on tablets over a real track; in Renault Koleos and Alaskan, with an interactive 360° advisor; and in Viva Envigado, with dragons painted by attendees that came to life in 3D and flew to a giant screen, and a giant replica of an Atari joystick that controlled 8-bit games on a wall of screens.",
         "TODO-REVISAR": true
        }
       },
       {
        "area": {
-        "es": "Clientes y proyectos",
-        "en": "Clients and projects",
+        "es": "Activaciones y espacios interactivos",
+        "en": "Activations and interactive spaces",
         "TODO-REVISAR": true
        },
        "text": {
-        "es": "Desde el showroom físico de OQ2 hice gran parte de la labor comercial: manejé clientes y di seguimiento a sus proyectos, desde la propuesta hasta la entrega.",
-        "en": "From OQ2's physical showroom I did a large part of the commercial work: I managed clients and followed up on their projects, from proposal to delivery.",
+        "es": "Participé en activación de movilidad de la Alcaldía de Medellín (VR, pantallas táctiles, juegos y video interactivo de prevención de accidentes), Centro de Protección Digital de SURA en Santafé, 75 años de Pintuco con túnel del tiempo, Lab Bancolombia y juegos táctiles de Manpower.",
+        "en": "I took part in the mobility activation of the Alcaldía de Medellín (VR, touch screens, games and an interactive accident-prevention video), the SURA Digital Protection Center at Santafé, Pintuco's 75th anniversary with a time tunnel, Lab Bancolombia and touch games for Manpower.",
         "TODO-REVISAR": true
        }
       },
       {
        "area": {
-        "es": "Marca y showroom",
-        "en": "Brand and showroom",
+        "es": "Web y eventos virtuales",
+        "en": "Web and virtual events",
         "TODO-REVISAR": true
        },
        "text": {
-        "es": "Participé en el desarrollo de las experiencias interactivas del showroom Explore&Play y me ocupé de la propia OQ2: página web, canales digitales y branding.",
-        "en": "I took part in developing the interactive experiences of the Explore&Play showroom and took care of OQ2 itself: website, digital channels and branding.",
+        "es": "Desarrollé, junto al equipo de diseño gráfico, páginas y aplicativos web, entre ellos web interactiva para la Gobernación de Antioquia sobre vías 4G. Participé en eventos y ferias virtuales: Open Day de EAFIT, evento virtual de EPM con traducción simultánea y feria virtual 360° de la Universidad de San Buenaventura.",
+        "en": "Together with the graphic design team, I developed web pages and applications, including an interactive website for the Gobernación de Antioquia about the 4G highways. I took part in virtual events and fairs: EAFIT Open Day, an EPM virtual event with simultaneous translation and a 360° virtual fair for the Universidad de San Buenaventura.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Audio",
+        "en": "Audio",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "En casi todos los proyectos hice musicalización y sonorización, y en algunos también integración web, video o diseño gráfico. Creé música para jingles de SURA WeSura.",
+        "en": "In almost every project I did music and sound design, and in some also web integration, video or graphic design. I created music for SURA WeSura jingles.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Clientes y showroom",
+        "en": "Clients and showroom",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Desde el showroom Explore&Play hice gran parte de la labor comercial: manejé clientes y di seguimiento a sus proyectos. Me ocupé también de página web, canales digitales y branding de OQ2.",
+        "en": "From the Explore&Play showroom I did a large part of the commercial work: I managed clients and followed up on their projects. I also took care of OQ2's website, digital channels and branding.",
         "TODO-REVISAR": true
        }
       }
@@ -469,10 +493,24 @@
     {
      "key": "clients",
      "names": [
+      "Bancolombia",
+      "SURA",
+      "EPM",
+      "Alcaldía de Medellín",
+      "Renault",
+      "Nissan",
+      "Celsia",
+      "XM",
+      "Manpower",
+      "Soler",
+      "Universidad EAFIT",
+      "Universidad de San Buenaventura",
+      "Viva Envigado",
+      "Chocolates Jet",
       "El Tesoro Parque Comercial",
+      "Centro Comercial Los Molinos",
       "Pintuco",
       "Viviendas y Proyectos",
-      "Centro Comercial Los Molinos",
       "Sinkulpa Design Studio",
       "IvanAgro",
       "SúperAstro",
@@ -604,8 +642,8 @@
     }
    ],
    "tagline": {
-    "es": "Agencia de experiencias multimedia en Medellín: kioskos interactivos, pantallas táctiles, multipantalla, realidad virtual y aumentada, y sensores.",
-    "en": "Multimedia experiences agency in Medellín: interactive kiosks, touch screens, multi-screen, virtual and augmented reality, and sensors.",
+    "es": "Agencia de experiencias multimedia en Medellín: módulos interactivos, pantallas táctiles, multipantalla, realidad virtual y aumentada, y sensores.",
+    "en": "Multimedia experiences agency in Medellín: interactive modules, touch screens, multi-screen, virtual and augmented reality, and sensors.",
     "TODO-REVISAR": true
    }
   },
