@@ -400,46 +400,90 @@
    },
    "years": "2015 – 2021 · 2025",
    "role": {
-    "es": "Director Creativo y Estrategia",
+    "es": "Director Creativo y de Estrategia",
     "en": "Creative and Strategy Director",
     "TODO-REVISAR": true
    },
    "fields": [
     {
-     "key": "role",
+     "key": "rol",
      "text": {
-      "es": "Director Creativo y Estrategia (2015 – 2021) en una agencia de experiencias multimedia.",
-      "en": "Creative and Strategy Director (2015 – 2021) at a multimedia experiences agency.",
+      "es": "Director Creativo y de Estrategia entre 2015 y 2021. Entré para cubrir la parte web, que la empresa no tenía. Trabajé en un equipo sin jerarquías rígidas, donde todos dirigíamos y ejecutábamos a la vez. En 2025 volví como freelance para la música y la sonorización de videos de mapping.",
+      "en": "Creative and Strategy Director between 2015 and 2021. I joined to cover the web side, which the company did not have. I worked in a team without rigid hierarchies, where we all directed and executed at the same time. In 2025 I returned as a freelancer for the music and sound design of mapping videos.",
       "TODO-REVISAR": true
      }
     },
     {
-     "key": "built",
-     "list": [
+     "key": "work",
+     "work": [
       {
-       "es": "Web interactiva para la Gobernación de Antioquia sobre las vías 4G",
-       "en": "Interactive website for the Gobernación de Antioquia about the 4G highways",
-       "TODO-REVISAR": true
+       "area": {
+        "es": "Web",
+        "en": "Web",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Desarrollé, junto al equipo de diseño gráfico, páginas y aplicativos web para distintos clientes, entre ellos una web interactiva para la Gobernación de Antioquia sobre las vías 4G.",
+        "en": "Together with the graphic design team, I developed websites and web applications for different clients, including an interactive website for the Gobernación de Antioquia about the 4G highways.",
+        "TODO-REVISAR": true
+       }
       },
       {
-       "es": "Showroom Explore&Play",
-       "en": "Explore&Play showroom",
-       "TODO-REVISAR": true
+       "area": {
+        "es": "Multimedia y sonido",
+        "en": "Multimedia and sound",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Participé en kioskos, pantallas táctiles y experiencias interactivas desde distintas áreas: gráfica, video y video 360°, audio (música, locución, efectos de sonido y montaje) y programación.",
+        "en": "I took part in kiosks, touch screens and interactive experiences from different areas: graphics, video and 360° video, audio (music, voice-over, sound effects and editing) and programming.",
+        "TODO-REVISAR": true
+       }
       },
       {
-       "es": "Proyectos multimedia para marcas reconocidas",
-       "en": "Multimedia projects for well-known brands",
-       "TODO-REVISAR": true
+       "area": {
+        "es": "Clientes y proyectos",
+        "en": "Clients and projects",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Desde el showroom físico de OQ2 hice gran parte de la labor comercial: manejé clientes y di seguimiento a sus proyectos, desde la propuesta hasta la entrega.",
+        "en": "From OQ2's physical showroom I did a large part of the commercial work: I managed clients and followed up on their projects, from proposal to delivery.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Marca y showroom",
+        "en": "Brand and showroom",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Participé en el desarrollo de las experiencias interactivas del showroom Explore&Play y me ocupé de la propia OQ2: página web, canales digitales y branding.",
+        "en": "I took part in developing the interactive experiences of the Explore&Play showroom and took care of OQ2 itself: website, digital channels and branding.",
+        "TODO-REVISAR": true
+       }
       }
      ]
     },
     {
-     "key": "chapter",
-     "text": {
-      "es": "2025: música, sonorización, efectos y sincronización para videos de mapping que hizo OQ2, con música creada con IA.",
-      "en": "2025: music, sound design, effects and synchronization for mapping videos made by OQ2, with AI-created music.",
-      "TODO-REVISAR": true
-     }
+     "key": "clients",
+     "names": [
+      "El Tesoro Parque Comercial",
+      "Pintuco",
+      "Viviendas y Proyectos",
+      "Centro Comercial Los Molinos",
+      "Sinkulpa Design Studio",
+      "IvanAgro",
+      "SúperAstro",
+      "Agaval",
+      "EventLab",
+      "Eficacia",
+      "Kalley",
+      "Grupo Afín Farmacéutica",
+      "Swiss Andina",
+      "Somos Monstruos"
+     ]
     }
    ],
    "links": [],
@@ -456,7 +500,12 @@
       "TODO-REVISAR": true
      }
     }
-   ]
+   ],
+   "tagline": {
+    "es": "Agencia de experiencias multimedia en Medellín: kioskos interactivos, pantallas táctiles, multipantalla, realidad virtual y aumentada, y sensores.",
+    "en": "Multimedia experiences agency in Medellín: interactive kiosks, touch screens, multi-screen, virtual and augmented reality, and sensors.",
+    "TODO-REVISAR": true
+   }
   },
   {
    "id": "marca-pais",
