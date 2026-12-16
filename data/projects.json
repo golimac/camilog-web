@@ -621,6 +621,58 @@
      }
     },
     {
+     "type": "image",
+     "src": "img/casos/oq2-renault-kwid.jpg",
+     "small": "img/casos/oq2-renault-kwid-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Dos niñas colorean un auto de Renault KWID mientras una tableta lo muestra en realidad aumentada",
+      "en": "Two girls coloring a Renault KWID car while a tablet shows it in augmented reality",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-bancolombia.jpg",
+     "small": "img/casos/oq2-bancolombia-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Pared de pantallas táctiles del Lab Bancolombia, con la pregunta «¿Para dónde va la banca?»",
+      "en": "Touch screen wall at Lab Bancolombia, with the question “¿Para dónde va la banca?”",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-sura-cpd.jpg",
+     "small": "img/casos/oq2-sura-cpd-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Entrada del Centro de Protección Digital de SURA, con una pantalla vertical y módulos interactivos",
+      "en": "Entrance of the SURA Digital Protection Center, with a vertical screen and interactive modules",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/oq2-dragon-ar.jpg",
+     "small": "img/casos/oq2-dragon-ar-480.jpg",
+     "w": 1000,
+     "h": 1000,
+     "size": "quarter",
+     "alt": {
+      "es": "Una tableta muestra en realidad aumentada un dragón que se dibujó en papel",
+      "en": "A tablet showing in augmented reality a dragon drawn on paper",
+      "TODO-REVISAR": true
+     }
+    },
+    {
      "type": "note",
      "caption": {
       "es": "Espacios y experiencias OQ2",
