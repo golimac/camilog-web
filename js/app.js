@@ -563,6 +563,7 @@ function bindGlobal() {
   });
   window.addEventListener('scroll', () => $('.site-header').classList.toggle('scrolled', scrollY > 8), { passive: true });
   window.addEventListener('resize', () => { if (!$('#menuScreen').hidden) layoutArc(); });
+  $('#menuClose').addEventListener('click', () => closeMenu());
   bindSheetDrag();
 }
 function trapFocus(e) {
