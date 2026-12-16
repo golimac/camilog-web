@@ -486,7 +486,15 @@
      ]
     }
    ],
-   "links": [],
+   "links": [
+    {
+     "label": {
+      "es": "ocudos.com",
+      "en": "ocudos.com"
+     },
+     "href": "https://ocudos.com/"
+    }
+   ],
    "media": [
     {
      "type": "image",
