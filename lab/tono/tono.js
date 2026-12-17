@@ -319,70 +319,106 @@ function renderSheet() {
 }
 
 /* ---------- diagramas SVG ---------- */
-const MK = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#bdbdbd"/></marker></defs>`;
+const MK = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2a2620"/></marker></defs>`;
 const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
 const wrap = (s, n) => { const out = []; let cur = ''; for (const w of String(s).split(' ')) { if ((cur + ' ' + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) out.push(cur); return out; };
 
+/* Láminas: figuras al estilo de un libro técnico (papel, tinta y un acento naranja) */
+const INK = '#2a2620';
+const plateDefs = (id) => `<defs>
+  <marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker>
+  <marker id="${id}o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9540a"/></marker>
+  <pattern id="${id}h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#8a806b" stroke-width=".8" opacity=".55"/></pattern>
+</defs>`;
+const figTag = (cap) => String(cap).split(' · ')[0];
+const plateHead = (W, cap) => `${tx(36, 44, figTag(cap).toUpperCase(), 'class="mono acc" font-size="12" letter-spacing="2"')}${tx(W - 36, 44, 'TONO · 1.0.0', 'class="mono mute" font-size="11" letter-spacing="2" text-anchor="end"')}<path class="thin" d="M36 54H${W - 36}"/>`;
+const num = (x, y, n, o = '') => `<circle class="fill ln" cx="${x}" cy="${y}" r="11"/>${tx(x, y + 4, n, 'class="mono" font-size="11" text-anchor="middle"')}`;
+
 function svgArch() {
-  const d = C.sheet.arch.d, T = (k) => t(d[k]);
-  const items = (x, ys, keys) => keys.map((k, i) => `<rect class="fill ln" x="${x}" y="${ys[i]}" width="${x === 36 ? 298 : 298}" height="28"/>${tx(x + 12, ys[i] + 18, T(k), 'font-size="12"')}`).join('');
-  const ys = [92, 128, 164, 200, 236, 272];
-  return `<svg class="draw" viewBox="0 0 960 450" role="img" aria-label="${esc(t(C.sheet.arch.cap))}">${MK('ar1')}
-    <rect class="ln" x="20" y="20" width="330" height="300"/>${tx(36, 48, T('main'), 'font-size="14" font-weight="500"')}${tx(36, 66, T('mainFile'), 'class="mute" font-size="11"')}
-    ${items(36, ys, ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'])}
-    <rect class="solid" x="400" y="20" width="150" height="300"/>
-    ${tx(475, 150, T('bridge'), 'text-anchor="middle" font-size="14" font-weight="500" class="inv"')}${tx(475, 172, T('bridgeFile'), 'text-anchor="middle" font-size="11" class="inv"')}${tx(475, 206, T('bridgeApi'), 'text-anchor="middle" font-size="12" class="inv"')}
-    <rect class="ln" x="610" y="20" width="330" height="300"/>${tx(626, 48, T('rend'), 'font-size="14" font-weight="500"')}${tx(626, 66, T('rendFile'), 'class="mute" font-size="11"')}
-    ${items(626, [92, 128, 164, 200], ['r1', 'r2', 'r3', 'r4'])}
-    <path class="ln" d="M352 170H398" marker-start="url(#ar1)" marker-end="url(#ar1)"/><path class="ln" d="M552 170H608" marker-start="url(#ar1)" marker-end="url(#ar1)"/>
-    ${tx(375, 160, T('ipc'), 'text-anchor="middle" font-size="11"')}${tx(580, 160, T('ipc'), 'text-anchor="middle" font-size="11"')}
-    <rect class="ln" x="20" y="392" width="250" height="48"/>${tx(36, 413, T('client'), 'font-size="13" font-weight="500"')}${tx(36, 430, T('clientSub'), 'class="mute" font-size="11"')}
-    <path class="ln" d="M145 392V322" marker-end="url(#ar1)"/>${tx(157, 362, T('http'), 'font-size="11"')}
-    <rect class="ln" x="610" y="392" width="330" height="48"/>${tx(626, 421, T('disk'), 'font-size="13" font-weight="500"')}
-    <path class="dash" d="M310 322V416H608" marker-end="url(#ar1)"/>${tx(324, 408, T('diskArrow'), 'font-size="11"')}
+  const d = C.sheet.arch.d, T = (k) => t(d[k]), cap = t(C.sheet.arch.cap);
+  const rows = (x, y0, keys, n0, step) => keys.map((k, i) => { const y = y0 + i * step; return `${num(x + 26, y, n0 + i)}${tx(x + 48, y + 5, T(k), 'font-size="15"')}${i < keys.length - 1 ? `<path class="thin" stroke-dasharray="1 4" d="M${x + 48} ${y + step / 2}H${x + 270}"/>` : ''}`; }).join('');
+  const wave = (y, o) => `<path class="thin" d="M392 ${y}q12 -7 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0" ${o || ''}/>`;
+  return `<svg class="draw" viewBox="0 0 960 560" role="img" aria-label="${esc(cap)}">${plateDefs('p1')}
+    ${plateHead(960, cap)}
+    <rect class="fill ln" x="40" y="84" width="320" height="356"/><rect fill="url(#p1h)" x="40" y="84" width="14" height="356"/><path class="ln" d="M54 84V440"/>
+    ${tx(76, 118, T('main'), 'font-size="21" font-style="italic" font-weight="700"')}${tx(76, 138, T('mainFile'), 'class="mono mute" font-size="11"')}
+    ${rows(54, 180, ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'], 1, 46)}
+    <rect class="fill ln" x="600" y="84" width="320" height="272"/><rect fill="url(#p1h)" x="906" y="84" width="14" height="272"/><path class="ln" d="M906 84V356"/>
+    ${tx(622, 118, T('rend'), 'font-size="21" font-style="italic" font-weight="700"')}${tx(622, 138, T('rendFile'), 'class="mono mute" font-size="11"')}
+    ${rows(600, 180, ['r1', 'r2', 'r3', 'r4'], 7, 46)}
+    <path class="ln" d="M404 318V236Q480 128 556 236V318"/><path class="thin" d="M420 318V244Q480 154 540 244V318"/>
+    <rect class="solid ln" x="388" y="318" width="184" height="18"/><path class="ln" d="M404 318v-0M556 318v0"/>
+    ${tx(480, 232, T('bridge'), 'text-anchor="middle" font-size="19" font-style="italic" font-weight="700"')}${tx(480, 250, T('bridgeFile'), 'text-anchor="middle" class="mono mute" font-size="11"')}
+    <rect class="fill ln" x="438" y="262" width="84" height="24" rx="12"/>${tx(480, 278, T('bridgeApi'), 'text-anchor="middle" class="mono" font-size="12"')}
+    <path class="ln" d="M362 292H386" marker-start="url(#p1)" marker-end="url(#p1)"/><path class="ln" d="M574 292H598" marker-start="url(#p1)" marker-end="url(#p1)"/>
+    ${tx(374, 282, T('ipc'), 'text-anchor="middle" class="mono" font-size="11"')}${tx(586, 282, T('ipc'), 'text-anchor="middle" class="mono" font-size="11"')}
+    ${wave(352)}${wave(364)}${wave(376)}
+    <path class="fill" d="M698 392V432A62 12 0 0 0 822 432V392z"/><path class="ln" d="M698 392V432A62 12 0 0 0 822 432V392"/><path class="thin" d="M698 412A62 12 0 0 0 822 412"/><ellipse class="fill ln" cx="760" cy="392" rx="62" ry="12"/>
+    ${tx(760, 466, T('disk'), 'text-anchor="middle" font-size="15" font-weight="700"')}
+    <path class="dash" d="M362 412H690" marker-end="url(#p1o)"/>${tx(526, 430, T('diskArrow'), 'text-anchor="middle" class="mono" font-size="11" fill="#c24a05"')}
+    <rect class="fill ln" x="40" y="486" width="320" height="52"/><rect class="ln fill" x="54" y="498" width="34" height="22"/><path class="ln" d="M64 526h14"/>
+    ${tx(102, 509, T('client'), 'font-size="15" font-weight="700"')}${tx(102, 526, T('clientSub'), 'class="mono mute" font-size="11"')}
+    <path class="ln" d="M200 486V442" marker-end="url(#p1)"/>${tx(214, 468, T('http'), 'class="mono" font-size="11"')}
   </svg>`;
 }
 
 function svgAudio() {
-  const d = C.sheet.audio.d, T = (k) => t(d[k]);
+  const d = C.sheet.audio.d, T = (k) => t(d[k]), cap = t(C.sheet.audio.cap);
   const bands = [['60 Hz', 'shelf'], ['250 Hz', 'peaking'], ['1 kHz', 'peaking'], ['4 kHz', 'peaking'], ['12 kHz', 'shelf']];
-  const bx = (i) => 324 + i * 66;
-  return `<svg class="draw" viewBox="0 0 960 250" role="img" aria-label="${esc(t(C.sheet.audio.cap))}">${MK('ar2')}
-    <rect class="fill ln" x="20" y="40" width="150" height="62"/>${tx(36, 66, T('a'), 'font-size="13" font-weight="500"')}${tx(36, 86, T('src'), 'class="mute" font-size="11"')}
-    <rect class="fill ln" x="20" y="148" width="150" height="62"/>${tx(36, 174, T('b'), 'font-size="13" font-weight="500"')}${tx(36, 194, T('src'), 'class="mute" font-size="11"')}
-    <path class="ln" d="M170 71H186V125H204" marker-end="url(#ar2)"/><path class="ln" d="M170 179H186V125"/>
-    <rect class="ln" x="206" y="94" width="90" height="62"/>${tx(251, 122, T('mix'), 'text-anchor="middle" font-size="13" font-weight="500"')}${tx(251, 140, T('mixSub'), 'text-anchor="middle" class="mute" font-size="11"')}
-    <path class="ln" d="M296 125H322" marker-end="url(#ar2)"/>
-    <rect class="dash" x="312" y="62" width="346" height="126"/>${tx(324, 82, T('eq'), 'font-size="11" class="mute"')}
-    ${bands.map((b, i) => `<rect class="fill ln" x="${bx(i)}" y="98" width="58" height="56"/>${tx(bx(i) + 29, 122, b[0], 'text-anchor="middle" font-size="11" font-weight="500"')}${tx(bx(i) + 29, 140, b[1], 'text-anchor="middle" font-size="9.5" class="mute"')}`).join('')}
-    ${bands.slice(0, 4).map((_, i) => `<path class="ln" d="M${bx(i) + 58} 126H${bx(i + 1)}" />`).join('')}
-    <path class="ln" d="M658 125H674" marker-end="url(#ar2)"/>
-    <rect class="solid" x="676" y="94" width="140" height="62"/>${tx(746, 122, T('master'), 'text-anchor="middle" font-size="13" font-weight="500" class="inv"')}${tx(746, 140, T('masterSub'), 'text-anchor="middle" font-size="10.5" class="inv"')}
-    <path class="ln" d="M816 125H838" marker-end="url(#ar2)"/>
-    <rect class="ln" x="840" y="94" width="100" height="62"/>${tx(890, 130, T('out'), 'text-anchor="middle" font-size="13" font-weight="500"')}
+  const fx = (i) => 452 + i * 56;
+  const glyph = (i, cx, cy) => {
+    const dd = bands[i][1] === 'peaking' ? `M${cx - 12} ${cy + 4}H${cx - 6}Q${cx} ${cy + 4} ${cx} ${cy - 4}T${cx + 6} ${cy + 4}H${cx + 12}`
+      : i === 0 ? `M${cx - 12} ${cy - 4}H${cx - 3}Q${cx} ${cy - 4} ${cx + 2} ${cy}T${cx + 12} ${cy + 4}`
+        : `M${cx - 12} ${cy + 4}Q${cx - 4} ${cy + 4} ${cx - 2} ${cy}T${cx + 3} ${cy - 4}H${cx + 12}`;
+    return `<path class="ln" d="${dd}"/>`;
+  };
+  const reel = (cy, k) => `<circle class="fill ln" cx="74" cy="${cy}" r="34"/><circle class="thin" cx="74" cy="${cy}" r="22"/><circle class="solid" cx="74" cy="${cy}" r="6"/>
+    ${tx(74, cy + 56, T(k), 'text-anchor="middle" font-size="15" font-weight="700"')}${tx(74, cy + 72, T('src'), 'text-anchor="middle" class="mono mute" font-size="10"')}`;
+  return `<svg class="draw" viewBox="0 0 960 420" role="img" aria-label="${esc(cap)}">${plateDefs('p2')}
+    ${plateHead(960, cap)}
+    ${reel(130, 'a')}${reel(298, 'b')}
+    <path class="ln" style="stroke-width:1.6" d="M114 130C170 130 170 130 214 130S250 214 270 214"/>
+    <path style="stroke:#d9540a;stroke-width:1.6;fill:none" d="M114 298C170 298 170 298 214 298S250 214 270 214"/>
+    <circle class="fill ln" cx="306" cy="214" r="36"/><path class="ln" d="M290 214H322M306 198V230"/>
+    ${tx(306, 270, T('mix'), 'text-anchor="middle" font-size="15" font-weight="700"')}${tx(306, 286, T('mixSub'), 'text-anchor="middle" class="mono mute" font-size="10"')}
+    <path class="ln" d="M344 214H414" marker-end="url(#p2)"/>
+    <rect class="fill ln" x="420" y="84" width="304" height="262"/><rect fill="url(#p2h)" x="420" y="84" width="304" height="24"/><path class="ln" d="M420 108H724"/>
+    ${tx(434, 101, T('eq'), 'class="mono" font-size="11" letter-spacing="1"')}
+    <path class="dash" d="M456 224H690"/>${tx(430, 227, '0 dB', 'class="mono mute" font-size="9"')}
+    ${tx(430, 146, '+12', 'class="mono mute" font-size="9"')}${tx(430, 312, '−12', 'class="mono mute" font-size="9"')}
+    ${bands.map((b, i) => `<path class="ln" d="M${fx(i) + 22} 150V300"/>${[150, 187, 224, 262, 300].map((y) => `<path class="thin" d="M${fx(i) + 17} ${y}H${fx(i) + 27}"/>`).join('')}
+      <rect class="solid ln" x="${fx(i) + 10}" y="217" width="24" height="14" rx="2"/><path class="inv ln" d="M${fx(i) + 14} 224H${fx(i) + 30}"/>
+      ${glyph(i, fx(i) + 22, 130)}${tx(fx(i) + 22, 322, b[0], 'class="mono" text-anchor="middle" font-size="11" font-weight="600"')}${tx(fx(i) + 22, 336, b[1], 'text-anchor="middle" font-style="italic" class="mute" font-size="11"')}`).join('')}
+    <path class="ln" d="M724 214H766" marker-end="url(#p2)"/>
+    <circle class="fill ln" cx="816" cy="214" r="44"/><circle class="thin" cx="816" cy="214" r="34"/>
+    <path style="stroke:#d9540a;stroke-width:5;fill:none;stroke-linecap:round" d="M796 240A34 34 0 1 1 836 240"/><path class="ln" style="stroke-width:2" d="M816 214L832 192"/><circle class="solid" cx="816" cy="214" r="4"/>
+    ${tx(816, 282, T('master'), 'text-anchor="middle" font-size="15" font-weight="700"')}${tx(816, 298, T('masterSub'), 'text-anchor="middle" class="mono mute" font-size="10"')}
+    <path class="ln" d="M862 214H890" marker-end="url(#p2)"/>
+    <path class="fill ln" d="M896 202h10l14-12v48l-14-12h-10z"/><path class="ln" d="M928 202q8 12 0 24"/>
+    ${tx(912, 262, T('out'), 'text-anchor="middle" font-size="15" font-weight="700"')}
   </svg>`;
 }
 
 function svgUi() {
   const d = C.sheet.ui.d, T = (k) => t(d[k]);
-  const x0 = 90, w = 378, y0 = 56, r = x0 + w;
+  const x0 = 90, w = 378, y0 = 100, r = x0 + w;
   const Z = [['title', 32, null], ['now', 70, 'nowSub'], ['seek', 30, 'seekSub'], ['ctl', 62, 'ctlSub'], ['album', 115, 'albumSub'], ['queue', 296, 'queueSub'], ['foot', 43, 'footSub']];
   let y = y0; const pos = {};
   Z.forEach(([k, h]) => { pos[k] = [y, h]; y += h; });
   const H = y - y0;
   const mid = (k) => pos[k][0] + pos[k][1] / 2;
   const callouts = [['title', mid('title')], ['now', mid('now')], ['seek', mid('seek')], ['ctl', mid('ctl') + 14], ['album', mid('album')], ['queue', mid('queue') - 30], ['panel', y0 + H - 110], ['foot', mid('foot')]];
-  const lab = (k, cy) => {
+  const lab = (k, cy, n) => {
     const subKey = k === 'panel' ? 'panelSub' : (Z.find((z) => z[0] === k) || [])[2];
     const lines = subKey ? wrap(T(subKey), 30) : [];
     const top = cy - (lines.length * 13 + 14) / 2 + 12;
     const edge = k === 'panel' ? r : r;
-    return `<path class="thin" d="M${edge} ${cy}H${500}"/>${tx(510, top, T(k), 'font-size="12" font-weight="500"')}${lines.map((l, i) => tx(510, top + 15 + i * 13, l, 'font-size="10.5" class="mute"')).join('')}`;
+    return `<path class="thin" d="M${edge} ${cy}H${496}"/>${num(508, cy, n)}${tx(528, top, T(k), 'font-size="13" font-weight="700"')}${lines.map((l, i) => tx(528, top + 15 + i * 13, l, 'font-size="11" font-style="italic" class="mute"')).join('')}`;
   };
   const rows = [0, 1, 2, 3, 4].map((i) => { const ry = pos.queue[0] + 12 + i * 34; return `<path class="thin" d="M${x0 + 16} ${ry}H${x0 + 22}"/><path class="thin" d="M${x0 + 44} ${ry}H${x0 + 44 + 120 + (i % 3) * 30}"/><path class="thin" d="M${r - 44} ${ry}H${r - 16}"/><path class="thin" d="M${x0} ${ry + 17}H${r}"/>`; }).join('');
   const [ty] = pos.title, [ny] = pos.now, [sy] = pos.seek, [cy] = pos.ctl, [ay] = pos.album, [fy] = pos.foot;
   const ctl = `<circle class="ln" cx="${x0 + 189}" cy="${cy + 31}" r="20"/><path class="solid" d="M${x0 + 183} ${cy + 22}v18l15-9z"/><circle class="ln" cx="${x0 + 145}" cy="${cy + 31}" r="10"/><circle class="ln" cx="${x0 + 233}" cy="${cy + 31}" r="10"/><circle class="ln" cx="${x0 + 30}" cy="${cy + 31}" r="10"/><circle class="ln" cx="${x0 + 60}" cy="${cy + 31}" r="10"/><circle class="ln" cx="${x0 + 290}" cy="${cy + 31}" r="10"/><circle class="ln" cx="${x0 + 318}" cy="${cy + 31}" r="10"/><path class="ln" d="M${x0 + 334} ${cy + 31}H${x0 + 362}"/>`;
-  return `<svg class="draw draw-ui" viewBox="0 0 760 ${y0 + H + 40}" role="img" aria-label="${esc(t(C.sheet.ui.cap))}">${MK('ar3')}
+  return `<svg class="draw draw-ui" viewBox="0 0 760 ${y0 + H + 40}" role="img" aria-label="${esc(t(C.sheet.ui.cap))}">${plateDefs('p3')}${plateHead(760, t(C.sheet.ui.cap))}
     <rect class="ln" x="${x0}" y="${y0}" width="${w}" height="${H}"/>
     ${Z.slice(0, -1).map(([k]) => `<path class="thin" d="M${x0} ${pos[k][0] + pos[k][1]}H${r}"/>`).join('')}
     <path class="thin" d="M${x0} ${fy}H${r}"/>
@@ -395,7 +431,7 @@ function svgUi() {
     <rect class="ln" x="${x0 + 12}" y="${fy + 10}" width="80" height="23"/><rect class="ln" x="${x0 + 100}" y="${fy + 10}" width="74" height="23"/><rect class="thin" x="${r - 72}" y="${fy + 10}" width="60" height="23"/>
     <rect class="dash" x="${x0 + 8}" y="${y0 + H - 168}" width="${w - 16}" height="160"/>
     ${tx(x0 + w / 2, ay + 70, T('cover'), 'font-size="0"')}${tx(x0 + 57, ay + 62, T('cover'), 'font-size="10" text-anchor="middle"')}
-    ${callouts.map(([k, cyy]) => lab(k, cyy)).join('')}
+    ${callouts.map(([k, cyy], i) => lab(k, cyy, i + 1)).join('')}
     <path class="ln" d="M${x0} ${y0 - 22}H${r}M${x0} ${y0 - 28}V${y0 - 16}M${r} ${y0 - 28}V${y0 - 16}"/>${tx(x0 + w / 2, y0 - 30, T('w') + ' px', 'text-anchor="middle" font-size="11"')}
     <path class="ln" d="M${x0 - 44} ${y0}V${y0 + H}M${x0 - 50} ${y0}H${x0 - 38}M${x0 - 50} ${y0 + H}H${x0 - 38}"/>${tx(x0 - 54, y0 + H / 2, T('h') + ' px', `text-anchor="middle" font-size="11" transform="rotate(-90 ${x0 - 54} ${y0 + H / 2})"`)}
     <path class="ln" d="M${x0 - 16} ${y0}V${y0 + 32}M${x0 - 22} ${y0}H${x0 - 10}M${x0 - 22} ${y0 + 32}H${x0 - 10}"/>${tx(x0 - 20, y0 + 20, T('t'), 'text-anchor="end" font-size="10"')}

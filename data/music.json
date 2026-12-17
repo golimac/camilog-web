@@ -2,24 +2,6 @@
   "_nota": "Cada tema: { \"title\": \"\", \"src\": \"audio/archivo.mp3\", \"note\": {\"es\":\"\",\"en\":\"\"} }. Las colecciones sin temas no se muestran en el reproductor.",
   "collections": [
     {
-      "id": "bandas",
-      "label": {
-        "es": "Bandas",
-        "en": "Bands"
-      },
-      "tracks": [],
-      "short": {
-        "es": "Bandas",
-        "en": "Bands",
-        "TODO-REVISAR": true
-      },
-      "desc": {
-        "es": "Las bandas en las que toco",
-        "en": "The bands I play in",
-        "TODO-REVISAR": true
-      }
-    },
-    {
       "id": "produccion",
       "label": {
         "es": "Producción para video y multimedia",
@@ -32,8 +14,8 @@
         "TODO-REVISAR": true
       },
       "desc": {
-        "es": "Comerciales, multimedias y videos de OQ2",
-        "en": "Commercials, multimedia and OQ2 videos",
+        "es": "Musicalización y sonorización",
+        "en": "Music and sound design",
         "TODO-REVISAR": true
       }
     },
@@ -59,6 +41,24 @@
       "desc": {
         "es": "Piezas que creo y afino con IA",
         "en": "Pieces I create and refine with AI",
+        "TODO-REVISAR": true
+      }
+    },
+    {
+      "id": "bandas",
+      "label": {
+        "es": "Bandas",
+        "en": "Bands"
+      },
+      "tracks": [],
+      "short": {
+        "es": "Bandas",
+        "en": "Bands",
+        "TODO-REVISAR": true
+      },
+      "desc": {
+        "es": "La música que toco",
+        "en": "The music I play",
         "TODO-REVISAR": true
       }
     }
