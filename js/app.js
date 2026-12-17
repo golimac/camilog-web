@@ -93,7 +93,7 @@ function renderAll() {
   $('#laboratorio').hidden = !SECTIONS.some((s) => s.id === 'laboratorio');
   observeReveal();
   observeSections();
-  bindProjectHover();
+  // bindProjectHover(); (imagen flotante retirada)
   if (!$('#caseOverlay').hidden && currentCase) renderCase(currentCase);
   renderMini();
 }
