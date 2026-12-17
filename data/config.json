@@ -11,8 +11,8 @@
     "linkedinLabel": "linkedin.com/in/golimac"
   },
   "cv": {
-    "es": null,
-    "en": null,
+    "es": "cv/Camilo-Galeano-CV-ES.pdf",
+    "en": "cv/Camilo-Galeano-CV-EN.pdf",
     "_nota": "Poner aquí la ruta del PDF cuando exista, por ejemplo \"cv/Camilo-Galeano-CV-ES.pdf\". Mientras sea null, el botón aparece como 'Próximamente'."
   },
   "lab": {
