@@ -119,7 +119,7 @@ function renderHeader() {
 function renderHero() {
   const lines = get('hero.roleLines')[lang] || get('hero.roleLines').es;
   const tiles = PR.cases.map((c, i) => {
-    const img = firstImage(c);
+    const img = c.thumb ? { type: "image", src: c.thumb } : firstImage(c);
     return `<a class="tile${img ? ' has-img' : ''}" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(fullName(c))}">
       <span class="mono">${pad2(i + 1)}</span>
       ${img ? `<img class="tile-img" src="${esc(mediaSrc(img))}" alt="" loading="lazy">` : ''}
