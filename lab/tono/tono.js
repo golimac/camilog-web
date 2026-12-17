@@ -88,8 +88,6 @@ function ensurePlayer() {
   if (!P.mounted) {
     mountPlayer($('#tonoMount'));
     P.mounted = true;
-    const first = MU.collections.find((c) => colTracks(c).length) || MU.collections[0];
-    if (first) selectCol(first.id, true);
   }
   paintPlayerText();
 }
@@ -106,7 +104,6 @@ function mountPlayer(host) {
       <div class="tn-grp r"><button class="ib" id="tnMute" type="button">${ICON.vol}</button><input class="tn-vol" id="tnVol" type="range" min="0" max="100" step="1" value="80"></div>
     </div>
     <section class="tn-album"><div class="tn-cover">${ICON.disc}</div><div class="tn-ainfo"><div class="tn-aname" id="tnAName"></div><div class="tn-astats" id="tnAStats"></div></div></section>
-    <div class="tn-seg" id="collSwitch" role="group"></div>
     <div class="tn-qwrap"><ol class="tn-queue" id="tnQueue"></ol><div class="tn-empty" id="tnEmpty" hidden>${ICON.empty}<p id="tnEmptyText"></p></div></div>
     <footer class="tn-foot"><span class="mk" id="tnFoot">Tono</span></footer>
     <div class="tn-toast" id="tnToast" role="status" aria-live="polite"></div>
@@ -144,17 +141,17 @@ function paintRange(inp, target) { const p = ((inp.value - inp.min) / (inp.max -
 function paintPlayerText() {
   if (!P.mounted) return;
   const L = LB(), E = P.els;
-  $('#collSwitch').setAttribute('aria-label', t(C.player.collectionsLabel));
-  $('#collSwitch').innerHTML = MU.collections.map((c) => `<button type="button" data-col="${esc(c.id)}" aria-pressed="${c.id === P.col}" title="${esc(t(c.label))}"><span>${esc(t(c.short || c.label))}</span><span class="n">${colTracks(c).length}</span></button>`).join('');
-  $$('#collSwitch button').forEach((b) => b.addEventListener('click', () => selectCol(b.dataset.col)));
+  $('#collLabel').textContent = t(C.player.collectionsLabel);
+  $('#collSwitch').innerHTML = MU.collections.map((c, i) => { const n = colTracks(c).length; return `<button type="button" class="col" data-col="${esc(c.id)}" aria-pressed="${c.id === P.col}"><span class="cn">${String(i + 1).padStart(2, '0')}</span><span class="ct"><span class="cl">${esc(t(c.short || c.label))}</span>${c.desc ? `<span class="cd">${esc(t(c.desc))}</span>` : ''}</span><span class="cc">${n ? esc(t(n === 1 ? C.player.tracks1 : C.player.tracksN).replace('{n}', n)) : esc(t(C.player.soonShort))}</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>`; }).join('');
+  $$('#collSwitch button').forEach((b) => b.addEventListener('click', () => selectCol(b.dataset.col, false, true)));
   E.root.setAttribute('aria-label', 'Tono');
   E.prev.setAttribute('aria-label', t(L.prev)); E.next.setAttribute('aria-label', t(L.next));
   E.shuf.setAttribute('aria-label', t(L.shuffle)); E.bar.setAttribute('aria-label', t(L.position)); E.vol.setAttribute('aria-label', t(L.volume));
-  E.emptyText.textContent = t(C.player.soon);
+  E.emptyText.textContent = t(P.col ? C.player.soon : C.player.pick);
   renderNow(); renderLoop(); renderShuffle(); renderVolume(); setPlaying(!P.audio.paused); renderAlbum(); renderQueue();
 }
 
-function selectCol(id, silent) {
+function selectCol(id, silent, autoplay) {
   const col = MU.collections.find((c) => c.id === id);
   if (!col) return;
   const a = P.audio;
@@ -162,6 +159,8 @@ function selectCol(id, silent) {
   P.col = id; P.list = colTracks(col).map((x) => ({ ...x })); P.idx = -1; P.played.clear();
   $$('#collSwitch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.col === id)));
   renderAlbum(); renderQueue(); renderNow(); setPlaying(false); tick();
+  P.els.emptyText.textContent = t(C.player.soon);
+  if (autoplay && P.list.length) { playIndex(0); P.els.root.focus({ preventScroll: true }); }
 }
 
 function renderAlbum() {
@@ -192,6 +191,7 @@ function renderNow() {
 function setPlaying(b) {
   const E = P.els;
   E.root.classList.toggle('playing', b);
+  const cs = $('#collSwitch'); if (cs) cs.classList.toggle('playing', b);
   E.play.innerHTML = b ? ICON.pause : ICON.play;
   E.play.setAttribute('aria-label', t(b ? LB().pause : LB().play));
 }

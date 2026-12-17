@@ -29,8 +29,8 @@
   },
   "title": "Tono",
   "listen": {
-   "es": "Aquí suena mi música: las bandas en las que toco, producciones para marcas y piezas creadas con IA. Elige una colección y pulsa reproducir.",
-   "en": "Here plays my music: the bands I play in, productions for brands and pieces made with AI. Pick a collection and press play.",
+   "es": "Aquí suena mi música: las bandas en las que toco, producciones para marcas y piezas creadas con IA.",
+   "en": "Here plays my music: the bands I play in, productions for brands and pieces made with AI.",
    "TODO-REVISAR": true
   },
   "lead": {
@@ -110,8 +110,18 @@
    "TODO-REVISAR": true
   },
   "collectionsLabel": {
-   "es": "Colección",
-   "en": "Collection",
+   "es": "Elige una colección",
+   "en": "Choose a collection",
+   "TODO-REVISAR": true
+  },
+  "pick": {
+   "es": "Elige una colección para escuchar.",
+   "en": "Pick a collection to listen.",
+   "TODO-REVISAR": true
+  },
+  "soonShort": {
+   "es": "Llegan pronto",
+   "en": "Coming soon",
    "TODO-REVISAR": true
   },
   "soon": {
@@ -201,8 +211,8 @@
     "TODO-REVISAR": true
    },
    "idleSub": {
-    "es": "y pulsa reproducir",
-    "en": "and press play",
+    "es": "para empezar a escuchar",
+    "en": "to start listening",
     "TODO-REVISAR": true
    },
    "error": {

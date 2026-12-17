@@ -12,6 +12,11 @@
         "es": "Bandas",
         "en": "Bands",
         "TODO-REVISAR": true
+      },
+      "desc": {
+        "es": "Las bandas en las que toco",
+        "en": "The bands I play in",
+        "TODO-REVISAR": true
       }
     },
     {
@@ -24,6 +29,11 @@
       "short": {
         "es": "Producción",
         "en": "Production",
+        "TODO-REVISAR": true
+      },
+      "desc": {
+        "es": "Comerciales, multimedias y videos de OQ2",
+        "en": "Commercials, multimedia and OQ2 videos",
         "TODO-REVISAR": true
       }
     },
@@ -43,6 +53,11 @@
       "short": {
         "es": "Música con IA",
         "en": "AI music",
+        "TODO-REVISAR": true
+      },
+      "desc": {
+        "es": "Piezas que creo y afino con IA",
+        "en": "Pieces I create and refine with AI",
         "TODO-REVISAR": true
       }
     }
