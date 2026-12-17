@@ -2,6 +2,7 @@
   "_nota": "Cuando el ZIP esté alojado, completa href (URL o ruta relativa), size (por ejemplo \"148 MB\") y sha256. Mientras href sea null, el botón aparece como 'muy pronto'.",
   "file": "Tono-win-x64.zip",
   "href": null,
-  "size": null,
-  "sha256": null
+  "size": "146 MB",
+  "sha256": "354091db0c56ac4c3065c0e91d895ebc748c38b2b47f39eac62e4d047dec2965",
+  "_hrefPrevisto": "https://github.com/golimac/camilog-web/releases/download/tono-v1.0.0/Tono-win-x64.zip"
 }
