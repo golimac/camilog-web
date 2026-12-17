@@ -57,22 +57,22 @@ function renderAll() {
   $('#toc').setAttribute('aria-label', t(C.ui.toc));
   renderHero();
   $('#toc').innerHTML = C.nav.map((n) => `<a href="#${n.id}">${esc(t(n.label))}</a>`).join('');
-  renderPlayerSection();
+  ensurePlayer();
   renderSheet();
   renderDownload();
 }
 
-const secHead = (num, id, key) => `<div class="sec-head"><span class="mono">${num}</span><h2 id="${id}">${esc(t(key))}</h2></div>`;
+const secHead = (num, id, key) => `<div class="sec-head"><span class="sec-num">${num} /</span><h2 id="${id}">${esc(t(key))}</h2></div>`;
 
 function renderHero() {
   const h = C.hero;
-  $('#hero').innerHTML = `
+  $('#heroText').innerHTML = `
     <p class="eyebrow">${esc(t(h.eyebrow))}</p>
     <h1 id="hero-title">${esc(h.title)}</h1>
-    <div class="hero-row">
-      <p class="lead">${esc(t(h.lead))}</p>
-      <ul class="chips">${h.chips.map((c) => `<li>${esc(t(c))}</li>`).join('')}</ul>
-    </div>`;
+    <p class="lead">${esc(t(h.lead))}</p>
+    <ul class="chips">${h.chips.map((c) => `<li>${esc(t(c))}</li>`).join('')}</ul>
+    <div class="cta-row"><a class="btn" href="#descarga">${ICON.down}<span>${esc(t(h.ctaDownload))}</span></a><a class="btn ghost" href="#ficha"><span>${esc(t(h.ctaSheet))}</span></a></div>`;
+  $('#playerNote').textContent = t(C.player.intro);
 }
 
 /* ================= Reproductor ================= */
@@ -83,21 +83,13 @@ const extOf = (p) => ((String(p).match(/\.([a-z0-9]+)(?:\?.*)?$/i) || [])[1] || 
 const srcUrl = (s) => (/^(https?:)?\/\//.test(s) || s.startsWith('/') ? s : '/' + s);
 const colTracks = (c) => (c.tracks || []).filter((x) => x && x.src);
 
-function renderPlayerSection() {
-  const sec = $('#reproductor');
+function ensurePlayer() {
   if (!P.mounted) {
-    sec.innerHTML = `<div id="pHead"></div>
-      <div class="player-wrap">
-        <div class="player-side"><p class="coll-label" id="collLabel"></p><div class="coll-switch" id="collSwitch" role="group"></div></div>
-        <div id="tonoMount"></div>
-      </div>`;
     mountPlayer($('#tonoMount'));
     P.mounted = true;
     const first = MU.collections.find((c) => colTracks(c).length) || MU.collections[0];
     if (first) selectCol(first.id, true);
   }
-  $('#pHead').innerHTML = secHead(C.player.num, 'player-title', C.player.title) + `<p class="sec-intro">${esc(t(C.player.intro))}</p>`;
-  $('#reproductor').setAttribute('aria-labelledby', 'player-title');
   paintPlayerText();
 }
 
@@ -113,6 +105,7 @@ function mountPlayer(host) {
       <div class="tn-grp r"><button class="ib" id="tnMute" type="button">${ICON.vol}</button><input class="tn-vol" id="tnVol" type="range" min="0" max="100" step="1" value="80"></div>
     </div>
     <section class="tn-album"><div class="tn-cover">${ICON.disc}</div><div class="tn-ainfo"><div class="tn-aname" id="tnAName"></div><div class="tn-astats" id="tnAStats"></div></div></section>
+    <div class="tn-seg" id="collSwitch" role="group"></div>
     <div class="tn-qwrap"><ol class="tn-queue" id="tnQueue"></ol><div class="tn-empty" id="tnEmpty" hidden>${ICON.empty}<p id="tnEmptyText"></p></div></div>
     <footer class="tn-foot"><span class="mk" id="tnFoot">Tono</span></footer>
     <div class="tn-toast" id="tnToast" role="status" aria-live="polite"></div>
@@ -150,9 +143,8 @@ function paintRange(inp, target) { const p = ((inp.value - inp.min) / (inp.max -
 function paintPlayerText() {
   if (!P.mounted) return;
   const L = LB(), E = P.els;
-  $('#collLabel').textContent = t(C.player.collectionsLabel);
   $('#collSwitch').setAttribute('aria-label', t(C.player.collectionsLabel));
-  $('#collSwitch').innerHTML = MU.collections.map((c) => `<button type="button" data-col="${esc(c.id)}" aria-pressed="${c.id === P.col}"><span>${esc(t(c.label))}</span><span class="n">${pad2(colTracks(c).length)}</span></button>`).join('');
+  $('#collSwitch').innerHTML = MU.collections.map((c) => `<button type="button" data-col="${esc(c.id)}" aria-pressed="${c.id === P.col}" title="${esc(t(c.label))}"><span>${esc(t(c.short || c.label))}</span><span class="n">${colTracks(c).length}</span></button>`).join('');
   $$('#collSwitch button').forEach((b) => b.addEventListener('click', () => selectCol(b.dataset.col)));
   E.root.setAttribute('aria-label', 'Tono');
   E.prev.setAttribute('aria-label', t(L.prev)); E.next.setAttribute('aria-label', t(L.next));
@@ -296,7 +288,7 @@ const sub = (id, num, title, body) => `<div class="sub" id="${id}"><div class="s
 
 function renderSheet() {
   const S = C.sheet;
-  $('#ficha').setAttribute('aria-labelledby', 'sheet-title');
+  
   const specs = `<dl class="spec">${S.specs.rows.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(t(v))}</dd></div>`).join('')}</dl>`;
   const keys = `<div class="scroll-x"><table class="table"><tbody>${S.keys.rows.map(([es, en, d]) => `<tr><th scope="row"><span class="kbd">${esc(lang === 'en' ? en : es)}</span></th><td>${esc(t(d))}</td></tr>`).join('')}</tbody></table></div><p class="t">${esc(t(S.keys.media))}</p>`;
   const api = `<p class="t">${esc(t(S.api.text))}</p><div class="scroll-x"><table class="table"><tbody>${S.api.rows.map(([m, p, d]) => `<tr><th scope="row">${esc(m)}</th><td class="code">${esc(p)}</td><td>${esc(t(d))}</td></tr>`).join('')}</tbody></table></div>${dots(S.api.guards)}`;
@@ -304,21 +296,21 @@ function renderSheet() {
   $('#ficha').innerHTML = `
     ${secHead(S.num, 'sheet-title', S.title)}
     <p class="banner" role="note">${esc(t(S.banner))}</p>
-    <p class="sec-intro" style="margin-top:20px">${esc(t(S.intro))}</p>
-    ${sub(S.scope.id, '2.1', S.scope.title, `<p class="t">${esc(t(S.scope.text))}</p><div class="two"><div><p class="list-title">${esc(t(S.scope.inTitle))}</p>${dots(S.scope.in)}</div><div><p class="list-title">${esc(t(S.scope.outTitle))}</p>${dots(S.scope.out, 'out')}</div></div>`)}
-    ${sub(S.specs.id, '2.2', S.specs.title, specs)}
-    ${sub(S.arch.id, '2.3', S.arch.title, `<p class="t">${esc(t(S.arch.text))}</p><figure class="fig" tabindex="0" role="group" aria-label="${esc(t(S.arch.cap))}">${svgArch()}<figcaption>${esc(t(S.arch.cap))}</figcaption></figure>`)}
-    ${sub(S.audio.id, '2.4', S.audio.title, `<p class="t">${esc(t(S.audio.text))}</p><figure class="fig" tabindex="0" role="group" aria-label="${esc(t(S.audio.cap))}">${svgAudio()}<figcaption>${esc(t(S.audio.cap))}</figcaption></figure>${dots(S.audio.bullets)}`)}
-    ${sub(S.ui.id, '2.5', S.ui.title, `<p class="t">${esc(t(S.ui.text))}</p><figure class="fig" tabindex="0" role="group" aria-label="${esc(t(S.ui.cap))}">${svgUi()}<figcaption>${esc(t(S.ui.cap))}</figcaption></figure>`)}
-    ${sub(S.keys.id, '2.6', S.keys.title, keys)}
-    ${sub(S.api.id, '2.7', S.api.title, api)}
-    ${sub(S.win.id, '2.8', S.win.title, `<p class="t">${esc(t(S.win.text))}</p><p class="t">${esc(t(S.win.note))}</p>`)}
-    ${sub(S.decisions.id, '2.9', S.decisions.title, dec)}
+    <p class="sec-intro">${esc(t(S.intro))}</p>
+    ${sub(S.scope.id, `${S.num}.1`, S.scope.title, `<p class="t">${esc(t(S.scope.text))}</p><div class="two"><div><p class="list-title">${esc(t(S.scope.inTitle))}</p>${dots(S.scope.in)}</div><div><p class="list-title">${esc(t(S.scope.outTitle))}</p>${dots(S.scope.out, 'out')}</div></div>`)}
+    ${sub(S.specs.id, `${S.num}.2`, S.specs.title, specs)}
+    ${sub(S.arch.id, `${S.num}.3`, S.arch.title, `<p class="t">${esc(t(S.arch.text))}</p><figure class="fig" tabindex="0" role="group" aria-label="${esc(t(S.arch.cap))}">${svgArch()}<figcaption>${esc(t(S.arch.cap))}</figcaption></figure>`)}
+    ${sub(S.audio.id, `${S.num}.4`, S.audio.title, `<p class="t">${esc(t(S.audio.text))}</p><figure class="fig" tabindex="0" role="group" aria-label="${esc(t(S.audio.cap))}">${svgAudio()}<figcaption>${esc(t(S.audio.cap))}</figcaption></figure>${dots(S.audio.bullets)}`)}
+    ${sub(S.ui.id, `${S.num}.5`, S.ui.title, `<p class="t">${esc(t(S.ui.text))}</p><figure class="fig" tabindex="0" role="group" aria-label="${esc(t(S.ui.cap))}">${svgUi()}<figcaption>${esc(t(S.ui.cap))}</figcaption></figure>`)}
+    ${sub(S.keys.id, `${S.num}.6`, S.keys.title, keys)}
+    ${sub(S.api.id, `${S.num}.7`, S.api.title, api)}
+    ${sub(S.win.id, `${S.num}.8`, S.win.title, `<p class="t">${esc(t(S.win.text))}</p><p class="t">${esc(t(S.win.note))}</p>`)}
+    ${sub(S.decisions.id, `${S.num}.9`, S.decisions.title, dec)}
     <div class="sub"><p class="note-box">${esc(t(S.windowsNote))}</p></div>`;
 }
 
 /* ---------- diagramas SVG ---------- */
-const MK = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>`;
+const MK = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#bdbdbd"/></marker></defs>`;
 const tx = (x, y, s, o = '') => `<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
 const wrap = (s, n) => { const out = []; let cur = ''; for (const w of String(s).split(' ')) { if ((cur + ' ' + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) out.push(cur); return out; };
 
@@ -410,9 +402,9 @@ function renderDownload() {
   $('#descarga').innerHTML = `
     ${secHead(D.num, 'dl-title', D.title)}
     <div class="dl-grid">
-      <div><p class="sec-intro">${esc(t(D.intro))}</p><div style="margin-top:28px">${btn}</div>${meta}</div>
+      <div class="dl-card"><p class="sec-intro">${esc(t(D.intro))}</p><div>${btn}</div>${meta}</div>
       <div>
-        <h3 class="mono" style="color:var(--mute);margin-bottom:10px;font-weight:400">${esc(t(D.stepsTitle))}</h3>
+        <h3 class="list-title">${esc(t(D.stepsTitle))}</h3>
         <ol class="steps">${D.steps.map((s) => `<li><span>${esc(t(s))}</span></li>`).join('')}</ol>
         <div class="dl-block"><h3>${esc(t(D.warnTitle))}</h3>${D.warn.map((p) => `<p>${esc(t(p))}</p>`).join('')}</div>
         <div class="dl-block"><h3>${esc(t(D.removeTitle))}</h3><p>${esc(t(D.remove))}</p></div>

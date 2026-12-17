@@ -33,6 +33,16 @@
    "en": "Minimalist music player for Windows. It plays your local files, with no accounts and no internet connection.",
    "TODO-REVISAR": true
   },
+  "ctaDownload": {
+   "es": "Descargar para Windows",
+   "en": "Download for Windows",
+   "TODO-REVISAR": true
+  },
+  "ctaSheet": {
+   "es": "Ver ficha técnica",
+   "en": "View technical sheet",
+   "TODO-REVISAR": true
+  },
   "chips": [
    {
     "es": "Windows",
@@ -198,7 +208,7 @@
   }
  },
  "sheet": {
-  "num": "02",
+  "num": "01",
   "title": {
    "es": "Ficha técnica",
    "en": "Technical sheet",
@@ -1074,7 +1084,7 @@
   }
  },
  "download": {
-  "num": "03",
+  "num": "02",
   "title": {
    "es": "Descarga",
    "en": "Download",

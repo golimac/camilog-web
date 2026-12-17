@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tono · Reproductor de música para Windows · camilog</title>
 <meta name="description" content="Tono es un reproductor de música minimalista para Windows. Escucha las colecciones, revisa la ficha técnica conceptual y descarga el programa.">
-<meta name="theme-color" content="#EEEEEA">
+<meta name="theme-color" content="#1f1f1f">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://camilog.vercel.app/lab/tono/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="/lab/tono/tono-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/lab/tono/tono-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="camilog">
@@ -36,26 +36,30 @@
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
 
 <header class="site-header">
-  <a class="logo" href="/" aria-label="camilog">camilog</a>
-  <a class="back mono" href="/#laboratorio" id="backLink">← Laboratorio</a>
-  <div class="lang" role="group" aria-label="Idioma" id="langSwitch">
-    <button type="button" data-lang="es" aria-pressed="true">ES</button>
-    <span aria-hidden="true">/</span>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  <a class="brand" href="/lab/tono/" aria-label="Tono"><img src="/lab/tono/tono-icon.png" alt="" width="28" height="28"><span>Tono</span></a>
+  <nav class="toc" id="toc" aria-label="Secciones de la página"></nav>
+  <div class="head-tools">
+    <a class="back" href="/#laboratorio" id="backLink">← Laboratorio</a>
+    <div class="lang" role="group" aria-label="Idioma" id="langSwitch">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="hero" aria-labelledby="hero-title"></section>
-  <nav class="toc" id="toc" aria-label="Secciones de la página"></nav>
-  <section class="sec" id="reproductor" aria-labelledby="player-title"></section>
+  <section class="hero" id="reproductor" aria-labelledby="hero-title">
+    <div class="hero-text" id="heroText"></div>
+    <div class="hero-player"><div id="tonoMount"></div><p class="player-note" id="playerNote"></p></div>
+  </section>
   <section class="sec" id="ficha" aria-labelledby="sheet-title"></section>
   <section class="sec" id="descarga" aria-labelledby="dl-title"></section>
 </main>
 
 <footer class="site-footer">
-  <span class="mono">© 2026 camilog · Camilo Galeano</span>
-  <a class="mono" href="/">camilog.vercel.app</a>
+  <span>Tono · Laboratorio creativo de camilog</span>
+  <a href="/">camilog.vercel.app</a>
 </footer>
 
 <noscript>
