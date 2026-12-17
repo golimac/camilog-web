@@ -50,7 +50,14 @@
         "es": "Bandas",
         "en": "Bands"
       },
-      "tracks": [],
+      "tracks": [
+        {
+          "title": "Viejo santo (VOX camilog)",
+          "artist": "Ciudad Pasarela",
+          "src": "audio/tono/viejo-santo-vox-camilog.mp3",
+          "cover": "audio/tono/viejo-santo-vox-camilog.jpg"
+        }
+      ],
       "short": {
         "es": "Bandas",
         "en": "Bands",
