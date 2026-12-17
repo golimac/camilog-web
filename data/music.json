@@ -33,7 +33,13 @@
         "es": "Música creada con IA",
         "en": "AI-created music"
       },
-      "tracks": [],
+      "tracks": [
+        {
+          "title": "Three Graves and a Cross (RDR Rendition)",
+          "artist": "camilog",
+          "src": "audio/tono/three-graves-and-a-cross-rdr-rendition.mp3"
+        }
+      ],
       "short": {
         "es": "Música con IA",
         "en": "AI music",
