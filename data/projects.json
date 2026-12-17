@@ -1770,6 +1770,58 @@
       "en": "Album illustration: a winged crowned creature between two posts over a red circle",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-afiche-teatro.jpg",
+     "small": "img/casos/ciudad-pasarela-afiche-teatro-640.jpg",
+     "w": 792,
+     "h": 1165,
+     "size": "q4",
+     "alt": {
+      "es": "Afiche de Tren del Circo en el Teatro Matacandelas, 2013",
+      "en": "Poster for Tren del Circo at Teatro Matacandelas, 2013",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-afiche-melmac.jpg",
+     "small": "img/casos/ciudad-pasarela-afiche-melmac-640.jpg",
+     "w": 900,
+     "h": 1323,
+     "size": "q4",
+     "alt": {
+      "es": "Afiche de Ciudad Pasarela en Melmac Bar, Pereira, 2014",
+      "en": "Poster for Ciudad Pasarela at Melmac Bar, Pereira, 2014",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-afiche-otraparte.jpg",
+     "small": "img/casos/ciudad-pasarela-afiche-otraparte-640.jpg",
+     "w": 900,
+     "h": 1323,
+     "size": "q4",
+     "alt": {
+      "es": "Afiche de la sesión acústica en la Casa Museo Otraparte, 2014",
+      "en": "Poster for the acoustic session at Casa Museo Otraparte, 2014",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-afiche-gira.jpg",
+     "small": "img/casos/ciudad-pasarela-afiche-gira-640.jpg",
+     "w": 596,
+     "h": 876,
+     "size": "q4",
+     "alt": {
+      "es": "Afiche de la gira Tren del Circo 2014 con fechas y ciudades",
+      "en": "Poster for the Tren del Circo 2014 tour with dates and cities",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "yearsLabel": {
