@@ -739,6 +739,74 @@
       "en": "OQ2 spaces and experiences",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "heading",
+     "caption": {
+      "es": "Musicalización y sonorización",
+      "en": "Music and sound design",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-reel.mp3",
+     "size": "half",
+     "alt": {
+      "es": "OQ2 Reel",
+      "en": "OQ2 Reel",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "OQ2 Reel",
+      "en": "OQ2 Reel",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-navidad-tesoro.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Navidad El Tesoro Parque Comercial",
+      "en": "Christmas at El Tesoro Parque Comercial",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Navidad El Tesoro Parque Comercial",
+      "en": "Christmas at El Tesoro Parque Comercial",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-comercial-wesura.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Comercial WeSura",
+      "en": "WeSura commercial",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Comercial WeSura",
+      "en": "WeSura commercial",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-bgm-pong.mp3",
+     "size": "half",
+     "alt": {
+      "es": "BGM Juego Pong Interactivo",
+      "en": "Interactive Pong game BGM",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "BGM Juego Pong Interactivo",
+      "en": "Interactive Pong game BGM",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
