@@ -952,6 +952,58 @@
    ],
    "media": [
     {
+     "type": "image",
+     "src": "img/casos/marca-pais-ballenas.jpg",
+     "small": "img/casos/marca-pais-ballenas-640.jpg",
+     "w": 1400,
+     "h": 1050,
+     "size": "half",
+     "alt": {
+      "es": "Pieza de la campaña «Celebra ser colombiano» con ballenas jorobadas y la marca «La respuesta es Colombia»",
+      "en": "Piece from the «Celebra ser colombiano» campaign with humpback whales and the «La respuesta es Colombia» brand",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/marca-pais-portal.jpg",
+     "small": "img/casos/marca-pais-portal-640.jpg",
+     "w": 800,
+     "h": 600,
+     "size": "half",
+     "alt": {
+      "es": "Portal colombia.co: página de inicio con banner, menú de secciones y notas destacadas",
+      "en": "colombia.co portal: home page with banner, section menu and featured stories",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/marca-pais-cafe.jpg",
+     "small": "img/casos/marca-pais-cafe-640.jpg",
+     "w": 920,
+     "h": 400,
+     "size": "half",
+     "alt": {
+      "es": "Banner «El mundo se despierta más suave con el sabor de Colombia» con granos de café",
+      "en": "Banner «El mundo se despierta más suave con el sabor de Colombia» with coffee beans",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/marca-pais-ilustracion.jpg",
+     "small": "img/casos/marca-pais-ilustracion-640.jpg",
+     "w": 921,
+     "h": 400,
+     "size": "half",
+     "alt": {
+      "es": "Ilustración de íconos de Colombia con la frase «La respuesta es» y la marca CO Colombia",
+      "en": "Illustration of Colombian icons with the phrase «La respuesta es» and the CO Colombia brand",
+      "TODO-REVISAR": true
+     }
+    },
+    {
      "type": "youtube",
      "id": "bpFISus7p_o",
      "size": "third",
