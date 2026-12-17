@@ -394,3 +394,10 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 .media.q4{grid-column:span 15}
 .media.q4 img{object-fit:cover}
 @media (max-width:899px){.media.q4{grid-column:span 1}}
+
+.music-feature{display:block;padding:clamp(24px,3vw,40px) 0;margin-bottom:clamp(28px,4vw,56px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);transition:background .25s,color .25s}
+.music-feature .mono{color:var(--mute);display:block;margin-bottom:12px}
+.music-feature h3{font-size:clamp(2.4rem,6vw,5rem);font-weight:500;letter-spacing:-.05em;line-height:.95;margin:0 0 16px}
+.music-feature p{max-width:62ch;font-size:clamp(17px,1.4vw,20px);line-height:1.4;margin:0 0 22px}
+.music-feature .btn{pointer-events:none}
+@media (hover:hover){.music-feature:hover{background:var(--ink);color:var(--bg);padding-left:clamp(16px,2vw,28px);padding-right:clamp(16px,2vw,28px)}.music-feature:hover .mono{color:#b9b9b4}.music-feature:hover .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}}

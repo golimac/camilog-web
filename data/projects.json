@@ -1534,6 +1534,163 @@
      }
     }
    ]
+  },
+  {
+   "id": "ciudad-pasarela",
+   "hidden": true,
+   "featuredIn": "music",
+   "name": {
+    "es": "Ciudad Pasarela",
+    "en": "Ciudad Pasarela"
+   },
+   "years": "2006 –",
+   "role": {
+    "es": "Cofundador, bajista, voces y coros",
+    "en": "Co-founder, bassist, lead and backing vocals",
+    "TODO-REVISAR": true
+   },
+   "tagline": {
+    "es": "Agrupación independiente de rock de Medellín, fundada en 2006. Combina rock clásico, indie y rock alternativo, y reúne composición, arreglos, producción e identidad gráfica propia en un proyecto colectivo. Su nombre viene de un artículo que Camilo publicó en su blog sobre la ciudad y sus contradicciones. Dos álbumes publicados.",
+    "en": "Independent rock band from Medellín, founded in 2006. It blends classic rock, indie and alternative rock, and brings together songwriting, arrangements, production and its own visual identity in a collective project. The name comes from an article Camilo published on his blog about the city and its contradictions. Two albums released.",
+    "TODO-REVISAR": true
+   },
+   "fields": [
+    {
+     "key": "rol",
+     "text": {
+      "es": "**Cofundador, bajista, voces y coros.** Coautor de composición, arreglos y producción, y autor de todo el diseño gráfico de la banda.",
+      "en": "**Co-founder, bassist, lead and backing vocals.** Co-author of songwriting, arrangements and production, and author of all of the band's graphic design.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "key": "work",
+     "work": [
+      {
+       "area": {
+        "es": "Composición y arreglos",
+        "en": "Songwriting and arrangements",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Canciones y arreglos de los dos álbumes, creados de forma colectiva por la banda.",
+        "en": "Songs and arrangements for both albums, created collectively by the band.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Producción",
+        "en": "Production",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Ciudad Pasarela (2008), mezclado en el estudio VozEnOff. Tren del Circo (2013), grabado en io Recording y presentado en el Teatro Matacandelas. Coproducción de ambos discos, publicados bajo licencia Creative Commons.",
+        "en": "Ciudad Pasarela (2008), mixed at VozEnOff studio. Tren del Circo (2013), recorded at io Recording and presented at Teatro Matacandelas. Co-production of both albums, released under a Creative Commons license.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Diseño gráfico",
+        "en": "Graphic design",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Arte de los dos discos: carátulas y booklets. Pósters, diseño de merchandising, kits de prensa y el resto de la identidad visual de la banda.",
+        "en": "Artwork for both albums: covers and booklets. Posters, merchandise design, press kits and the rest of the band's visual identity.",
+        "TODO-REVISAR": true
+       }
+      }
+     ]
+    },
+    {
+     "key": "scene",
+     "names": [
+      {
+       "es": "Festival Altavoz 2009",
+       "en": "Festival Altavoz 2009",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Festival Internacional de la Canción Itinerante FICIB 2010",
+       "en": "International Itinerant Song Festival FICIB 2010",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Festival Altavoz Internacional 2013 (categoría Rock)",
+       "en": "Festival Altavoz Internacional 2013 (Rock category)",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Festival Vibra Mi Tierra 2013",
+       "en": "Festival Vibra Mi Tierra 2013",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "RomboFest 2013",
+       "en": "RomboFest 2013",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Feria de las Flores 2014",
+       "en": "Feria de las Flores 2014",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Festival SonRio 2014",
+       "en": "Festival SonRio 2014",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Battle of the Bands Hard Rock Café",
+       "en": "Battle of the Bands at Hard Rock Café",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Festival VigaRock",
+       "en": "Festival VigaRock",
+       "TODO-REVISAR": true
+      },
+      {
+       "es": "Gira nacional con Tren del Circo",
+       "en": "National tour for Tren del Circo",
+       "TODO-REVISAR": true
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "label": {
+      "es": "Spotify",
+      "en": "Spotify"
+     },
+     "href": "https://open.spotify.com/intl-es/artist/53qzwWdnydyPdm0k2mneng"
+    },
+    {
+     "label": {
+      "es": "Bandcamp",
+      "en": "Bandcamp"
+     },
+     "href": "https://ciudadpasarela.bandcamp.com/"
+    },
+    {
+     "label": {
+      "es": "SoundCloud",
+      "en": "SoundCloud"
+     },
+     "href": "https://soundcloud.com/ciudadpasarela"
+    },
+    {
+     "label": {
+      "es": "Instagram",
+      "en": "Instagram"
+     },
+     "href": "https://www.instagram.com/ciudad_pasarela/"
+    }
+   ],
+   "media": []
   }
  ]
 }

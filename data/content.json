@@ -232,6 +232,11 @@
    "work": {
     "es": "Trabajo",
     "en": "Work"
+   },
+   "scene": {
+    "es": "Escena",
+    "en": "Live",
+    "TODO-REVISAR": true
    }
   }
  },
@@ -376,6 +381,23 @@
      "TODO-REVISAR": true
     },
     "case": "marca-pais"
+   },
+   {
+    "period": {
+     "es": "Desde 2006",
+     "en": "Since 2006",
+     "TODO-REVISAR": true
+    },
+    "org": {
+     "es": "Música",
+     "en": "Music"
+    },
+    "text": {
+     "es": "Ciudad Pasarela (desde 2006).",
+     "en": "Ciudad Pasarela (since 2006).",
+     "TODO-REVISAR": true
+    },
+    "case": "ciudad-pasarela"
    },
    {
     "period": {
@@ -556,6 +578,16 @@
   "tonoLabel": {
    "es": "Tono",
    "en": "Tono"
+  },
+  "featured": {
+   "es": "Proyecto destacado",
+   "en": "Featured project",
+   "TODO-REVISAR": true
+  },
+  "featuredCta": {
+   "es": "Ver el proyecto",
+   "en": "View the project",
+   "TODO-REVISAR": true
   }
  },
  "contact": {
