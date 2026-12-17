@@ -1511,54 +1511,6 @@
     },
     {
      "type": "image",
-     "src": "img/casos/starmedia-portal-2001.jpg",
-     "w": 641,
-     "h": 430,
-     "size": "q4",
-     "alt": {
-      "es": "Portal de StarMedia en enero de 2001 con menú de secciones, noticias y accesos a email y chat",
-      "en": "StarMedia portal in January 2001 with section menu, news and email and chat links",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
-     "src": "img/casos/starmedia-galeria.jpg",
-     "w": 464,
-     "h": 311,
-     "size": "q4",
-     "alt": {
-      "es": "Galería de fotos de deportes en la red de StarMedia con el podio del GP de Japón",
-      "en": "Sports photo gallery on the StarMedia network with the Japan GP podium",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
-     "src": "img/casos/starmedia-latinchat.jpg",
-     "w": 640,
-     "h": 429,
-     "size": "q4",
-     "alt": {
-      "es": "LatinChat, el chat de StarMedia, en la pantalla de selección de sala por edades",
-      "en": "LatinChat, StarMedia's chat, on the room selection screen by age",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
-     "src": "img/casos/starmedia-portal-2001b.jpg",
-     "w": 640,
-     "h": 429,
-     "size": "q4",
-     "alt": {
-      "es": "Portada de StarMedia en julio de 2001 con buscador, noticias y servicios",
-      "en": "StarMedia front page in July 2001 with search, news and services",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
      "src": "img/casos/starmedia-pideMas-home.jpg",
      "w": 781,
      "h": 692,
