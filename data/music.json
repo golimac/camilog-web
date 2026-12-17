@@ -47,7 +47,8 @@
         {
           "title": "Three Graves and a Cross (RDR Rendition)",
           "artist": "camilog",
-          "src": "audio/tono/three-graves-and-a-cross-rdr-rendition.mp3"
+          "src": "audio/tono/three-graves-and-a-cross-rdr-rendition.mp3",
+          "cover": "audio/tono/three-graves-and-a-cross-rdr-rendition.jpg"
         }
       ],
       "short": {
