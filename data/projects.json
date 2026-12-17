@@ -838,6 +838,36 @@
       "en": "Restaurante Clandestino",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-bello-renacer-de-luz.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Alcaldía de Bello - Navidad (Renacer de Luz)",
+      "en": "Alcaldía de Bello - Christmas (Renacer de Luz)",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Alcaldía de Bello - Navidad (Renacer de Luz)",
+      "en": "Alcaldía de Bello - Christmas (Renacer de Luz)",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-bello-inauguracion.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Alcaldía de Bello - Navidad (Inauguración)",
+      "en": "Alcaldía de Bello - Christmas (Inauguration)",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Alcaldía de Bello - Navidad (Inauguración)",
+      "en": "Alcaldía de Bello - Christmas (Inauguration)",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
