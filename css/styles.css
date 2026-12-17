@@ -396,3 +396,6 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 @media (max-width:899px){.media.q4{grid-column:span 1}}
 
 .music-feature{margin:0 calc(var(--pad) * -1) clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+
+.music-intro{font-size:clamp(1.2rem,1.9vw,1.75rem);max-width:60ch}
+@media (max-width:899px){.music-intro{max-width:none}}
