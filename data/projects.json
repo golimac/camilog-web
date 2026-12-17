@@ -1224,25 +1224,49 @@
       },
       {
        "area": {
-        "es": "Diseño y campañas",
-        "en": "Design and campaigns",
+        "es": "Música móvil",
+        "en": "Mobile music",
         "TODO-REVISAR": true
        },
        "text": {
-        "es": "Dirigí el diseño de piezas gráficas y minisitios móviles en HTML para campañas promocionales.",
-        "en": "I led the design of graphic pieces and HTML mobile microsites for promotional campaigns.",
+        "es": "Coordiné la producción de ringtones con músicos internos y freelance, y un estudio de audio en la oficina de Buenos Aires. Cada tema se trabajaba en MIDI y se formateaba a los formatos nativos de cada generación de teléfonos: tonos monofónicos (RTTTL, iMelody), polifónicos de 4, 8 y 16 voces (MIDI, SMAF, RMF) y, después, audio grabado (MP3, AAC, AMR, 3GP). Muchos formatos eran propietarios y los fabricantes no documentaban sus herramientas, así que aprendimos a producirlos por prueba y error.",
+        "en": "I coordinated ringtone production with in-house and freelance musicians and an audio studio in the Buenos Aires office. Each track was built in MIDI and formatted to the native formats of each handset generation: monophonic tones (RTTTL, iMelody), 4-, 8- and 16-voice polyphonic (MIDI, SMAF, RMF) and, later, recorded audio (MP3, AAC, AMR, 3GP). Many formats were proprietary and manufacturers did not document their tools, so we learned to produce them by trial and error.",
         "TODO-REVISAR": true
        }
       },
       {
        "area": {
-        "es": "Identidad corporativa",
-        "en": "Corporate identity",
+        "es": "Plataforma Mundo Mobile",
+        "en": "Mundo Mobile platform",
         "TODO-REVISAR": true
        },
        "text": {
-        "es": "Dirigí la identidad corporativa de la empresa.",
-        "en": "I led the company's corporate identity.",
+        "es": "Coordiné el QA de Mundo Mobile y la carga de contenidos. La plataforma identificaba cada teléfono por su User-Agent (y por perfiles UAProf y WURFL), elegía entre los formatos de cada canción el que ese equipo soportaba y lo entregaba por el método que le correspondía (mensaje de texto, WAP o navegador), integrada con operadores de Latinoamérica y Brasil para la entrega y el cobro.",
+        "en": "I coordinated QA for Mundo Mobile and the loading of content. The platform identified each handset by its User-Agent (and by UAProf and WURFL profiles), chose among each song's formats the one that device supported and delivered it by the method that suited it (text message, WAP or browser), integrated with operators in Latin America and Brazil for delivery and billing.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Operadores y fabricantes",
+        "en": "Operators and manufacturers",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Tuve contacto directo con operadores y fabricantes (Comcel, Movistar, Motorola, Samsung y otros), en lo comercial y en lo técnico.",
+        "en": "I had direct contact with operators and manufacturers (Comcel, Movistar, Motorola, Samsung and others), on both the commercial and the technical side.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Diseño y campañas",
+        "en": "Design and campaigns",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Dirigí el diseño de piezas gráficas y minisitios móviles en HTML para campañas promocionales, y la identidad corporativa de la empresa.",
+        "en": "I led the design of graphic pieces and HTML mobile microsites for promotional campaigns, and the company's corporate identity.",
         "TODO-REVISAR": true
        }
       }
