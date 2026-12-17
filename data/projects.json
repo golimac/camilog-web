@@ -808,6 +808,36 @@
       "en": "Colombia Country Brand song",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "youtube",
+     "id": "4g0Fcwyji3E",
+     "size": "third",
+     "caption": {
+      "es": "Colombia: Revelación de su nueva imagen",
+      "en": "Colombia: Unveiling its new image",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "2R7386c7Ogc",
+     "size": "third",
+     "caption": {
+      "es": "Geometría Creativa de la marca Colombia",
+      "en": "Creative Geometry of the Colombia brand",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "youtube",
+     "id": "dEAtP3SAlnA",
+     "size": "third",
+     "caption": {
+      "es": "¡La Respuesta es Colombia!",
+      "en": "The Answer is Colombia!",
+      "TODO-REVISAR": true
+     }
     }
    ]
   },
