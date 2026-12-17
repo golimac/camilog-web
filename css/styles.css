@@ -402,3 +402,5 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 
 .lab-intro{font-size:clamp(1.2rem,1.9vw,1.75rem);max-width:60ch}
 @media (max-width:899px){.lab-intro{max-width:none}}
+
+@media (min-width:900px){.field li:not(.trk){display:block;position:relative}.field li:not(.trk)::before{position:absolute;left:-24px;top:.55em;padding-top:0}}
