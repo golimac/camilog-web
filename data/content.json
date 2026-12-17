@@ -384,23 +384,6 @@
    },
    {
     "period": {
-     "es": "Desde 2006",
-     "en": "Since 2006",
-     "TODO-REVISAR": true
-    },
-    "org": {
-     "es": "Música",
-     "en": "Music"
-    },
-    "text": {
-     "es": "Ciudad Pasarela (desde 2006).",
-     "en": "Ciudad Pasarela (since 2006).",
-     "TODO-REVISAR": true
-    },
-    "case": "ciudad-pasarela"
-   },
-   {
-    "period": {
      "es": "Ago 2004 – abr 2011",
      "en": "Aug 2004 – Apr 2011",
      "TODO-REVISAR": true
