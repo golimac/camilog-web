@@ -1004,45 +1004,6 @@
      }
     },
     {
-     "type": "image",
-     "src": "img/casos/marca-pais-afiche.jpg",
-     "small": "img/casos/marca-pais-afiche-640.jpg",
-     "w": 971,
-     "h": 735,
-     "size": "third",
-     "alt": {
-      "es": "Afiche ilustrado «Colombia» con tucán, montañas, mariposas y paisajes del país",
-      "en": "Illustrated «Colombia» poster with a toucan, mountains, butterflies and landscapes of the country",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
-     "src": "img/casos/marca-pais-tucan.jpg",
-     "small": "img/casos/marca-pais-tucan-640.jpg",
-     "w": 800,
-     "h": 600,
-     "size": "third",
-     "alt": {
-      "es": "Construcción geométrica del tucán y logo CO Colombia con tucán sobre fondo oscuro",
-      "en": "Geometric construction of the toucan and the CO Colombia toucan logo on a dark background",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
-     "src": "img/casos/marca-pais-orquidea.jpg",
-     "small": "img/casos/marca-pais-orquidea-640.jpg",
-     "w": 804,
-     "h": 603,
-     "size": "third",
-     "alt": {
-      "es": "Construcción geométrica de la orquídea y logo CO Colombia con orquídea sobre fondo oscuro",
-      "en": "Geometric construction of the orchid and the CO Colombia orchid logo on a dark background",
-      "TODO-REVISAR": true
-     }
-    },
-    {
      "type": "youtube",
      "id": "bpFISus7p_o",
      "size": "third",
