@@ -239,11 +239,13 @@ const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${pad2(Math.floor(s % 6
 /* bloque destacado de Música: caso con featuredIn:'music', se abre en la vista ampliada */
 function musicFeature() {
   const c = PR.all.find((x) => x.featuredIn === 'music'); if (!c) return '';
-  return `<a class="music-feature reveal" href="#proyectos/${c.id}" data-case="${c.id}">
-      <span class="mono">${esc(T('music.featured'))}</span>
-      <h3>${esc(pick(c.name))}</h3>
-      <p>${esc(pick(c.tagline))}</p>
-      <span class="btn">${esc(T('music.featuredCta'))} ${ICON.se}</span></a>`;
+  return `<div class="proj-list music-feature">
+    <a class="proj-row reveal" href="#proyectos/${c.id}" data-case="${c.id}">
+      <span class="mono"></span>
+      <span class="proj-name">${esc(pick(c.name))}</span>
+      <span class="proj-role">${esc(pick(c.role))}</span>
+      <span class="proj-year">${esc(pick(c.yearsLabel))}</span>
+    </a></div>`;
 }
 
 function renderMusic() {

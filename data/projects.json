@@ -1545,8 +1545,8 @@
    },
    "years": "2006 –",
    "role": {
-    "es": "Cofundador, bajista, voces y coros",
-    "en": "Co-founder, bassist, lead and backing vocals",
+    "es": "Fundador y bajista",
+    "en": "Founder and bassist",
     "TODO-REVISAR": true
    },
    "tagline": {
@@ -1690,7 +1690,12 @@
      "href": "https://www.instagram.com/ciudad_pasarela/"
     }
    ],
-   "media": []
+   "media": [],
+   "yearsLabel": {
+    "es": "Desde 2006",
+    "en": "Since 2006",
+    "TODO-REVISAR": true
+   }
   }
  ]
 }

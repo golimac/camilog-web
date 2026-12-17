@@ -561,16 +561,6 @@
   "tonoLabel": {
    "es": "Tono",
    "en": "Tono"
-  },
-  "featured": {
-   "es": "Proyecto destacado",
-   "en": "Featured project",
-   "TODO-REVISAR": true
-  },
-  "featuredCta": {
-   "es": "Ver el proyecto",
-   "en": "View the project",
-   "TODO-REVISAR": true
   }
  },
  "contact": {
