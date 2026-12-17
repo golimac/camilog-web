@@ -56,6 +56,24 @@
           "artist": "Ciudad Pasarela",
           "src": "audio/tono/viejo-santo-vox-camilog.mp3",
           "cover": "audio/tono/viejo-santo-vox-camilog.jpg"
+        },
+        {
+          "title": "Abre los ojos",
+          "artist": "Ciudad Pasarela",
+          "src": "audio/tono/abre-los-ojos.mp3",
+          "cover": "audio/tono/abre-los-ojos.jpg"
+        },
+        {
+          "title": "Días inciertos",
+          "artist": "Ciudad Pasarela",
+          "src": "audio/tono/dias-inciertos.mp3",
+          "cover": "audio/tono/dias-inciertos.jpg"
+        },
+        {
+          "title": "Me acuerdo de todo",
+          "artist": "Ciudad Pasarela",
+          "src": "audio/tono/me-acuerdo-de-todo.mp3",
+          "cover": "audio/tono/me-acuerdo-de-todo.jpg"
         }
       ],
       "short": {
