@@ -258,6 +258,7 @@ function renderMusic() {
     ${musicFeature()}
     ${cols.length ? '<div class="player reveal" id="playerInline"></div>' :
       `<div class="music-soon reveal"><span class="mono">${esc(T('music.tonoLabel'))}</span><span>${esc(T('music.soon'))}</span></div>`}
+    <a class="music-tono reveal" href="lab/tono/"><span class="mono">Tono</span><span class="mt-text">${esc(T('music.tonoLink'))}</span><span class="arrow-link">${esc(T('music.tonoLinkCta'))} ${ICON.se}</span></a>
     ${dl ? `<div class="p-dl reveal"><a class="btn" href="${esc(dl.href)}" download>${esc(T('music.download'))} ${ICON.se}</a><small>${esc(T('music.downloadNote'))}</small></div>` : ''}`;
   player.roots = [];
   if (cols.length) mountPlayer($('#playerInline'));

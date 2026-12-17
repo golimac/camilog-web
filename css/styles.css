@@ -407,3 +407,9 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 
 .media .sp-embed{display:block;width:100%;height:352px;border:0;border-radius:12px;margin-top:var(--pad)}
 @media (max-width:899px){.media .sp-embed{margin-top:12px}}
+
+.music-tono{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.music-tono .mono{color:var(--mute);min-width:5ch}
+.music-tono .mt-text{flex:1 1 280px}
+.music-tono .arrow-link{white-space:nowrap}
+.music-tono:hover .arrow-link,.music-tono:focus-visible .arrow-link{text-decoration:underline;text-underline-offset:5px}

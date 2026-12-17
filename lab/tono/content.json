@@ -1,0 +1,1202 @@
+{
+ "ui": {
+  "skip": {
+   "es": "Saltar al contenido",
+   "en": "Skip to content",
+   "TODO-REVISAR": true
+  },
+  "back": {
+   "es": "Laboratorio",
+   "en": "Lab",
+   "TODO-REVISAR": true
+  },
+  "langLabel": {
+   "es": "Idioma",
+   "en": "Language",
+   "TODO-REVISAR": true
+  },
+  "toc": {
+   "es": "Secciones de la página",
+   "en": "Page sections",
+   "TODO-REVISAR": true
+  }
+ },
+ "hero": {
+  "eyebrow": {
+   "es": "Laboratorio creativo · 02",
+   "en": "Creative lab · 02",
+   "TODO-REVISAR": true
+  },
+  "title": "Tono",
+  "lead": {
+   "es": "Reproductor de música minimalista para Windows. Toca tus archivos locales, sin cuentas y sin conexión a internet.",
+   "en": "Minimalist music player for Windows. It plays your local files, with no accounts and no internet connection.",
+   "TODO-REVISAR": true
+  },
+  "chips": [
+   {
+    "es": "Windows",
+    "en": "Windows",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "Versión 1.0.0",
+    "en": "Version 1.0.0",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "8 formatos de audio",
+    "en": "8 audio formats",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "Sin conexión",
+    "en": "Offline",
+    "TODO-REVISAR": true
+   }
+  ]
+ },
+ "nav": [
+  {
+   "id": "reproductor",
+   "label": {
+    "es": "Reproductor",
+    "en": "Player",
+    "TODO-REVISAR": true
+   }
+  },
+  {
+   "id": "ficha",
+   "label": {
+    "es": "Ficha técnica",
+    "en": "Technical sheet",
+    "TODO-REVISAR": true
+   }
+  },
+  {
+   "id": "descarga",
+   "label": {
+    "es": "Descarga",
+    "en": "Download",
+    "TODO-REVISAR": true
+   }
+  }
+ ],
+ "player": {
+  "num": "01",
+  "title": {
+   "es": "Reproductor",
+   "en": "Player",
+   "TODO-REVISAR": true
+  },
+  "intro": {
+   "es": "Esta es la versión web de Tono. Elige una colección y escucha. Con el foco en el reproductor funcionan los atajos: Espacio, ← →, ↑ ↓, M, S y L.",
+   "en": "This is the web version of Tono. Pick a collection and listen. With focus on the player the shortcuts work: Space, ← →, ↑ ↓, M, S and L.",
+   "TODO-REVISAR": true
+  },
+  "collectionsLabel": {
+   "es": "Colección",
+   "en": "Collection",
+   "TODO-REVISAR": true
+  },
+  "soon": {
+   "es": "Los temas de esta colección llegan pronto.",
+   "en": "The tracks in this collection are coming soon.",
+   "TODO-REVISAR": true
+  },
+  "queue": {
+   "es": "Cola de reproducción",
+   "en": "Play queue",
+   "TODO-REVISAR": true
+  },
+  "tracks1": {
+   "es": "{n} canción",
+   "en": "{n} track",
+   "TODO-REVISAR": true
+  },
+  "tracksN": {
+   "es": "{n} canciones",
+   "en": "{n} tracks",
+   "TODO-REVISAR": true
+  },
+  "labels": {
+   "play": {
+    "es": "Reproducir",
+    "en": "Play",
+    "TODO-REVISAR": true
+   },
+   "pause": {
+    "es": "Pausar",
+    "en": "Pause",
+    "TODO-REVISAR": true
+   },
+   "prev": {
+    "es": "Anterior",
+    "en": "Previous",
+    "TODO-REVISAR": true
+   },
+   "next": {
+    "es": "Siguiente",
+    "en": "Next",
+    "TODO-REVISAR": true
+   },
+   "shuffle": {
+    "es": "Aleatorio",
+    "en": "Shuffle",
+    "TODO-REVISAR": true
+   },
+   "loop": {
+    "es": "Repetir",
+    "en": "Repeat",
+    "TODO-REVISAR": true
+   },
+   "loopAll": {
+    "es": "Repetir todo",
+    "en": "Repeat all",
+    "TODO-REVISAR": true
+   },
+   "loopOne": {
+    "es": "Repetir una",
+    "en": "Repeat one",
+    "TODO-REVISAR": true
+   },
+   "mute": {
+    "es": "Silenciar",
+    "en": "Mute",
+    "TODO-REVISAR": true
+   },
+   "unmute": {
+    "es": "Quitar silencio",
+    "en": "Unmute",
+    "TODO-REVISAR": true
+   },
+   "volume": {
+    "es": "Volumen",
+    "en": "Volume",
+    "TODO-REVISAR": true
+   },
+   "position": {
+    "es": "Posición",
+    "en": "Position",
+    "TODO-REVISAR": true
+   },
+   "idle": {
+    "es": "Elige una colección",
+    "en": "Choose a collection",
+    "TODO-REVISAR": true
+   },
+   "idleSub": {
+    "es": "y pulsa reproducir",
+    "en": "and press play",
+    "TODO-REVISAR": true
+   },
+   "error": {
+    "es": "No se pudo cargar este tema",
+    "en": "This track could not be loaded",
+    "TODO-REVISAR": true
+   }
+  }
+ },
+ "sheet": {
+  "num": "02",
+  "title": {
+   "es": "Ficha técnica",
+   "en": "Technical sheet",
+   "TODO-REVISAR": true
+  },
+  "banner": {
+   "es": "Ficha de producto conceptual · escenario de diseño",
+   "en": "Conceptual product sheet · design scenario",
+   "TODO-REVISAR": true
+  },
+  "intro": {
+   "es": "Tono se documenta aquí como un producto completo: alcance, especificaciones, planos y decisiones de diseño. Es un ejercicio del laboratorio sobre cómo ideo, dibujo y documento un producto trabajando en conjunto con la IA.",
+   "en": "Tono is documented here as a complete product: scope, specifications, drawings and design decisions. It is a lab exercise on how I conceive, draw and document a product working together with AI.",
+   "TODO-REVISAR": true
+  },
+  "scope": {
+   "id": "alcance",
+   "title": {
+    "es": "Alcance",
+    "en": "Scope",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "Tono toca archivos de audio que ya están en el computador. Abre una cola, la reproduce sin pausas entre pistas y se deja controlar con el teclado, con las teclas multimedia y con un servidor local.",
+    "en": "Tono plays audio files that are already on the computer. It opens a queue, plays it without gaps between tracks and can be driven from the keyboard, the media keys and a local server.",
+    "TODO-REVISAR": true
+   },
+   "inTitle": {
+    "es": "Incluye",
+    "en": "Includes",
+    "TODO-REVISAR": true
+   },
+   "in": [
+    {
+     "es": "Archivos MP3, FLAC, WAV, M4A, AAC, OGG, OGA y OPUS.",
+     "en": "MP3, FLAC, WAV, M4A, AAC, OGG, OGA and OPUS files.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Cola con arrastrar y soltar de archivos y carpetas, reordenable y con eliminación por pista.",
+     "en": "Queue with drag and drop of files and folders, reorderable, with per-track removal.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Reproducción sin pausa entre pistas y crossfade de 0 a 12 segundos.",
+     "en": "Gapless playback between tracks and a 0 to 12 second crossfade.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Ecualizador de cinco bandas, aleatorio y repetición (todo o una).",
+     "en": "Five-band equalizer, shuffle and repeat (all or one).",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Modo mini, que oculta la cola y reduce la ventana.",
+     "en": "Mini mode, which hides the queue and shrinks the window.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Teclas multimedia globales y atajos de teclado.",
+     "en": "Global media keys and keyboard shortcuts.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Integración opcional con Windows y control remoto local.",
+     "en": "Optional Windows integration and local remote control.",
+     "TODO-REVISAR": true
+    }
+   ],
+   "outTitle": {
+    "es": "Fuera de alcance",
+    "en": "Out of scope",
+    "TODO-REVISAR": true
+   },
+   "out": [
+    {
+     "es": "Streaming, cuentas y cualquier conexión a internet.",
+     "en": "Streaming, accounts and any internet connection.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Biblioteca persistente: la cola vive en memoria y se vacía al cerrar la aplicación.",
+     "en": "Persistent library: the queue lives in memory and is emptied when the app closes.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Edición de etiquetas de los archivos.",
+     "en": "Editing file tags.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Otros sistemas operativos: la integración y el empaquetado apuntan a Windows.",
+     "en": "Other operating systems: integration and packaging target Windows.",
+     "TODO-REVISAR": true
+    }
+   ]
+  },
+  "specs": {
+   "id": "especificaciones",
+   "title": {
+    "es": "Especificaciones",
+    "en": "Specifications",
+    "TODO-REVISAR": true
+   },
+   "rows": [
+    [
+     {
+      "es": "Plataforma",
+      "en": "Platform",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Windows (x64)",
+      "en": "Windows (x64)",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Versión",
+      "en": "Version",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "1.0.0",
+      "en": "1.0.0",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Base",
+      "en": "Base",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Electron 45.2.3 (Chromium y Node.js)",
+      "en": "Electron 45.2.3 (Chromium and Node.js)",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Licencia declarada",
+      "en": "Declared license",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "MIT",
+      "en": "MIT",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Formatos",
+      "en": "Formats",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "MP3 · FLAC · WAV · M4A · AAC · OGG · OGA · OPUS",
+      "en": "MP3 · FLAC · WAV · M4A · AAC · OGG · OGA · OPUS",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Metadatos",
+      "en": "Metadata",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Título, artista, álbum, duración, códec, tasa de bits, profundidad, frecuencia de muestreo, canales y carátula (biblioteca music-metadata)",
+      "en": "Title, artist, album, duration, codec, bit rate, bit depth, sample rate, channels and cover art (music-metadata library)",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Ventana",
+      "en": "Window",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "420 × 720 px; mínimo 360 × 540 px; barra de título integrada de 36 px",
+      "en": "420 × 720 px; minimum 360 × 540 px; integrated 36 px title bar",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Motor de audio",
+      "en": "Audio engine",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Web Audio: dos canales, cinco filtros biquad y ganancia maestra",
+      "en": "Web Audio: two channels, five biquad filters and a master gain",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Ecualizador",
+      "en": "Equalizer",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "60 Hz · 250 Hz · 1 kHz · 4 kHz · 12 kHz, de −12 a +12 dB en pasos de 0,5",
+      "en": "60 Hz · 250 Hz · 1 kHz · 4 kHz · 12 kHz, −12 to +12 dB in 0.5 steps",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Transición",
+      "en": "Transition",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Sin pausa por defecto; crossfade de 0 a 12 s",
+      "en": "Gapless by default; crossfade from 0 to 12 s",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Preferencias guardadas",
+      "en": "Saved preferences",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Volumen, repetición, aleatorio, modo mini, crossfade y ecualizador",
+      "en": "Volume, repeat, shuffle, mini mode, crossfade and equalizer",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Red",
+      "en": "Network",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Sin conexión a internet; solo el servidor local opcional en 127.0.0.1",
+      "en": "No internet connection; only the optional local server on 127.0.0.1",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     {
+      "es": "Idioma de la interfaz",
+      "en": "Interface language",
+      "TODO-REVISAR": true
+     },
+     {
+      "es": "Español",
+      "en": "Spanish",
+      "TODO-REVISAR": true
+     }
+    ]
+   ]
+  },
+  "arch": {
+   "id": "arquitectura",
+   "title": {
+    "es": "Arquitectura",
+    "en": "Architecture",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "La aplicación se reparte en tres piezas. El proceso principal toca el sistema: ventana, disco, registro de Windows y red local. La interfaz corre aislada y solo habla con él a través de un puente.",
+    "en": "The application is split into three pieces. The main process touches the system: window, disk, the Windows registry and the local network. The interface runs isolated and only talks to it through a bridge.",
+    "TODO-REVISAR": true
+   },
+   "cap": {
+    "es": "Fig. 1 · Procesos y canales de comunicación",
+    "en": "Fig. 1 · Processes and communication channels",
+    "TODO-REVISAR": true
+   },
+   "d": {
+    "main": {
+     "es": "Proceso principal",
+     "en": "Main process",
+     "TODO-REVISAR": true
+    },
+    "mainFile": {
+     "es": "main.js · remote.js",
+     "en": "main.js · remote.js",
+     "TODO-REVISAR": true
+    },
+    "bridge": {
+     "es": "Puente",
+     "en": "Bridge",
+     "TODO-REVISAR": true
+    },
+    "bridgeFile": {
+     "es": "preload.js",
+     "en": "preload.js",
+     "TODO-REVISAR": true
+    },
+    "bridgeApi": {
+     "es": "window.api",
+     "en": "window.api",
+     "TODO-REVISAR": true
+    },
+    "rend": {
+     "es": "Interfaz",
+     "en": "Interface",
+     "TODO-REVISAR": true
+    },
+    "rendFile": {
+     "es": "index.html · renderer.js · style.css",
+     "en": "index.html · renderer.js · style.css",
+     "TODO-REVISAR": true
+    },
+    "m1": {
+     "es": "Ventana",
+     "en": "Window",
+     "TODO-REVISAR": true
+    },
+    "m2": {
+     "es": "Protocolo tono://",
+     "en": "tono:// protocol",
+     "TODO-REVISAR": true
+    },
+    "m3": {
+     "es": "Lectura de metadatos",
+     "en": "Metadata reading",
+     "TODO-REVISAR": true
+    },
+    "m4": {
+     "es": "Registro de Windows (HKCU)",
+     "en": "Windows registry (HKCU)",
+     "TODO-REVISAR": true
+    },
+    "m5": {
+     "es": "Teclas multimedia",
+     "en": "Media keys",
+     "TODO-REVISAR": true
+    },
+    "m6": {
+     "es": "Servidor remoto local",
+     "en": "Local remote server",
+     "TODO-REVISAR": true
+    },
+    "r1": {
+     "es": "Cola y pantalla",
+     "en": "Queue and screen",
+     "TODO-REVISAR": true
+    },
+    "r2": {
+     "es": "Motor de audio",
+     "en": "Audio engine",
+     "TODO-REVISAR": true
+    },
+    "r3": {
+     "es": "Ecualizador",
+     "en": "Equalizer",
+     "TODO-REVISAR": true
+    },
+    "r4": {
+     "es": "Preferencias (localStorage)",
+     "en": "Preferences (localStorage)",
+     "TODO-REVISAR": true
+    },
+    "ipc": {
+     "es": "IPC",
+     "en": "IPC",
+     "TODO-REVISAR": true
+    },
+    "disk": {
+     "es": "Archivos de audio locales",
+     "en": "Local audio files",
+     "TODO-REVISAR": true
+    },
+    "diskArrow": {
+     "es": "lectura con rangos",
+     "en": "range reads",
+     "TODO-REVISAR": true
+    },
+    "client": {
+     "es": "Cliente local",
+     "en": "Local client",
+     "TODO-REVISAR": true
+    },
+    "clientSub": {
+     "es": "p. ej. DeskThing / Car Thing",
+     "en": "e.g. DeskThing / Car Thing",
+     "TODO-REVISAR": true
+    },
+    "http": {
+     "es": "HTTP 127.0.0.1:38472",
+     "en": "HTTP 127.0.0.1:38472",
+     "TODO-REVISAR": true
+    }
+   }
+  },
+  "audio": {
+   "id": "audio",
+   "title": {
+    "es": "Cadena de audio",
+    "en": "Audio chain",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "Dos canales de reproducción comparten una misma cadena. Mientras uno suena, el otro precarga la pista siguiente. Así el cambio de pista ocurre sin pausa y el crossfade mezcla ambos canales.",
+    "en": "Two playback channels share a single chain. While one plays, the other preloads the next track. That makes the track change gapless and lets the crossfade mix both channels.",
+    "TODO-REVISAR": true
+   },
+   "cap": {
+    "es": "Fig. 2 · Flujo de señal",
+    "en": "Fig. 2 · Signal flow",
+    "TODO-REVISAR": true
+   },
+   "d": {
+    "a": {
+     "es": "Canal A",
+     "en": "Channel A",
+     "TODO-REVISAR": true
+    },
+    "b": {
+     "es": "Canal B",
+     "en": "Channel B",
+     "TODO-REVISAR": true
+    },
+    "src": {
+     "es": "audio + ganancia",
+     "en": "audio + gain",
+     "TODO-REVISAR": true
+    },
+    "mix": {
+     "es": "Entrada",
+     "en": "Input",
+     "TODO-REVISAR": true
+    },
+    "mixSub": {
+     "es": "ganancia",
+     "en": "gain",
+     "TODO-REVISAR": true
+    },
+    "master": {
+     "es": "Maestra",
+     "en": "Master",
+     "TODO-REVISAR": true
+    },
+    "masterSub": {
+     "es": "ganancia = volumen²",
+     "en": "gain = volume²",
+     "TODO-REVISAR": true
+    },
+    "out": {
+     "es": "Salida",
+     "en": "Output",
+     "TODO-REVISAR": true
+    },
+    "eq": {
+     "es": "Ecualizador de 5 bandas",
+     "en": "5-band equalizer",
+     "TODO-REVISAR": true
+    }
+   },
+   "bullets": [
+    {
+     "es": "Volumen: la ganancia maestra aplica el valor al cuadrado, con un suavizado corto para evitar chasquidos.",
+     "en": "Volume: the master gain applies the value squared, with a short smoothing to avoid clicks.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Saltos en la pista: el protocolo tono:// responde a peticiones de rango, así que se puede saltar a cualquier punto del archivo.",
+     "en": "Seeking: the tono:// protocol answers range requests, so you can jump to any point of the file.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Aleatorio: no repite pistas hasta haber sonado todas; con «repetir todo» reinicia la ronda.",
+     "en": "Shuffle: it does not repeat tracks until all have played; with “repeat all” it starts a new round.",
+     "TODO-REVISAR": true
+    }
+   ]
+  },
+  "ui": {
+   "id": "interfaz",
+   "title": {
+    "es": "Plano de la interfaz",
+    "en": "Interface drawing",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "Una sola ventana vertical, con la pista actual arriba y la cola abajo. El panel de sonido se desliza desde el borde inferior y cubre el pie.",
+    "en": "A single vertical window, with the current track on top and the queue below. The sound panel slides in from the bottom edge and covers the footer.",
+    "TODO-REVISAR": true
+   },
+   "cap": {
+    "es": "Fig. 3 · Zonas de la ventana principal (cotas en píxeles)",
+    "en": "Fig. 3 · Zones of the main window (dimensions in pixels)",
+    "TODO-REVISAR": true
+   },
+   "d": {
+    "title": {
+     "es": "Barra de título",
+     "en": "Title bar",
+     "TODO-REVISAR": true
+    },
+    "now": {
+     "es": "Ahora suena",
+     "en": "Now playing",
+     "TODO-REVISAR": true
+    },
+    "nowSub": {
+     "es": "formato · artista · título",
+     "en": "format · artist · title",
+     "TODO-REVISAR": true
+    },
+    "seek": {
+     "es": "Progreso",
+     "en": "Progress",
+     "TODO-REVISAR": true
+    },
+    "seekSub": {
+     "es": "tiempo · barra · restante",
+     "en": "elapsed · bar · remaining",
+     "TODO-REVISAR": true
+    },
+    "ctl": {
+     "es": "Controles",
+     "en": "Controls",
+     "TODO-REVISAR": true
+    },
+    "ctlSub": {
+     "es": "aleatorio, repetir · anterior, play, siguiente · sonido, silencio, volumen",
+     "en": "shuffle, repeat · previous, play, next · sound, mute, volume",
+     "TODO-REVISAR": true
+    },
+    "album": {
+     "es": "Álbum",
+     "en": "Album",
+     "TODO-REVISAR": true
+    },
+    "albumSub": {
+     "es": "carátula · nombre · estadística",
+     "en": "cover · name · stats",
+     "TODO-REVISAR": true
+    },
+    "queue": {
+     "es": "Cola",
+     "en": "Queue",
+     "TODO-REVISAR": true
+    },
+    "queueSub": {
+     "es": "número · título · duración · quitar",
+     "en": "number · title · duration · remove",
+     "TODO-REVISAR": true
+    },
+    "foot": {
+     "es": "Pie",
+     "en": "Footer",
+     "TODO-REVISAR": true
+    },
+    "footSub": {
+     "es": "+ Archivos · + Carpeta · Vaciar",
+     "en": "+ Files · + Folder · Clear",
+     "TODO-REVISAR": true
+    },
+    "panel": {
+     "es": "Panel de sonido",
+     "en": "Sound panel",
+     "TODO-REVISAR": true
+    },
+    "panelSub": {
+     "es": "ecualizador · crossfade · Windows",
+     "en": "equalizer · crossfade · Windows",
+     "TODO-REVISAR": true
+    },
+    "w": {
+     "es": "420",
+     "en": "420",
+     "TODO-REVISAR": true
+    },
+    "h": {
+     "es": "720",
+     "en": "720",
+     "TODO-REVISAR": true
+    },
+    "t": {
+     "es": "36",
+     "en": "36",
+     "TODO-REVISAR": true
+    },
+    "cover": {
+     "es": "96 × 96",
+     "en": "96 × 96",
+     "TODO-REVISAR": true
+    }
+   }
+  },
+  "keys": {
+   "id": "atajos",
+   "title": {
+    "es": "Atajos de teclado",
+    "en": "Keyboard shortcuts",
+    "TODO-REVISAR": true
+   },
+   "rows": [
+    [
+     "Espacio",
+     "Space",
+     {
+      "es": "Reproducir / pausar",
+      "en": "Play / pause",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "Ctrl + ← / →",
+     "Ctrl + ← / →",
+     {
+      "es": "Pista anterior / siguiente",
+      "en": "Previous / next track",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "← / →",
+     "← / →",
+     {
+      "es": "Retroceder / avanzar 5 s (con Mayús, 30 s)",
+      "en": "Back / forward 5 s (with Shift, 30 s)",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "↑ / ↓",
+     "↑ / ↓",
+     {
+      "es": "Volumen +5 % / −5 %",
+      "en": "Volume +5% / −5%",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "M",
+     "M",
+     {
+      "es": "Silenciar",
+      "en": "Mute",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "S",
+     "S",
+     {
+      "es": "Aleatorio",
+      "en": "Shuffle",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "L",
+     "L",
+     {
+      "es": "Repetir: apagado, todo, una",
+      "en": "Repeat: off, all, one",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "Q",
+     "Q",
+     {
+      "es": "Mostrar u ocultar la cola (modo mini)",
+      "en": "Show or hide the queue (mini mode)",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "E",
+     "E",
+     {
+      "es": "Abrir el panel de sonido",
+      "en": "Open the sound panel",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "Esc",
+     "Esc",
+     {
+      "es": "Cerrar el panel de sonido",
+      "en": "Close the sound panel",
+      "TODO-REVISAR": true
+     }
+    ]
+   ],
+   "media": {
+    "es": "Las teclas multimedia del teclado (reproducir/pausar, siguiente, anterior y detener) funcionan aunque Tono no tenga el foco.",
+    "en": "The keyboard media keys (play/pause, next, previous and stop) work even when Tono does not have focus.",
+    "TODO-REVISAR": true
+   }
+  },
+  "api": {
+   "id": "api",
+   "title": {
+    "es": "Control remoto local",
+    "en": "Local remote control",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "Un servidor HTTP mínimo escucha solo en 127.0.0.1, puerto 38472, para que otra aplicación del mismo computador vea qué suena y mande comandos. Fue pensado para DeskThing y el Car Thing.",
+    "en": "A minimal HTTP server listens only on 127.0.0.1, port 38472, so another application on the same computer can see what is playing and send commands. It was designed for DeskThing and the Car Thing.",
+    "TODO-REVISAR": true
+   },
+   "rows": [
+    [
+     "GET",
+     "/state",
+     {
+      "es": "Estado de reproducción en JSON",
+      "en": "Playback state as JSON",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "GET",
+     "/queue",
+     {
+      "es": "Cola completa: id, título, artista y duración",
+      "en": "Full queue: id, title, artist and duration",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "GET",
+     "/cover?path=…",
+     {
+      "es": "Carátula en JPEG de hasta 480 px",
+      "en": "Cover art as JPEG up to 480 px",
+      "TODO-REVISAR": true
+     }
+    ],
+    [
+     "POST",
+     "/cmd",
+     {
+      "es": "Comando: toggle, play, pause, stop, next, prev, seek, volume, volumeDelta, mute, shuffle, loop, jump, remove, clear, playNow, enqueue",
+      "en": "Command: toggle, play, pause, stop, next, prev, seek, volume, volumeDelta, mute, shuffle, loop, jump, remove, clear, playNow, enqueue",
+      "TODO-REVISAR": true
+     }
+    ]
+   ],
+   "guards": [
+    {
+     "es": "Rechaza toda petición cuyo Host no sea 127.0.0.1 o localhost con el puerto propio, lo que frena el DNS rebinding.",
+     "en": "It rejects any request whose Host is not 127.0.0.1 or localhost with its own port, which stops DNS rebinding.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Rechaza toda petición con cabecera Origin, así que una página abierta en el navegador no puede controlar el reproductor.",
+     "en": "It rejects any request carrying an Origin header, so a page open in the browser cannot control the player.",
+     "TODO-REVISAR": true
+    },
+    {
+     "es": "Se desactiva con la variable de entorno TONO_REMOTE=0.",
+     "en": "It is turned off with the environment variable TONO_REMOTE=0.",
+     "TODO-REVISAR": true
+    }
+   ]
+  },
+  "win": {
+   "id": "windows",
+   "title": {
+    "es": "Integración con Windows",
+    "en": "Windows integration",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "Desde el panel de sonido, el botón «Integrar con Windows» registra a Tono para los ocho formatos y crea un acceso directo en el menú Inicio. Todo se escribe en HKCU, la parte del registro que pertenece al usuario, y no pide permisos de administrador. «Quitar integración» borra esas entradas y el acceso directo.",
+    "en": "From the sound panel, the “Integrate with Windows” button registers Tono for the eight formats and creates a Start menu shortcut. Everything is written to HKCU, the part of the registry that belongs to the user, and needs no administrator rights. “Remove integration” deletes those entries and the shortcut.",
+    "TODO-REVISAR": true
+   },
+   "note": {
+    "es": "Las entradas apuntan a la ruta del programa. Si mueves la carpeta de Tono, el panel avisa y basta con integrar de nuevo.",
+    "en": "The entries point to the program's path. If you move the Tono folder, the panel says so and integrating again is enough.",
+    "TODO-REVISAR": true
+   }
+  },
+  "decisions": {
+   "id": "decisiones",
+   "title": {
+    "es": "Decisiones de diseño",
+    "en": "Design decisions",
+    "TODO-REVISAR": true
+   },
+   "items": [
+    {
+     "t": {
+      "es": "Un protocolo propio para los audios",
+      "en": "A custom protocol for the audio files",
+      "TODO-REVISAR": true
+     },
+     "x": {
+      "es": "Los archivos locales se sirven por tono:// con soporte de rangos. La interfaz sigue aislada del disco y el reproductor puede saltar a cualquier punto de una pista.",
+      "en": "Local files are served through tono:// with range support. The interface stays isolated from the disk and the player can jump to any point of a track.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "t": {
+      "es": "Dos canales en lugar de uno",
+      "en": "Two channels instead of one",
+      "TODO-REVISAR": true
+     },
+     "x": {
+      "es": "El segundo canal precarga la pista siguiente. De ahí salen la reproducción sin pausa y el crossfade con la misma estructura.",
+      "en": "The second channel preloads the next track. Gapless playback and the crossfade both come out of the same structure.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "t": {
+      "es": "Registro solo en HKCU",
+      "en": "Registry only in HKCU",
+      "TODO-REVISAR": true
+     },
+     "x": {
+      "es": "La integración con Windows cabe entera en la parte del usuario. Instalar y quitar no requieren permisos de administrador.",
+      "en": "The Windows integration fits entirely in the user's part of the registry. Installing and removing need no administrator rights.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "t": {
+      "es": "Un servidor local con salvaguardas",
+      "en": "A local server with safeguards",
+      "TODO-REVISAR": true
+     },
+     "x": {
+      "es": "Escucha solo en el bucle local y descarta las peticiones con Origin o con un Host ajeno. Nada del exterior llega a los comandos.",
+      "en": "It listens only on the loopback address and drops requests with an Origin or a foreign Host. Nothing from outside reaches the commands.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "t": {
+      "es": "Cola en memoria",
+      "en": "Queue in memory",
+      "TODO-REVISAR": true
+     },
+     "x": {
+      "es": "Tono no guarda una biblioteca. Cada sesión arranca vacía o con los archivos que se abren con él, y solo persisten las preferencias.",
+      "en": "Tono keeps no library. Each session starts empty or with the files opened with it, and only the preferences persist.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "t": {
+      "es": "Modo mini",
+      "en": "Mini mode",
+      "TODO-REVISAR": true
+     },
+     "x": {
+      "es": "Ocultar la cola reduce la ventana a la pista actual y los controles, y la restaura al tamaño anterior al volver.",
+      "en": "Hiding the queue shrinks the window to the current track and the controls, and restores the previous size when it returns.",
+      "TODO-REVISAR": true
+     }
+    }
+   ]
+  },
+  "windowsNote": {
+   "es": "Tono es solo para Windows. Las apps de música bonitas casi siempre nacen en Mac, como VOX, que fue la inspiración de Tono. Los usuarios de Windows aprendemos a envidiar en silencio y a construir las nuestras.",
+   "en": "Tono is Windows-only. The beautiful music apps are almost always born on Mac, like VOX, which inspired Tono. Windows users learn to envy in silence and build our own.",
+   "TODO-REVISAR": true
+  }
+ },
+ "download": {
+  "num": "03",
+  "title": {
+   "es": "Descarga",
+   "en": "Download",
+   "TODO-REVISAR": true
+  },
+  "intro": {
+   "es": "Un ZIP con el programa para Windows y las instrucciones. No hay instalador: se extrae en una carpeta y se abre Tono.exe.",
+   "en": "A ZIP with the Windows program and the instructions. There is no installer: extract it to a folder and open Tono.exe.",
+   "TODO-REVISAR": true
+  },
+  "button": {
+   "es": "Descargar Tono para Windows",
+   "en": "Download Tono for Windows",
+   "TODO-REVISAR": true
+  },
+  "soon": {
+   "es": "La descarga se activa muy pronto",
+   "en": "The download goes live very soon",
+   "TODO-REVISAR": true
+  },
+  "meta": {
+   "file": {
+    "es": "Archivo",
+    "en": "File",
+    "TODO-REVISAR": true
+   },
+   "size": {
+    "es": "Tamaño",
+    "en": "Size",
+    "TODO-REVISAR": true
+   },
+   "req": {
+    "es": "Requisitos",
+    "en": "Requirements",
+    "TODO-REVISAR": true
+   },
+   "hash": {
+    "es": "SHA-256",
+    "en": "SHA-256",
+    "TODO-REVISAR": true
+   }
+  },
+  "req": {
+   "es": "Windows de 64 bits",
+   "en": "64-bit Windows",
+   "TODO-REVISAR": true
+  },
+  "stepsTitle": {
+   "es": "Paso a paso",
+   "en": "Step by step",
+   "TODO-REVISAR": true
+  },
+  "steps": [
+   {
+    "es": "Descarga el ZIP y guárdalo, por ejemplo, en Descargas.",
+    "en": "Download the ZIP and save it, for example, in Downloads.",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "Haz clic derecho sobre el ZIP, elige Propiedades y marca «Desbloquear» si aparece esa casilla. Pulsa Aceptar.",
+    "en": "Right-click the ZIP, choose Properties and tick “Unblock” if that checkbox appears. Click OK.",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "Haz clic derecho de nuevo, elige «Extraer todo…» y escoge una carpeta fija, por ejemplo C:\\Tono. Extrae todo el contenido antes de abrir el programa.",
+    "en": "Right-click again, choose “Extract all…” and pick a fixed folder, for example C:\\Tono. Extract all the contents before opening the program.",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "Abre Tono.exe. Si Windows muestra «Windows protegió su PC», pulsa «Más información» y luego «Ejecutar de todas formas».",
+    "en": "Open Tono.exe. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”.",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "Arrastra música o carpetas a la ventana, o usa «+ Archivos» y «+ Carpeta».",
+    "en": "Drag music or folders onto the window, or use “+ Files” and “+ Folder”.",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "Opcional: pulsa E para abrir el panel de sonido y elige «Integrar con Windows». Tono aparece entonces en «Abrir con» y en el menú Inicio.",
+    "en": "Optional: press E to open the sound panel and choose “Integrate with Windows”. Tono then appears under “Open with” and in the Start menu.",
+    "TODO-REVISAR": true
+   }
+  ],
+  "removeTitle": {
+   "es": "Desinstalar",
+   "en": "Uninstall",
+   "TODO-REVISAR": true
+  },
+  "remove": {
+   "es": "Abre el panel de sonido, pulsa «Quitar integración» y borra la carpeta de Tono.",
+   "en": "Open the sound panel, click “Remove integration” and delete the Tono folder.",
+   "TODO-REVISAR": true
+  },
+  "warnTitle": {
+   "es": "El aviso de «editor desconocido»",
+   "en": "The “unknown publisher” warning",
+   "TODO-REVISAR": true
+  },
+  "warn": [
+   {
+    "es": "Windows muestra ese aviso con todo programa que no lleva la firma digital de un editor reconocido. Tono no tiene esa firma, así que Windows no puede identificar quién lo publica y lo marca como desconocido.",
+    "en": "Windows shows that warning for every program that lacks the digital signature of a recognized publisher. Tono has no such signature, so Windows cannot identify who published it and marks it as unknown.",
+    "TODO-REVISAR": true
+   },
+   {
+    "es": "El código de la aplicación viaja en el ZIP como texto legible, en la carpeta resources/app. Puedes abrirlo y leerlo antes de ejecutar nada.",
+    "en": "The application code ships in the ZIP as readable text, in the resources/app folder. You can open and read it before running anything.",
+    "TODO-REVISAR": true
+   }
+  ]
+ },
+ "meta": {
+  "title": {
+   "es": "Tono · Reproductor de música para Windows · camilog",
+   "en": "Tono · Music player for Windows · camilog",
+   "TODO-REVISAR": true
+  },
+  "desc": {
+   "es": "Tono es un reproductor de música minimalista para Windows. Escucha las colecciones, revisa la ficha técnica conceptual y descarga el programa.",
+   "en": "Tono is a minimalist music player for Windows. Listen to the collections, read the conceptual technical sheet and download the program.",
+   "TODO-REVISAR": true
+  }
+ }
+}

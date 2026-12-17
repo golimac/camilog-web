@@ -26,6 +26,32 @@
     "en": "Screenshot of the Deep sky atlas: nebula, spiral galaxy and sky chart",
     "TODO-REVISAR": true
    }
+  },
+  {
+   "id": "tono",
+   "title": {
+    "es": "Tono",
+    "en": "Tono",
+    "TODO-REVISAR": true
+   },
+   "text": {
+    "es": "Reproductor de música minimalista para Windows, con su ficha técnica conceptual y descarga.",
+    "en": "Minimalist music player for Windows, with its conceptual technical sheet and download.",
+    "TODO-REVISAR": true
+   },
+   "image": "img/lab/tono.jpg",
+   "imageSmall": "img/lab/tono-700.jpg",
+   "url": "lab/tono/",
+   "cta": {
+    "es": "Abrir Tono",
+    "en": "Open Tono",
+    "TODO-REVISAR": true
+   },
+   "alt": {
+    "es": "Reproductor de Tono junto al plano de su interfaz, en dibujo técnico",
+    "en": "Tono player next to a technical drawing of its interface",
+    "TODO-REVISAR": true
+   }
   }
  ]
 }

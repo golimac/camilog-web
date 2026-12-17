@@ -561,6 +561,16 @@
   "tonoLabel": {
    "es": "Tono",
    "en": "Tono"
+  },
+  "tonoLink": {
+   "es": "Reproductor, ficha técnica y descarga para Windows",
+   "en": "Player, technical sheet and download for Windows",
+   "TODO-REVISAR": true
+  },
+  "tonoLinkCta": {
+   "es": "Abrir la página de Tono",
+   "en": "Open the Tono page",
+   "TODO-REVISAR": true
   }
  },
  "contact": {
