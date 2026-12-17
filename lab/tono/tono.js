@@ -144,8 +144,9 @@ function paintPlayerText() {
   if (!P.mounted) return;
   const L = LB(), E = P.els;
   $('#collLabel').textContent = t(C.player.collectionsLabel);
-  $('#collSwitch').innerHTML = MU.collections.map((c, i) => { const n = colTracks(c).length; return `<button type="button" class="col" data-col="${esc(c.id)}" aria-pressed="${c.id === P.col}"><span class="cn">${String(i + 1).padStart(2, '0')}</span><span class="ct"><span class="cl">${esc(t(c.short || c.label))}</span>${c.desc ? `<span class="cd">${esc(t(c.desc))}</span>` : ''}</span><span class="cc">${n ? esc(t(n === 1 ? C.player.tracks1 : C.player.tracksN).replace('{n}', n)) : esc(t(C.player.soonShort))}</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>`; }).join('');
-  $$('#collSwitch button').forEach((b) => b.addEventListener('click', () => selectCol(b.dataset.col, false, true)));
+  $('#collSwitch').innerHTML = MU.collections.map((c, i) => { const n = colTracks(c).length; return `<button type="button" class="col" data-col="${esc(c.id)}" aria-pressed="${c.id === P.col}"><span class="cn">${String(i + 1).padStart(2, '0')}</span><span class="ct"><span class="cl">${esc(t(c.short || c.label))}</span>${c.desc ? `<span class="cd">${esc(t(c.desc))}</span>` : ''}</span><span class="cc">${n ? esc(t(n === 1 ? C.player.tracks1 : C.player.tracksN).replace('{n}', n)) : esc(t(C.player.soonShort))}</span><span class="pl${n ? '' : ' off'}" aria-hidden="true"><span class="i-play">${ICON.play}</span><span class="i-pause">${ICON.pause}</span><span class="bars"><i></i><i></i><i></i></span></span></button>`; }).join('');
+  $('#collSwitch').classList.toggle('idle', !P.col);
+  $$('#collSwitch button').forEach((b) => b.addEventListener('click', () => (b.dataset.col === P.col && P.list.length ? togglePlay() : selectCol(b.dataset.col, false, true))));
   E.root.setAttribute('aria-label', 'Tono');
   E.prev.setAttribute('aria-label', t(L.prev)); E.next.setAttribute('aria-label', t(L.next));
   E.shuf.setAttribute('aria-label', t(L.shuffle)); E.bar.setAttribute('aria-label', t(L.position)); E.vol.setAttribute('aria-label', t(L.volume));
@@ -160,6 +161,7 @@ function selectCol(id, silent, autoplay) {
   a.pause(); a.removeAttribute('src'); a.load();
   P.col = id; P.list = colTracks(col).map((x) => ({ ...x })); P.idx = -1; P.played.clear();
   $$('#collSwitch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.col === id)));
+  $('#collSwitch').classList.remove('idle');
   renderAlbum(); renderQueue(); renderNow(); setPlaying(false); tick();
   P.els.emptyText.textContent = t(C.player.soon);
   if (autoplay && P.list.length) { playIndex(0); P.els.root.focus({ preventScroll: true }); }

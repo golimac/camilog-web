@@ -120,13 +120,13 @@
    "TODO-REVISAR": true
   },
   "collectionsLabel": {
-   "es": "Elige una colección",
-   "en": "Choose a collection",
+   "es": "Toca una colección para escuchar",
+   "en": "Tap a collection to listen",
    "TODO-REVISAR": true
   },
   "pick": {
-   "es": "Elige una colección para escuchar.",
-   "en": "Pick a collection to listen.",
+   "es": "Toca una colección y empieza a escuchar.",
+   "en": "Tap a collection and start listening.",
    "TODO-REVISAR": true
   },
   "soonShort": {
@@ -216,8 +216,8 @@
     "TODO-REVISAR": true
    },
    "idle": {
-    "es": "Elige una colección",
-    "en": "Choose a collection",
+    "es": "Toca una colección",
+    "en": "Tap a collection",
     "TODO-REVISAR": true
    },
    "idleSub": {
