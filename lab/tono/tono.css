@@ -220,6 +220,7 @@ img,svg{max-width:100%;display:block}
 @media (max-width:899px){
   .toc{display:none}
   .back{display:none}
+  #homeLink{display:inline}
   .tono{height:min(660px,calc(100svh - 88px));min-height:580px}
   .draw{min-width:700px}
 }
@@ -249,3 +250,5 @@ img,svg{max-width:100%;display:block}
 @media (max-width:959px){.hero{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 .hero-player{grid-template-columns:minmax(0,1fr)}
 .hero-player{justify-items:stretch}#tonoMount{min-width:0;width:100%}.hero .tono{margin:0 auto}
+
+.back{color:var(--soft)}#homeLink{margin-right:14px}.foot-home{color:var(--accent);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:12px}.foot-home:hover{text-decoration:underline}

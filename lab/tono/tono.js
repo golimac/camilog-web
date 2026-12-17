@@ -52,6 +52,8 @@ function renderAll() {
   $('meta[name="description"]').setAttribute('content', t(C.meta.desc));
   $('#skip').textContent = t(C.ui.skip);
   $('#backLink').textContent = '← ' + t(C.ui.back);
+  $('#homeLink').textContent = '← ' + t(C.ui.home);
+  $('#footHome').textContent = t(C.ui.homeFoot);
   $('#langSwitch').setAttribute('aria-label', t(C.ui.langLabel));
   $$('#langSwitch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   $('#toc').setAttribute('aria-label', t(C.ui.toc));

@@ -10,6 +10,16 @@
    "en": "Lab",
    "TODO-REVISAR": true
   },
+  "home": {
+   "es": "camilog",
+   "en": "camilog",
+   "TODO-REVISAR": true
+  },
+  "homeFoot": {
+   "es": "← Volver a mi página (camilog)",
+   "en": "← Back to my site (camilog)",
+   "TODO-REVISAR": true
+  },
   "langLabel": {
    "es": "Idioma",
    "en": "Language",
