@@ -838,6 +838,74 @@
       "en": "The Answer is Colombia!",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "heading",
+     "caption": {
+      "es": "Musicalización y sonorización",
+      "en": "Music and sound design",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/marca-pais-cancion.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Canción Marca País Colombia",
+      "en": "Colombia Country Brand song",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Canción Marca País Colombia",
+      "en": "Colombia Country Brand song",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/marca-pais-cancion-internacional.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Canción Marca País Colombia (versión internacional)",
+      "en": "Colombia Country Brand song (international version)",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Canción Marca País Colombia (versión internacional)",
+      "en": "Colombia Country Brand song (international version)",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/marca-pais-cancion-puerto-candelaria.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Canción Marca País Colombia (versión Puerto Candelaria)",
+      "en": "Colombia Country Brand song (Puerto Candelaria version)",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Canción Marca País Colombia (versión Puerto Candelaria)",
+      "en": "Colombia Country Brand song (Puerto Candelaria version)",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "audio",
+     "src": "audio/marca-pais-video-intro.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Video Marca País Colombia (introducción)",
+      "en": "Colombia Country Brand video (introduction)",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Video Marca País Colombia (introducción)",
+      "en": "Colombia Country Brand video (introduction)",
+      "TODO-REVISAR": true
+     }
     }
    ]
   },
