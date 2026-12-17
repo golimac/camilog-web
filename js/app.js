@@ -519,7 +519,7 @@ function renderCase(id) {
     if (m.type === 'video') el = `<video controls playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ''} ${m.alt ? `aria-label="${alt}"` : ''}><source src="${esc(m.src)}"></video>`;
     else if (m.type === 'embed') el = `<iframe src="${esc(m.src)}" title="${alt}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     else el = `<img src="${esc(m.src)}" ${m.small ? `srcset="${esc(m.small)} ${m.size === 'quarter' || m.size === 'fifth' ? 480 : 640}w, ${esc(m.src)} ${m.size === 'quarter' ? 1000 : m.size === 'fifth' ? 900 : 1600}w" sizes="${m.size === 'quarter' || m.size === 'fifth' ? '(min-width:900px) 18vw, 48vw' : '(min-width:900px) 45vw, 100vw'}"` : ''} alt="${alt}" ${m.w ? `width="${m.w}" height="${m.h}"` : ''} loading="lazy">`;
-    return `<figure class="media ${m.type}${m.size === 'half' ? ' half' : m.size === 'quarter' ? ' quarter' : m.size === 'fifth' ? ' fifth' : m.size === 'third' ? ' third' : m.size === 'q4' ? ' q4' : ''}">${el}${cap}</figure>`;
+    return `<figure class="media ${m.type}${m.size === 'half' ? ' half' : m.size === 'quarter' ? ' quarter' : m.size === 'fifth' ? ' fifth' : m.size === 'third' ? ' third' : m.size === 'q4' ? ' q4' : ''}">${el}${cap}${m.spotify ? `<iframe class="sp-embed" src="https://open.spotify.com/embed/album/${esc(m.spotify)}?utm_source=generator&theme=0" title="Spotify: ${alt}" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>` : ''}</figure>`;
   };
   const gallery = media.length ? `<div class="case-gallery">${media.map(fig).join('')}</div>` : '';
   $('#caseInner').innerHTML = `
