@@ -1308,19 +1308,6 @@
    "media": [
     {
      "type": "image",
-     "src": "img/casos/cyclelogic-web.jpg",
-     "small": "img/casos/cyclelogic-web-640.jpg",
-     "w": 708,
-     "h": 477,
-     "size": "half",
-     "alt": {
-      "es": "Sitio web de CycleLogic: servicios de mobile marketing, entretenimiento móvil, aplicativos y portales móviles",
-      "en": "CycleLogic website: mobile marketing, mobile entertainment, applications and mobile portals",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
      "src": "img/casos/cyclelogic-acceso.jpg",
      "small": "img/casos/cyclelogic-acceso-640.jpg",
      "w": 695,
@@ -1329,19 +1316,6 @@
      "alt": {
       "es": "Pieza «Su puerta de acceso al mundo móvil en Latinoamérica» con Movile Marketing, Contenido y Conectividad",
       "en": "Piece «Your gateway to the mobile world in Latin America» with Mobile Marketing, Content and Connectivity",
-      "TODO-REVISAR": true
-     }
-    },
-    {
-     "type": "image",
-     "src": "img/casos/cyclelogic-portada-clara.jpg",
-     "small": "img/casos/cyclelogic-portada-clara-640.jpg",
-     "w": 956,
-     "h": 641,
-     "size": "half",
-     "alt": {
-      "es": "Pantalla de presentación de CycleLogic sobre fondo claro con celulares y el lema «más para tu móvil»",
-      "en": "CycleLogic presentation screen on a light background with phones and the tagline «más para tu móvil»",
       "TODO-REVISAR": true
      }
     },
@@ -1360,25 +1334,27 @@
     },
     {
      "type": "image",
-     "src": "img/casos/cyclelogic-vertical-1.jpg",
-     "w": 366,
-     "h": 458,
-     "size": "fifth",
+     "src": "img/casos/cyclelogic-portada-clara.jpg",
+     "small": "img/casos/cyclelogic-portada-clara-640.jpg",
+     "w": 956,
+     "h": 641,
+     "size": "half",
      "alt": {
-      "es": "Pieza vertical de CycleLogic con celular deslizable y una joven mostrando su teléfono",
-      "en": "Vertical CycleLogic piece with a slider phone and a young woman showing her phone",
+      "es": "Pantalla de presentación de CycleLogic sobre fondo claro con celulares y el lema «más para tu móvil»",
+      "en": "CycleLogic presentation screen on a light background with phones and the tagline «más para tu móvil»",
       "TODO-REVISAR": true
      }
     },
     {
      "type": "image",
-     "src": "img/casos/cyclelogic-vertical-2.jpg",
-     "w": 338,
-     "h": 422,
-     "size": "fifth",
+     "src": "img/casos/cyclelogic-web.jpg",
+     "small": "img/casos/cyclelogic-web-640.jpg",
+     "w": 708,
+     "h": 477,
+     "size": "half",
      "alt": {
-      "es": "Pieza vertical de CycleLogic con círculo rojo y un joven con celular",
-      "en": "Vertical CycleLogic piece with a red circle and a young man with a phone",
+      "es": "Sitio web de CycleLogic: servicios de mobile marketing, entretenimiento móvil, aplicativos y portales móviles",
+      "en": "CycleLogic website: mobile marketing, mobile entertainment, applications and mobile portals",
       "TODO-REVISAR": true
      }
     }
