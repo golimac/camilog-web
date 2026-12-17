@@ -1718,6 +1718,58 @@
       "TODO-REVISAR": true
      },
      "spotify": "3nzpnjMlOpcie56WRWA5H7"
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-arte-logo.jpg",
+     "small": "img/casos/ciudad-pasarela-arte-logo-640.jpg",
+     "w": 1000,
+     "h": 971,
+     "size": "q4",
+     "alt": {
+      "es": "Logotipo de Ciudad Pasarela: botella alada en rojo junto al nombre",
+      "en": "Ciudad Pasarela logo: a winged red bottle next to the band name",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-arte-paracaidas.jpg",
+     "small": "img/casos/ciudad-pasarela-arte-paracaidas-640.jpg",
+     "w": 1000,
+     "h": 971,
+     "size": "q4",
+     "alt": {
+      "es": "Arte de la letra «A Parachute, Man» sobre un túnel con un paracaidista",
+      "en": "Lyrics artwork for “A Parachute, Man” over a tunnel with a parachutist",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-arte-tren-circo.jpg",
+     "small": "img/casos/ciudad-pasarela-arte-tren-circo-640.jpg",
+     "w": 1000,
+     "h": 971,
+     "size": "q4",
+     "alt": {
+      "es": "Carátula de «Tren del Circo»: aro de fuego rojo sobre fondo negro",
+      "en": "“Tren del Circo” cover: red ring of fire on a black background",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-arte-criatura.jpg",
+     "small": "img/casos/ciudad-pasarela-arte-criatura-640.jpg",
+     "w": 1000,
+     "h": 971,
+     "size": "q4",
+     "alt": {
+      "es": "Ilustración del disco: criatura alada con corona entre dos postes sobre un círculo rojo",
+      "en": "Album illustration: a winged crowned creature between two posts over a red circle",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "yearsLabel": {
