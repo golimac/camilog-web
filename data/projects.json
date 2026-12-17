@@ -1690,7 +1690,34 @@
      "href": "https://www.instagram.com/ciudad_pasarela/"
     }
    ],
-   "media": [],
+   "media": [
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-disco-2008.jpg",
+     "small": "img/casos/ciudad-pasarela-disco-2008-640.jpg",
+     "w": 1344,
+     "h": 756,
+     "size": "half",
+     "alt": {
+      "es": "Maqueta del primer disco de Ciudad Pasarela (2008): funda blanca y estuche negro sobre un escritorio de madera",
+      "en": "Mockup of Ciudad Pasarela's first album (2008): white sleeve and black case on a wooden desk",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/ciudad-pasarela-disco-2013.jpg",
+     "small": "img/casos/ciudad-pasarela-disco-2013-640.jpg",
+     "w": 1344,
+     "h": 756,
+     "size": "half",
+     "alt": {
+      "es": "Maqueta del disco «Tren del Circo» (2013) de Ciudad Pasarela en un estudio",
+      "en": "Mockup of Ciudad Pasarela's album “Tren del Circo” (2013) in a studio",
+      "TODO-REVISAR": true
+     }
+    }
+   ],
    "yearsLabel": {
     "es": "Desde 2006",
     "en": "Since 2006",
