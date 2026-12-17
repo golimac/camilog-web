@@ -39,8 +39,8 @@
     "en": "Minimalist music player for Windows, with its conceptual technical sheet and download.",
     "TODO-REVISAR": true
    },
-   "image": "img/lab/tono.jpg",
-   "imageSmall": "img/lab/tono-700.jpg",
+   "image": "img/lab/tono-v2.jpg",
+   "imageSmall": "img/lab/tono-v2-700.jpg",
    "url": "lab/tono/",
    "cta": {
     "es": "Abrir Tono",
