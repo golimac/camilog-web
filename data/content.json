@@ -396,19 +396,20 @@
    },
    {
     "period": {
-     "es": "Ene 2001 – 2004",
-     "en": "Jan 2001 – 2004",
+     "es": "Ene 2001 – ago 2004",
+     "en": "Jan 2001 – Aug 2004",
      "TODO-REVISAR": true
     },
     "org": {
-     "es": "StarMedia",
-     "en": "StarMedia"
+     "es": "StarMedia Networks",
+     "en": "StarMedia Networks"
     },
     "text": {
-     "es": "Desarrollador, Project Manager y Director de QA.",
-     "en": "Developer, Project Manager and QA Director.",
+     "es": "Desarrollador web, Project Manager y Director de QA.",
+     "en": "Web Developer, Project Manager and QA Director.",
      "TODO-REVISAR": true
-    }
+    },
+    "case": "starmedia"
    },
    {
     "period": {

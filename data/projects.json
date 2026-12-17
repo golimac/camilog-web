@@ -1389,6 +1389,100 @@
     "TODO-REVISAR": true
    },
    "thumb": "img/tiles/cyclelogic.jpg"
+  },
+  {
+   "id": "starmedia",
+   "hidden": true,
+   "name": {
+    "es": "StarMedia Networks",
+    "en": "StarMedia Networks"
+   },
+   "years": "2001 – 2004",
+   "role": {
+    "es": "Desarrollador web y Project Manager",
+    "en": "Web Developer and Project Manager",
+    "TODO-REVISAR": true
+   },
+   "tagline": {
+    "es": "Compañía pionera de medios digitales e internet en América Latina, dedicada al desarrollo de portales, contenidos y comunidades en línea para audiencias de habla hispana y portuguesa.",
+    "en": "Pioneering digital media and internet company in Latin America, dedicated to developing portals, content and online communities for Spanish- and Portuguese-speaking audiences.",
+    "TODO-REVISAR": true
+   },
+   "fields": [
+    {
+     "key": "rol",
+     "text": {
+      "es": "**Desarrollador web y Project Manager**, de enero de 2001 a agosto de 2004. Entré como desarrollador web y pocos meses después pasé a Project Manager del proyecto PideMás de Pepsi. En agosto de 2004 la transición a CycleLogic Mobile Solutions fue inmediata.",
+      "en": "**Web Developer and Project Manager**, January 2001 – August 2004. I joined as a web developer and a few months later became Project Manager of the PideMás project for Pepsi. In August 2004 the move to CycleLogic Mobile Solutions was immediate.",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "key": "work",
+     "work": [
+      {
+       "area": {
+        "es": "PideMás de Pepsi (EuQueroMais en Brasil)",
+        "en": "PideMás for Pepsi (EuQueroMais in Brazil)",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Portales para jóvenes con música, deportes extremos y cultura urbana, uno por país en Argentina, Venezuela, Puerto Rico y Brasil. Hice desarrollo web de los portales y sus campañas y, como Project Manager, coordiné eventos y contenidos con equipos de varios países. Los portales tenían música y lanzamientos, promociones con códigos de tapas y latas, minijuegos en Flash, descargas para PC, chat, foros y contenido local de festivales patrocinados. Aprendí portugués para trabajar con el equipo de Brasil.",
+        "en": "Youth portals with music, extreme sports and urban culture, one per country in Argentina, Venezuela, Puerto Rico and Brazil. I did the web development of the portals and their campaigns and, as Project Manager, coordinated events and content with teams from several countries. The portals featured music and releases, promotions with bottle-cap and can codes, Flash mini-games, PC downloads, chat, forums and local content from sponsored festivals. I learned Portuguese to work with the Brazil team.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Internet Móvil de BellSouth",
+        "en": "BellSouth Mobile Internet",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "En 2003 y 2004, con el área CycleLogic de StarMedia, trabajé en el desarrollo de la primera plataforma de contenidos móviles, que operó en casi todos los países suramericanos de BellSouth (Argentina, Chile, Colombia, Ecuador, Perú, Uruguay y Venezuela).",
+        "en": "In 2003 and 2004, with StarMedia's CycleLogic area, I worked on developing the first mobile content platform, which ran in almost all of BellSouth's South American countries (Argentina, Chile, Colombia, Ecuador, Peru, Uruguay and Venezuela).",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Quality Assurance Cono Sur",
+        "en": "Quality Assurance Southern Cone",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Como director de QA, mi equipo revisaba distintos productos de la empresa, entre ellos la plataforma de BellSouth, para Argentina, Chile, Uruguay, Ecuador, Perú y Bolivia.",
+        "en": "As QA director, my team reviewed different company products, including the BellSouth platform, for Argentina, Chile, Uruguay, Ecuador, Peru and Bolivia.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "YoInvito",
+        "en": "YoInvito",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Desarrollo web en PHP, ASP y HTML para el portal de la guía de ciudad de Bogotá y Cali.",
+        "en": "Web development in PHP, ASP and HTML for the Bogotá and Cali city guide portal.",
+        "TODO-REVISAR": true
+       }
+      }
+     ]
+    },
+    {
+     "key": "clients",
+     "names": [
+      "Pepsi",
+      {
+       "es": "BellSouth (después Movistar)",
+       "en": "BellSouth (later Movistar)"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "media": []
   }
  ]
 }

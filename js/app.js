@@ -45,6 +45,7 @@ async function init() {
     loadJSON('data/config.json'), loadJSON('data/content.json'), loadJSON('data/projects.json'),
     loadJSON('data/lab.json'), loadJSON('data/music.json')
   ]);
+  PR.all = PR.cases; PR.cases = PR.all.filter((c) => !c.hidden); /* casos con hidden:true solo se abren desde Trayectoria */
   const saved = localStorage.getItem('lang');
   lang = saved === 'en' || saved === 'es' ? saved : navigator.language?.toLowerCase().startsWith('en') ? 'en' : CFG.site.defaultLang || 'es';
 
@@ -469,14 +470,14 @@ function bindTracks(root) {
   });
 }
 function renderCase(id) {
-  const i = PR.cases.findIndex((c) => c.id === id); if (i < 0) return;
-  const c = PR.cases[i]; const L = (k) => T('projects.labels.' + k);
+  const c = PR.all.find((x) => x.id === id); if (!c) return;
+  const i = PR.cases.indexOf(c); const L = (k) => T('projects.labels.' + k);
   const prev = PR.cases[(i - 1 + PR.cases.length) % PR.cases.length], next = PR.cases[(i + 1) % PR.cases.length];
   const fields = c.fields.map((f) => {
     let body = '';
     if (f.text) body = `<p>${esc(pick(f.text)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`;
     if (f.groups) body = f.groups.map((g) => `<p class="names-group"><span class="names-label">${esc(pick(g.label))}</span></p><p class="names">${g.names.map((n) => `<span>${esc(n)}</span>`).join('')}</p>`).join('');
-    if (f.names) body = `<p class="names">${f.names.map((n) => `<span>${esc(n)}</span>`).join('')}</p>`;
+    if (f.names) body = `<p class="names">${f.names.map((n) => `<span>${esc(typeof n === 'object' ? pick(n) : n)}</span>`).join('')}</p>`;
     if (f.work) body = `<ul>${f.work.map((x, k) => `<li data-n="${pad2(k + 1)}"><span><strong>${esc(pick(x.area))}.</strong> ${esc(pick(x.text)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</span></li>`).join('')}</ul>`;
     if (f.list) body = `<ul>${f.list.map((x, k) => `<li data-n="${pad2(k + 1)}">${esc(pick(x))}</li>`).join('')}</ul>`;
     return `<div class="field"><span class="mono">${esc(L(f.key))}</span><div>${body}</div></div>`;
@@ -510,16 +511,16 @@ function renderCase(id) {
   $('#caseInner').innerHTML = `
     <div class="case-top">
       <button class="case-close" type="button" id="caseClose">← ${esc(T('projects.title'))}</button>
-      <span class="case-meta mono"><span>${pad2(i + 1)} /${pad2(PR.cases.length)}</span><span>${esc(c.years)}</span></span>
+      <span class="case-meta mono">${c.hidden ? '' : `<span>${pad2(i + 1)} /${pad2(PR.cases.length)}</span>`}<span>${esc(c.years)}</span></span>
     </div>
     <div class="case-head"><h2 class="case-name" id="caseTitle">${nameHTML(c)}</h2>${c.tagline ? `<p class="case-tagline">${esc(pick(c.tagline))}</p>` : ''}${c.tagline ? '' : `<p class="case-role">${esc(pick(c.role))}</p>`}</div>
     <div class="case-fields">${fields}${links}</div>
     ${gallery}
     ${tracks}
-    <div class="case-pager">
+    ${c.hidden ? '' : `<div class="case-pager">
       <button type="button" data-go="${prev.id}"><span class="mono">← ${esc(T('ui.prev'))}</span><span>${esc(fullName(prev))}</span></button>
       <button type="button" class="next" data-go="${next.id}"><span class="mono">${esc(T('ui.next'))} →</span><span>${esc(fullName(next))}</span></button>
-    </div>`;
+    </div>`}`;
   bindTracks($('#caseInner'));
   $$('.yt-btn', $('#caseInner')).forEach((b) => b.addEventListener('click', () => {
     const f = document.createElement('iframe');
@@ -538,7 +539,7 @@ function renderCase(id) {
 }
 
 function openCase(id, push = true, trigger) {
-  if (!PR.cases.some((c) => c.id === id)) return;
+  if (!PR.all.some((c) => c.id === id)) return;
   lastFocus = trigger || document.activeElement;
   currentCase = id; renderCase(id);
   const ov = overlay(); ov.hidden = false; ov.inert = false;
@@ -561,7 +562,7 @@ function closeCase() {
 }
 function routeFromHash() {
   const m = location.hash.match(/^#proyectos\/([\w-]+)$/);
-  if (m && PR.cases.some((c) => c.id === m[1])) { history.replaceState(null, '', '#proyectos'); openCase(m[1], true); }
+  if (m && PR.all.some((c) => c.id === m[1])) { history.replaceState(null, '', '#proyectos'); openCase(m[1], true); }
 }
 
 /* gesto de cerrar deslizando la hoja (móvil) */
