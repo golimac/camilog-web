@@ -576,6 +576,16 @@
    "es": "Abrir la página de Tono",
    "en": "Open the Tono page",
    "TODO-REVISAR": true
+  },
+  "prodTitle": {
+   "es": "Producción musical para video y multimedia",
+   "en": "Music production for video and multimedia",
+   "TODO-REVISAR": true
+  },
+  "prodCta": {
+   "es": "Abrir Tono",
+   "en": "Open Tono",
+   "TODO-REVISAR": true
   }
  },
  "contact": {

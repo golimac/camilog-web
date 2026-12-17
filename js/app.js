@@ -240,29 +240,28 @@ const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${pad2(Math.floor(s % 6
 
 /* bloque destacado de Música: caso con featuredIn:'music', se abre en la vista ampliada */
 function musicFeature() {
-  const c = PR.all.find((x) => x.featuredIn === 'music'); if (!c) return '';
-  return `<div class="proj-list music-feature">
-    <a class="proj-row reveal" href="#proyectos/${c.id}" data-case="${c.id}">
+  const c = PR.all.find((x) => x.featuredIn === 'music');
+  const band = c ? `<a class="proj-row reveal" href="#proyectos/${c.id}" data-case="${c.id}">
       <span class="mono"></span>
       <span class="proj-name">${esc(pick(c.name))}</span>
       <span class="proj-role">${esc(pick(c.role))}</span>
       <span class="proj-year">${esc(pick(c.yearsLabel))}</span>
-    </a></div>`;
+    </a>` : '';
+  const prod = `<a class="proj-row reveal" href="lab/tono/">
+      <span class="mono"></span>
+      <span class="proj-name">${esc(T('music.prodTitle'))}</span>
+      <span class="proj-year">${esc(T('music.prodCta'))} ${ICON.se}</span>
+    </a>`;
+  return `<div class="proj-list music-feature">${band}${prod}</div>`;
 }
 
 function renderMusic() {
-  const cols = activeCols();
-  if (cols.length && !player.col) player.col = cols[0].id;
   const dl = MU.download;
   $('#musica').innerHTML = head('musica', 'music-title', 'music') + `
     <p class="lead music-intro reveal">${esc(T('music.intro'))}</p>
     ${musicFeature()}
-    ${cols.length ? '<div class="player reveal" id="playerInline"></div>' :
-      `<div class="music-soon reveal"><span class="mono">${esc(T('music.tonoLabel'))}</span><span>${esc(T('music.soon'))}</span></div>`}
-    <a class="music-tono reveal" href="lab/tono/"><span class="mono">Tono</span><span class="mt-text">${esc(T('music.tonoLink'))}</span><span class="arrow-link">${esc(T('music.tonoLinkCta'))} ${ICON.se}</span></a>
     ${dl ? `<div class="p-dl reveal"><a class="btn" href="${esc(dl.href)}" download>${esc(T('music.download'))} ${ICON.se}</a><small>${esc(T('music.downloadNote'))}</small></div>` : ''}`;
   player.roots = [];
-  if (cols.length) mountPlayer($('#playerInline'));
 }
 
 function mountPlayer(el) {
