@@ -69,16 +69,16 @@
       },
       "tracks": [
         {
+          "title": "Restaurante Clandestino",
+          "artist": "OQ2",
+          "src": "audio/oq2-restaurante-clandestino.mp3",
+          "cover": "audio/tono/oq2-restaurante-clandestino.jpg"
+        },
+        {
           "title": "Three Graves and a Cross (RDR Rendition)",
           "artist": "camilog",
           "src": "audio/tono/three-graves-and-a-cross-rdr-rendition.mp3",
           "cover": "audio/tono/three-graves-and-a-cross-rdr-rendition.jpg"
-        },
-        {
-          "title": "Restaurante Clandestino",
-          "artist": "camilog",
-          "src": "audio/oq2-restaurante-clandestino.mp3",
-          "cover": "audio/tono/oq2-restaurante-clandestino.jpg"
         }
       ],
       "short": {
