@@ -823,6 +823,21 @@
       "en": "OQ2 Reel Remix",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-restaurante-clandestino.mp3",
+     "size": "half",
+     "alt": {
+      "es": "Restaurante Clandestino",
+      "en": "Restaurante Clandestino",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "Restaurante Clandestino",
+      "en": "Restaurante Clandestino",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
