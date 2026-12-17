@@ -7,7 +7,49 @@
         "es": "Producción para video y multimedia",
         "en": "Production for video and multimedia"
       },
-      "tracks": [],
+      "tracks": [
+        {
+          "title": "Equilibrio Elemental Música",
+          "artist": "camilog",
+          "src": "audio/eq-musica.mp3"
+        },
+        {
+          "title": "Comercial WeSura",
+          "artist": "camilog",
+          "src": "audio/oq2-comercial-wesura.mp3"
+        },
+        {
+          "title": "OQ2 Reel",
+          "artist": "camilog",
+          "src": "audio/oq2-reel.mp3"
+        },
+        {
+          "title": "Navidad El Tesoro Parque Comercial",
+          "artist": "camilog",
+          "src": "audio/oq2-navidad-tesoro.mp3"
+        },
+        {
+          "title": "BGM Juego Pong Interactivo",
+          "artist": "camilog",
+          "src": "audio/oq2-bgm-pong.mp3"
+        },
+        {
+          "title": "OQ2 Reel Remix",
+          "artist": "camilog",
+          "src": "audio/oq2-reel-remix.mp3"
+        },
+        {
+          "title": "Video Marca País Colombia (introducción)",
+          "artist": "camilog",
+          "src": "audio/marca-pais-video-intro.mp3"
+        },
+        {
+          "title": "Canción Marca País Colombia",
+          "artist": "camilog",
+          "src": "audio/marca-pais-cancion.mp3",
+          "cover": "audio/tono/marca-pais-cancion.jpg"
+        }
+      ],
       "short": {
         "es": "Producción",
         "en": "Production",
@@ -31,6 +73,12 @@
           "artist": "camilog",
           "src": "audio/tono/three-graves-and-a-cross-rdr-rendition.mp3",
           "cover": "audio/tono/three-graves-and-a-cross-rdr-rendition.jpg"
+        },
+        {
+          "title": "Restaurante Clandestino",
+          "artist": "camilog",
+          "src": "audio/oq2-restaurante-clandestino.mp3",
+          "cover": "audio/tono/oq2-restaurante-clandestino.jpg"
         }
       ],
       "short": {
