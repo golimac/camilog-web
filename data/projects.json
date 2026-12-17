@@ -1556,6 +1556,54 @@
       "en": "StarMedia front page in July 2001 with search, news and services",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-mas-argentina.jpg",
+     "w": 774,
+     "h": 1031,
+     "size": "q4",
+     "alt": {
+      "es": "Portal «+» (Pepsi) de StarMedia para Argentina",
+      "en": "StarMedia «+» (Pepsi) portal for Argentina",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-mas-brasil.jpg",
+     "w": 776,
+     "h": 1021,
+     "size": "q4",
+     "alt": {
+      "es": "Portal «+» (EuQueroMais) de StarMedia para Brasil",
+      "en": "StarMedia «+» (EuQueroMais) portal for Brazil",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-mas-puertorico.jpg",
+     "w": 776,
+     "h": 814,
+     "size": "q4",
+     "alt": {
+      "es": "Portal «+» (Pepsi) de StarMedia para Puerto Rico",
+      "en": "StarMedia «+» (Pepsi) portal for Puerto Rico",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-mas-venezuela.jpg",
+     "w": 776,
+     "h": 1004,
+     "size": "q4",
+     "alt": {
+      "es": "Portal «+» (Pepsi) de StarMedia para Venezuela",
+      "en": "StarMedia «+» (Pepsi) portal for Venezuela",
+      "TODO-REVISAR": true
+     }
     }
    ]
   }
