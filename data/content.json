@@ -81,6 +81,11 @@
    "es": "Desliza hacia abajo para cerrar",
    "en": "Swipe down to close",
    "TODO-REVISAR": true
+  },
+  "top": {
+   "es": "Volver arriba",
+   "en": "Back to top",
+   "TODO-REVISAR": true
   }
  },
  "nav": {

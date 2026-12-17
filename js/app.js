@@ -78,6 +78,7 @@ function renderAll() {
   $$('#langSwitch button, #menuFoot [data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   $('#tabbar').setAttribute('aria-label', T('ui.mobileNav'));
   $('#menuClose').setAttribute('aria-label', T('ui.close'));
+  $('#toTop').setAttribute('aria-label', T('ui.top')); $('#toTop').title = T('ui.top');
   $('#menuScreen').setAttribute('aria-label', T('ui.menu'));
 
   renderHeader();
@@ -461,7 +462,7 @@ let currentCase = null, lastFocus = null;
 const overlay = () => $('#caseOverlay');
 
 function setInert(on, except) {
-  ['main', '.site-header', '#footer', '#tabbar', '#miniPlayer'].forEach((sel) => {
+  ['main', '.site-header', '#footer', '#tabbar', '#miniPlayer', '#toTop'].forEach((sel) => {
     const el = $(sel); if (el) el.inert = on;
   });
   if (!on) ['#menuScreen', '#caseOverlay', '#playerSheet'].forEach((s) => { const e = $(s); if (e) e.inert = false; });
@@ -621,7 +622,20 @@ function bindGlobal() {
     if (e.state?.case) { if (currentCase !== e.state.case || overlay().hidden) openCase(e.state.case, false); }
     else if (!overlay().hidden) doCloseCase();
   });
-  window.addEventListener('scroll', () => $('.site-header').classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const toTop = $('#toTop');
+  const onScroll = () => {
+    $('.site-header').classList.toggle('scrolled', scrollY > 8);
+    const show = scrollY > Math.max(600, innerHeight * 0.8);
+    if (show) toTop.hidden = false;
+    toTop.classList.toggle('on', show);
+    if (!show) toTop.setAttribute('tabindex', '-1'); else toTop.removeAttribute('tabindex');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', () => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
   window.addEventListener('resize', () => { if (!$('#menuScreen').hidden) layoutArc(); });
   $('#menuClose').addEventListener('click', () => closeMenu());
   bindSheetDrag();
