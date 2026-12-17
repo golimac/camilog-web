@@ -84,6 +84,7 @@ const LB = () => C.player.labels;
 const fmt = (s) => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 const extOf = (p) => ((String(p).match(/\.([a-z0-9]+)(?:\?.*)?$/i) || [])[1] || '').toUpperCase();
 const srcUrl = (s) => (/^(https?:)?\/\//.test(s) || s.startsWith('/') ? s : '/' + s);
+const loc = (v) => (v && typeof v === 'object' ? t(v) : v || '');
 const colTracks = (c) => (c.tracks || []).filter((x) => x && x.src);
 
 function ensurePlayer() {
@@ -196,7 +197,7 @@ function renderNow() {
   renderCover();
   if (!tr) { E.tech.textContent = ' '; E.artist.textContent = t(LB().idle); E.title.textContent = t(LB().idleSub); return; }
   E.tech.textContent = extOf(tr.src) || ' ';
-  E.artist.textContent = tr.artist || '';
+  E.artist.textContent = loc(tr.artist);
   E.title.textContent = tr.title || '';
   E.title.title = tr.title || '';
 }
@@ -225,7 +226,7 @@ function playIndex(i) {
   $$('.tn-row', P.els.queue).forEach((r) => { r.classList.toggle('cur', +r.dataset.i === i); if (+r.dataset.i === i) r.classList.remove('bad'); });
   renderNow(); tick();
   if ('mediaSession' in navigator) {
-    try { navigator.mediaSession.metadata = new MediaMetadata({ title: tr.title || '', artist: tr.artist || 'camilog', artwork: tr.cover ? [{ src: srcUrl(tr.cover), sizes: '600x600', type: 'image/jpeg' }] : [], album: t((MU.collections.find((c) => c.id === P.col) || {}).label) || 'Tono' }); } catch { /* sin soporte */ }
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: tr.title || '', artist: loc(tr.artist) || 'camilog', artwork: tr.cover ? [{ src: srcUrl(tr.cover), sizes: '600x600', type: 'image/jpeg' }] : [], album: t((MU.collections.find((c) => c.id === P.col) || {}).label) || 'Tono' }); } catch { /* sin soporte */ }
   }
 }
 function togglePlay() {

@@ -40,12 +40,20 @@
         },
         {
           "title": "Video Marca País Colombia (Intro)",
-          "artist": "Marca País Colombia",
+          "artist": {
+            "es": "Marca País Colombia",
+            "en": "Colombia Country Brand Office",
+            "TODO-REVISAR": true
+          },
           "src": "audio/marca-pais-video-intro.mp3"
         },
         {
           "title": "Canción Marca País Colombia",
-          "artist": "Marca País Colombia",
+          "artist": {
+            "es": "Marca País Colombia",
+            "en": "Colombia Country Brand Office",
+            "TODO-REVISAR": true
+          },
           "src": "audio/marca-pais-cancion.mp3",
           "cover": "audio/tono/marca-pais-cancion.jpg"
         }

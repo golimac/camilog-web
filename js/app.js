@@ -186,7 +186,7 @@ function renderLab() {
   const external = (u) => /^https?:/.test(u);
   const pieces = LAB.pieces.map((p) => `
     <a class="lab-piece reveal" href="${esc(p.url || '#')}" ${external(p.url || '') ? 'target="_blank" rel="noopener"' : ''}>
-      ${p.image ? `<span class="lab-img"><img src="${esc(p.image)}" ${p.imageSmall ? `srcset="${esc(p.imageSmall)} 700w, ${esc(p.image)} 1400w" sizes="(min-width:900px) 60vw, 100vw"` : ''} alt="${esc(pick(p.alt) || '')}" loading="lazy"></span>` : ''}
+      ${p.image ? `<span class="lab-img"><img src="${esc(lang === 'en' && p.imageEn ? p.imageEn : p.image)}" ${p.imageSmall ? `srcset="${esc(lang === 'en' && p.imageSmallEn ? p.imageSmallEn : p.imageSmall)} 700w, ${esc(lang === 'en' && p.imageEn ? p.imageEn : p.image)} 1400w" sizes="(min-width:900px) 60vw, 100vw"` : ''} alt="${esc(pick(p.alt) || '')}" loading="lazy"></span>` : ''}
       <span class="lab-body">
         <span class="mono">${pad2(LAB.pieces.indexOf(p) + 1)}</span>
         <h3>${esc(pick(p.title))}</h3>
