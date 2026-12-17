@@ -829,7 +829,8 @@
     "es": "Agencia de experiencias multimedia en Medellín: módulos interactivos, pantallas táctiles, multipantalla, realidad virtual y aumentada, y sensores.",
     "en": "Multimedia experiences agency in Medellín: interactive modules, touch screens, multi-screen, virtual and augmented reality, and sensors.",
     "TODO-REVISAR": true
-   }
+   },
+   "thumb": "img/tiles/oq2.jpg"
   },
   {
    "id": "marca-pais",
