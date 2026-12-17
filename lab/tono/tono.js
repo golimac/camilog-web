@@ -70,6 +70,7 @@ function renderHero() {
     <p class="eyebrow">${esc(t(h.eyebrow))}</p>
     <h1 id="hero-title">${esc(h.title)}</h1>
     <p class="lead">${esc(t(h.lead))}</p>
+    <p class="listen">${esc(t(h.listen))}</p>
     <ul class="chips">${h.chips.map((c) => `<li>${esc(t(c))}</li>`).join('')}</ul>
     <div class="cta-row"><a class="btn" href="#descarga">${ICON.down}<span>${esc(t(h.ctaDownload))}</span></a><a class="btn ghost" href="#ficha"><span>${esc(t(h.ctaSheet))}</span></a></div>`;
   $('#playerNote').textContent = t(C.player.intro);

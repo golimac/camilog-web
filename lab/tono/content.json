@@ -28,6 +28,11 @@
    "TODO-REVISAR": true
   },
   "title": "Tono",
+  "listen": {
+   "es": "Aquí suena mi música: las bandas en las que toco, producciones para marcas y piezas creadas con IA. Elige una colección y pulsa reproducir.",
+   "en": "Here plays my music: the bands I play in, productions for brands and pieces made with AI. Pick a collection and press play.",
+   "TODO-REVISAR": true
+  },
   "lead": {
    "es": "Reproductor de música minimalista para Windows. Toca tus archivos locales, sin cuentas y sin conexión a internet.",
    "en": "Minimalist music player for Windows. It plays your local files, with no accounts and no internet connection.",
@@ -100,8 +105,8 @@
    "TODO-REVISAR": true
   },
   "intro": {
-   "es": "Esta es la versión web de Tono. Elige una colección y escucha. Con el foco en el reproductor funcionan los atajos: Espacio, ← →, ↑ ↓, M, S y L.",
-   "en": "This is the web version of Tono. Pick a collection and listen. With focus on the player the shortcuts work: Space, ← →, ↑ ↓, M, S and L.",
+   "es": "Música creada por mí, o en la que participo, sonando en la versión web de Tono. Con el foco en el reproductor funcionan los atajos: Espacio, ← →, ↑ ↓, M, S y L.",
+   "en": "Music I created, or took part in, playing in the web version of Tono. With focus on the player the shortcuts work: Space, ← →, ↑ ↓, M, S and L.",
    "TODO-REVISAR": true
   },
   "collectionsLabel": {
