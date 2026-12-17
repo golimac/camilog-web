@@ -390,3 +390,7 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 
 .field .names-group{margin:14px 0 4px;font-family:var(--mono,'JetBrains Mono',monospace);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .field .names-group:first-child{margin-top:0}
+
+.media.q4{grid-column:span 15}
+.media.q4 img{object-fit:cover}
+@media (max-width:899px){.media.q4{grid-column:span 1}}
