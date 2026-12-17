@@ -475,6 +475,7 @@ function renderCase(id) {
   const fields = c.fields.map((f) => {
     let body = '';
     if (f.text) body = `<p>${esc(pick(f.text))}</p>`;
+    if (f.groups) body = f.groups.map((g) => `<p class="names-group"><span class="names-label">${esc(pick(g.label))}</span></p><p class="names">${g.names.map((n) => `<span>${esc(n)}</span>`).join('')}</p>`).join('');
     if (f.names) body = `<p class="names">${f.names.map((n) => `<span>${esc(n)}</span>`).join('')}</p>`;
     if (f.work) body = `<ul>${f.work.map((x, k) => `<li data-n="${pad2(k + 1)}"><span><strong>${esc(pick(x.area))}.</strong> ${esc(pick(x.text)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</span></li>`).join('')}</ul>`;
     if (f.list) body = `<ul>${f.list.map((x, k) => `<li data-n="${pad2(k + 1)}">${esc(pick(x))}</li>`).join('')}</ul>`;

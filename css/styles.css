@@ -388,3 +388,6 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 .media.yt iframe{width:100%;aspect-ratio:16/9;border:0;background:var(--ink)}
 
 .media.yt .yt-play{width:52px;height:52px;margin:-26px 0 0 -26px;font-size:15px}
+
+.field .names-group{margin:14px 0 4px;font-family:var(--mono,'JetBrains Mono',monospace);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.field .names-group:first-child{margin-top:0}

@@ -1147,25 +1147,89 @@
    "years": "2004 – 2011",
    "role": {
     "es": "Business Manager de Producción y Diseño",
-    "en": "Production and Design Business Manager",
+    "en": "Production & Design Business Manager",
     "TODO-REVISAR": true
    },
    "fields": [
     {
-     "key": "role",
+     "key": "rol",
      "text": {
-      "es": "Business Manager de Producción y Diseño (2004 – 2011).",
-      "en": "Production and Design Business Manager (2004 – 2011).",
+      "es": "Business Manager de Producción y Diseño, de agosto de 2004 a abril de 2011. Pasé por account manager de producto, coordinador de plataforma y diseño, y coordinador de música móvil.",
+      "en": "Production & Design Business Manager, August 2004 – April 2011. I also served as product account manager, platform and design coordinator, and mobile music coordinator.",
       "TODO-REVISAR": true
      }
     },
     {
-     "key": "built",
-     "text": {
-      "es": "Equipo de unas 10 personas que producía contenido para portales móviles de operadores en 12 o 13 países de Latinoamérica y para fabricantes, más el diseño de piezas y minisitios móviles.",
-      "en": "A team of about 10 people producing content for mobile portals of carriers in 12 or 13 Latin American countries and for manufacturers, plus the design of mobile pieces and mini-sites.",
-      "TODO-REVISAR": true
-     }
+     "key": "work",
+     "work": [
+      {
+       "area": {
+        "es": "Producción de contenido móvil",
+        "en": "Mobile content production",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Dirigí un equipo de unas 10 personas que generaba de forma constante ringtones, wallpapers, imágenes e iconos para los portales móviles de operadores de 12 o 13 países de Latinoamérica.",
+        "en": "I led a team of about 10 people that steadily generated ringtones, wallpapers, images and icons for the mobile portals of operators in 12 or 13 Latin American countries.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Diseño y campañas",
+        "en": "Design and campaigns",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Dirigí el diseño de piezas gráficas y minisitios móviles en HTML para campañas promocionales.",
+        "en": "I led the design of graphic pieces and HTML mobile microsites for promotional campaigns.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Identidad corporativa",
+        "en": "Corporate identity",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Dirigí la identidad corporativa de la empresa.",
+        "en": "I led the company's corporate identity.",
+        "TODO-REVISAR": true
+       }
+      }
+     ]
+    },
+    {
+     "key": "clients",
+     "groups": [
+      {
+       "label": {
+        "es": "Operadores",
+        "en": "Operators"
+       },
+       "names": [
+        "Comcel/Claro",
+        "Movistar",
+        "Telcel",
+        "Porta",
+        "CTI",
+        "Vivo",
+        "Oi"
+       ]
+      },
+      {
+       "label": {
+        "es": "Fabricantes",
+        "en": "Manufacturers"
+       },
+       "names": [
+        "Motorola",
+        "Samsung",
+        "Nokia"
+       ]
+      }
+     ]
     }
    ],
    "links": [],
@@ -1247,7 +1311,12 @@
       "TODO-REVISAR": true
      }
     }
-   ]
+   ],
+   "tagline": {
+    "es": "Compañía de tecnología especializada en soluciones de internet móvil para operadores de telecomunicaciones y empresas de medios en América Latina: integración de plataformas y distribución de contenidos y aplicaciones por SMS, MMS, WAP, voz y web.",
+    "en": "Technology company specialized in mobile internet solutions for telecom operators and media companies in Latin America: platform integration and distribution of content and applications via SMS, MMS, WAP, voice and web.",
+    "TODO-REVISAR": true
+   }
   }
  ]
 }
