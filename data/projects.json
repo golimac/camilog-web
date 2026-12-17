@@ -807,6 +807,21 @@
       "en": "Interactive Pong game BGM",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "audio",
+     "src": "audio/oq2-reel-remix.mp3",
+     "size": "half",
+     "alt": {
+      "es": "OQ2 Reel Remix",
+      "en": "OQ2 Reel Remix",
+      "TODO-REVISAR": true
+     },
+     "caption": {
+      "es": "OQ2 Reel Remix",
+      "en": "OQ2 Reel Remix",
+      "TODO-REVISAR": true
+     }
     }
    ],
    "tagline": {
