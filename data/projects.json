@@ -1556,6 +1556,54 @@
       "en": "StarMedia front page in July 2001 with search, news and services",
       "TODO-REVISAR": true
      }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-pideMas-home.jpg",
+     "w": 781,
+     "h": 692,
+     "size": "q4",
+     "alt": {
+      "es": "Portada del portal PideMás de Pepsi con la promoción «¿Te animás a más?»",
+      "en": "Home page of Pepsi's PideMás portal with the «¿Te animás a más?» promotion",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-pideMas-promociones.jpg",
+     "w": 700,
+     "h": 620,
+     "size": "q4",
+     "alt": {
+      "es": "Promoción «Exprésate con todo» de Pepsi en una ventana emergente del portal",
+      "en": "Pepsi «Exprésate con todo» promotion in a portal pop-up window",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-pideMas-postales.jpg",
+     "w": 788,
+     "h": 698,
+     "size": "q4",
+     "alt": {
+      "es": "Sección de postales de animarseamas.com con cinco postales para enviar a los amigos",
+      "en": "Postcards section of animarseamas.com with five postcards to send to friends",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-pideMas-postales-personalizar.jpg",
+     "w": 788,
+     "h": 698,
+     "size": "q4",
+     "alt": {
+      "es": "Formulario para personalizar y enviar una postal en animarseamas.com",
+      "en": "Form to customize and send a postcard on animarseamas.com",
+      "TODO-REVISAR": true
+     }
     }
    ]
   }
