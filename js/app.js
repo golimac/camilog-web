@@ -119,7 +119,8 @@ function renderHeader() {
 /* ---------- inicio ---------- */
 function renderHero() {
   const lines = get('hero.roleLines')[lang] || get('hero.roleLines').es;
-  const tiles = PR.cases.map((c, i) => {
+  const tileCases = PR.cases.filter((c) => !c.noTile); /* noTile: aparece en Proyectos pero no en los cuadros del inicio */
+  const tiles = tileCases.map((c, i) => {
     const img = c.thumb ? { type: "image", src: c.thumb } : firstImage(c);
     return `<a class="tile${img ? ' has-img' : ''}" href="#proyectos/${c.id}" data-case="${c.id}" aria-label="${esc(fullName(c))}">
       <span class="mono">${pad2(i + 1)}</span>
@@ -137,7 +138,7 @@ function renderHero() {
       </div>
     </div>
     <div class="hero-sel">
-      <div class="sel-label mono"><span>${esc(T('hero.selection'))}</span><span>/${pad2(PR.cases.length)}</span></div>
+      <div class="sel-label mono"><span>${esc(T('hero.selection'))}</span><span>/${pad2(tileCases.length)}</span></div>
       <div class="sel-grid">${tiles}</div>
     </div>`;
 }

@@ -1368,7 +1368,6 @@
   },
   {
    "id": "starmedia",
-   "hidden": true,
    "name": {
     "es": "StarMedia Networks",
     "en": "StarMedia Networks"
@@ -1533,7 +1532,8 @@
       "TODO-REVISAR": true
      }
     }
-   ]
+   ],
+   "noTile": true
   },
   {
    "id": "ciudad-pasarela",
