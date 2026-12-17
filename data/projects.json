@@ -756,28 +756,117 @@
    "years": "2011 – 2014",
    "role": {
     "es": "Director de Medios Digitales",
-    "en": "Digital Media Director",
+    "en": "Director of Digital Media",
     "TODO-REVISAR": true
    },
    "fields": [
     {
-     "key": "role",
+     "key": "rol",
      "text": {
-      "es": "Director de Medios Digitales (2011 – 2014), como parte del equipo de comunicación digital.",
-      "en": "Digital Media Director (2011 – 2014), as part of the digital communication team.",
+      "es": "Director de Medios Digitales entre noviembre de 2011 y octubre de 2014. Construí la estrategia digital de la marca, Ecosistema Digital MPC, y coordiné su ejecución con los diferentes proveedores. Apoyé de forma transversal a todas las áreas de la marca.",
+      "en": "Director of Digital Media between November 2011 and October 2014. I built the brand's digital strategy, Ecosistema Digital MPC, and coordinated its execution with the different providers. I supported all areas of the brand across the board.",
       "TODO-REVISAR": true
      }
     },
     {
-     "key": "milestone",
-     "text": {
-      "es": "Lanzamiento de la marca el 7 de septiembre de 2012 en el estadio de Barranquilla.",
-      "en": "Brand launch on September 7, 2012 at the stadium in Barranquilla.",
-      "TODO-REVISAR": true
-     }
+     "key": "work",
+     "work": [
+      {
+       "area": {
+        "es": "Ecosistema Digital MPC",
+        "en": "Ecosistema Digital MPC",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Diseñé el ecosistema completo: portal, redes sociales, móvil, minisitios, email y analítica alrededor de un objetivo, ser portal de entrada digital de Colombia y amplificar con los colombianos el mensaje del país. Involucré a cada área de la marca en los medios digitales con actividades que apoyaban sus objetivos.",
+        "en": "I designed the complete ecosystem: portal, social media, mobile, microsites, email and analytics around one objective: to be Colombia's digital gateway and to amplify the country's message together with Colombians. I involved every area of the brand in digital media with activities that supported their objectives.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Plataformas",
+        "en": "Platforms",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Dirigí el diseño y desarrollo del portal colombia.co (bilingüe, compatible con móviles, con integración a redes sociales, validación de Gobierno en Línea y potenciadores que vestían el portal en fechas y temporadas). Coordiné con las agencias las redes sociales (Facebook, Twitter y YouTube) y los minisitios, y la migración de los canales de Colombia es Pasión a la nueva marca: Twitter conservó sus seguidores con el cambio de nombre, Facebook pasó a página nueva y la base de Apasionados recibió aviso por correo.",
+        "en": "I led the design and development of the colombia.co portal (bilingual, mobile-compatible, with social media integration, Gobierno en Línea validation and boosters that dressed the portal for dates and seasons). I coordinated with the agencies the social media channels (Facebook, Twitter and YouTube) and the microsites, and the migration of the Colombia es Pasión channels to the new brand: Twitter kept its followers through the name change, Facebook moved to a new page and the Apasionados database was notified by email.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Contenidos y posicionamiento",
+        "en": "Content and positioning",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Trabajé el posicionamiento de la marca en buscadores a partir del análisis de las búsquedas sobre Colombia, que en más de 95 % eran de turismo. En agosto de 2014, los canales sumaban 829.654 seguidores en Facebook y 194.424 en Twitter en español.",
+        "en": "I worked on the brand's search engine positioning based on the analysis of searches about Colombia, more than 95% of which were about tourism. In August 2014, the channels had 829,654 followers on Facebook and 194,424 on Twitter in Spanish.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Campañas",
+        "en": "Campaigns",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Participé en todas las campañas de la marca, que tenían componente digital en web, redes sociales y minisitios. Entre ellas, el lanzamiento del 7 de septiembre de 2012 en el estadio de Barranquilla, antes del Colombia–Uruguay, y las campañas de fiestas patrias, artistas, deportistas y personalidades que dejaban en alto el nombre del país.",
+        "en": "I took part in all of the brand's campaigns, which had a digital component on the web, social media and microsites. Among them, the launch on September 7, 2012 at the Barranquilla stadium, before the Colombia–Uruguay match, and the campaigns for national holidays, artists, athletes and public figures who made the country's name proud.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Producción musical",
+        "en": "Music production",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Participé en la producción musical de la marca, desde la concepción de la idea hasta demos, correcciones y ajustes, con mi retroalimentación y asesoría de conocimiento musical en cada etapa.",
+        "en": "I took part in the brand's music production, from the conception of the idea through demos, corrections and adjustments, with my feedback and musical expertise at every stage.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Entidades del gobierno",
+        "en": "Government entities",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Coordiné con Parques Nacionales, Pueblos Patrimonio y entidades de cultura y turismo la publicación digital de sus contenidos con el mensaje de la marca.",
+        "en": "I coordinated with Parques Nacionales, Pueblos Patrimonio and culture and tourism entities the digital publication of their content with the brand's message.",
+        "TODO-REVISAR": true
+       }
+      },
+      {
+       "area": {
+        "es": "Proveedores",
+        "en": "Providers",
+        "TODO-REVISAR": true
+       },
+       "text": {
+        "es": "Coordiné con Sancho BBDO (branding), JWT / WPP (campañas y lanzamiento) y Plástico Lab (sitio web), y con los proveedores de tecnología de la oficina y los digitales (hosting, dominio y correo).",
+        "en": "I coordinated with Sancho BBDO (branding), JWT / WPP (campaigns and launch) and Plástico Lab (website), and with the office technology and digital providers (hosting, domain and email).",
+        "TODO-REVISAR": true
+       }
+      }
+     ]
     }
    ],
-   "links": [],
+   "links": [
+    {
+     "label": {
+      "es": "colombia.co",
+      "en": "colombia.co"
+     },
+     "href": "https://www.colombia.co"
+    }
+   ],
    "media": [
     {
      "type": "youtube",
@@ -907,7 +996,12 @@
       "TODO-REVISAR": true
      }
     }
-   ]
+   ],
+   "tagline": {
+    "es": "Organismo responsable de la estrategia de posicionamiento y promoción de la imagen de Colombia a nivel nacional e internacional, enfocada en fortalecer su reputación, identidad y reconocimiento en ámbitos como turismo, inversión, cultura y negocios.",
+    "en": "Body responsible for the strategy to position and promote Colombia's image nationally and internationally, focused on strengthening its reputation, identity and recognition in areas such as tourism, investment, culture and business.",
+    "TODO-REVISAR": true
+   }
   },
   {
    "id": "movile",
