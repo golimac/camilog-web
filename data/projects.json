@@ -1482,7 +1482,34 @@
     }
    ],
    "links": [],
-   "media": []
+   "media": [
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-logo.jpg",
+     "small": "img/casos/starmedia-logo-640.jpg",
+     "w": 1400,
+     "h": 933,
+     "size": "half",
+     "alt": {
+      "es": "Logotipo de StarMedia sobre fondo amarillo",
+      "en": "StarMedia logo on a yellow background",
+      "TODO-REVISAR": true
+     }
+    },
+    {
+     "type": "image",
+     "src": "img/casos/starmedia-postal.jpg",
+     "small": "img/casos/starmedia-postal-640.jpg",
+     "w": 1400,
+     "h": 933,
+     "size": "half",
+     "alt": {
+      "es": "Postal de StarMedia: «La comunidad Nº1 en Internet de Latinoamérica»",
+      "en": "StarMedia postcard: «The No. 1 community on the Internet in Latin America»",
+      "TODO-REVISAR": true
+     }
+    }
+   ]
   }
  ]
 }
