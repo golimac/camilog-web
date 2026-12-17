@@ -9,43 +9,43 @@
       },
       "tracks": [
         {
-          "title": "Equilibrio Elemental Música",
-          "artist": "camilog",
+          "title": "Equilibrio Elemental - Música pentatónica",
+          "artist": "Sentido EME",
           "src": "audio/eq-musica.mp3"
         },
         {
-          "title": "Comercial WeSura",
-          "artist": "camilog",
+          "title": "Jingle Comercial WeSura",
+          "artist": "OQ2",
           "src": "audio/oq2-comercial-wesura.mp3"
         },
         {
-          "title": "OQ2 Reel",
-          "artist": "camilog",
+          "title": "OQ2 Música Reel",
+          "artist": "OQ2",
           "src": "audio/oq2-reel.mp3"
         },
         {
           "title": "Navidad El Tesoro Parque Comercial",
-          "artist": "camilog",
+          "artist": "OQ2",
           "src": "audio/oq2-navidad-tesoro.mp3"
         },
         {
           "title": "BGM Juego Pong Interactivo",
-          "artist": "camilog",
+          "artist": "OQ2",
           "src": "audio/oq2-bgm-pong.mp3"
         },
         {
-          "title": "OQ2 Reel Remix",
-          "artist": "camilog",
+          "title": "OQ2 Música Reel (Remix)",
+          "artist": "OQ2",
           "src": "audio/oq2-reel-remix.mp3"
         },
         {
-          "title": "Video Marca País Colombia (introducción)",
-          "artist": "camilog",
+          "title": "Video Marca País Colombia (Intro)",
+          "artist": "Marca País Colombia",
           "src": "audio/marca-pais-video-intro.mp3"
         },
         {
           "title": "Canción Marca País Colombia",
-          "artist": "camilog",
+          "artist": "Marca País Colombia",
           "src": "audio/marca-pais-cancion.mp3",
           "cover": "audio/tono/marca-pais-cancion.jpg"
         }
