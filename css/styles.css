@@ -77,13 +77,14 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 .hero-sel{margin-top:auto;padding-top:48px}
 .sel-label{display:flex;justify-content:space-between;margin-bottom:12px;color:var(--mute)}
 .sel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;padding:14px;background:var(--tile);border:1px solid var(--line);filter:grayscale(1);overflow:hidden;transition:background .25s,color .25s,border-color .25s}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;padding:14px;background:var(--tile);border:1px solid var(--line);filter:grayscale(1);overflow:hidden;transition:filter .25s,background .25s,color .25s,border-color .25s}
 .tile .tile-name{font-size:clamp(1.15rem,2vw,1.6rem);font-weight:500;letter-spacing:-.03em;line-height:1}
 .tile .tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile .mono,.tile .tile-name{position:relative;z-index:1}
 .tile.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(238,238,234,.94),rgba(238,238,234,0) 75%);transition:background .25s}
 .tile.has-img:hover::after{background:linear-gradient(to top,rgba(17,17,17,.9),rgba(17,17,17,.15) 75%)}
 .tile:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile:hover{filter:grayscale(0)}
 
 /* Proyectos */
 .sec.sec-projects{padding-left:0;padding-right:0}
@@ -299,7 +300,7 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
   .case-pager{grid-area:pager;margin-top:72px}
   .field{grid-template-columns:200px 1fr;gap:24px}
   /* miniatura que sigue al cursor */
-  .hover-thumb{display:block;position:fixed;left:0;top:0;z-index:50;width:min(26vw,380px);aspect-ratio:4/3;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0) scale(.92);transition:opacity .2s,scale .3s var(--ease);background:var(--tile);border:1px solid var(--ink);overflow:hidden}
+  .hover-thumb{display:block;position:fixed;left:0;top:0;z-index:50;width:min(26vw,380px);aspect-ratio:4/3;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0) scale(.92);transition:opacity .2s,scale .3s var(--ease);background:var(--tile);overflow:hidden}
   .hover-thumb.on{opacity:1}
   .hover-thumb img{width:100%;height:100%;object-fit:cover}
   .hover-thumb .ht{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:var(--ink)}
