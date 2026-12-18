@@ -201,9 +201,7 @@ function renderBuild() {
 }
 
 function renderLearned() {
-  const l = C.learned;
-  $('#aprendizajes').innerHTML = head(l.num, 'learn-title', l.title) +
-    `<div class="learn">${l.items.map((x) => `<blockquote>${esc(t(x))}</blockquote>`).join('')}</div><p class="about">${esc(t(C.about.text))}</p>`;
+  $('#aprendizajes').innerHTML = `<p class="about">${esc(t(C.about.text))}</p>`;
 }
 
 /* ---------- navegación ---------- */
