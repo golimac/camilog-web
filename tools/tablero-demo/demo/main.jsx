@@ -74,6 +74,6 @@ window.addEventListener('demo-reiniciar', () => window.postMessage({ tipo: 'demo
 // En el demo los enlaces no salen de la página.
 document.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a && !a.classList.contains('boton')) e.preventDefault() }, true)
 
-createRoot(document.getElementById('root')).render(<Tablero user={{ uid: 'demo', displayName: 'Camilo Galeano', photoURL: '', getIdToken: async () => 'demo' }} />)
+createRoot(document.getElementById('root')).render(<Tablero user={{ uid: 'demo', displayName: '', photoURL: '', getIdToken: async () => 'demo' }} />)
 vigilarDesliza()
 parent !== window && parent.postMessage({ tipo: 'demo:listo' }, location.origin)

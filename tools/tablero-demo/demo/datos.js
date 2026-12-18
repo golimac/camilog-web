@@ -9,22 +9,22 @@ const hoy = () => hoyBogota()
 export function semilla({ poner }) {
   const d = hoy()
   const t = (id, o) => poner(`${U}/entradas/${id}`, { tipo: 'tarea', etiquetas: o.area ? [o.area] : [], estado: 'abierta', fecha: d, prioridad: 'media', migraciones: 0, top3: false, vence: null, enCurso: false, repite: null, ...o })
-  t('t1', { texto: 'Enviar la propuesta de rediseño a Altamira', area: 'estudio', prioridad: 'alta' })
-  t('t2', { texto: 'Mezclar el demo de «Marea baja»', area: 'musica', prioridad: 'alta' })
-  t('t4', { texto: 'Revisar el borrador del contrato', area: 'estudio', vence: sumarDias(d, 1) })
+  t('t1', { texto: 'Enviar la propuesta de rediseño a Altamira', area: 'trabajo', prioridad: 'alta' })
+  t('t2', { texto: 'Preparar la presentación para el cliente', area: 'proyectos', prioridad: 'alta' })
+  t('t4', { texto: 'Revisar el borrador del contrato', area: 'trabajo', vence: sumarDias(d, 1) })
   t('t5', { texto: 'Leer «El Método BuJo»', area: 'personal', enCurso: true })
-  t('t6', { texto: 'Comprar cuerdas para la guitarra', area: 'musica' })
+  t('t6', { texto: 'Comprar un regalo de cumpleaños', area: 'personal' })
   t('t7', { texto: 'Pagar el recibo del agua', area: 'casa' })
   t('t8', { texto: 'Ordenar el archivo de fotos', area: 'casa', migraciones: 4 })
   t('r1', { texto: 'Regar las plantas', area: 'casa', repite: { tipo: 'dias', n: 3 } })
-  t('h0', { texto: 'Responder a Altamira', area: 'estudio', estado: 'hecha' })
-  t('f1', { texto: 'Preparar la presentación del jueves', area: 'estudio', fecha: sumarDias(d, 2) })
+  t('h0', { texto: 'Responder a Altamira', area: 'trabajo', estado: 'hecha' })
+  t('f1', { texto: 'Reservar la sala para el jueves', area: 'trabajo', fecha: sumarDias(d, 2) })
   t('f2', { texto: 'Llamar al plomero', area: 'casa', fecha: sumarDias(d, 4) })
-  t('f3', { texto: 'Planear el repertorio del concierto', area: 'musica', fecha: sumarDias(d, 7) })
-  ;[['estudio', 14, 170], ['musica', 11, 285], ['casa', 9, 150], ['personal', 6, 40]].forEach(([id, usos, tono]) => poner(`${U}/etiquetas/${id}`, { usos, tono }))
-  poner(`${U}/habitos/ejercicio`, { nombre: 'Ejercicio o caminar', orden: 1 })
-  poner(`${U}/habitos/journaling`, { nombre: 'Meditar o journaling', orden: 2 })
-  for (let k = 1; k <= 5; k++) poner(`${U}/registroHabitos/${sumarDias(d, -k)}`, { ejercicio: k !== 6, ...(k <= 2 ? { journaling: true } : {}) })
+  t('f3', { texto: 'Planear las vacaciones', area: 'personal', fecha: sumarDias(d, 7) })
+  ;[['trabajo', 14, 170], ['proyectos', 11, 285], ['casa', 9, 150], ['personal', 6, 40]].forEach(([id, usos, tono]) => poner(`${U}/etiquetas/${id}`, { usos, tono }))
+  poner(`${U}/habitos/agua`, { nombre: 'Tomar agua', orden: 1 })
+  poner(`${U}/habitos/lectura`, { nombre: 'Leer 20 minutos', orden: 2 })
+  for (let k = 1; k <= 5; k++) poner(`${U}/registroHabitos/${sumarDias(d, -k)}`, { agua: true, ...(k <= 2 ? { lectura: true } : {}) })
   poner(`${U}/meta/estado`, { top3Fecha: null, ultimaMigracion: d, gcal: 'demo' })
 }
 
@@ -32,11 +32,11 @@ export function semilla({ poner }) {
 const entrada = (id, c) => cambiar(`${U}/entradas/${id}`, c)
 export const GUION = [
   { min: 6 * 60 + 50, hacer: () => { ['t4', 't1', 't2'].forEach((id, i) => entrada(id, { top3: true, top3Orden: i })); cambiar(`${U}/meta/estado`, { top3Fecha: hoy() }) } },
-  { min: 7 * 60 + 10, hacer: () => cambiar(`${U}/registroHabitos/${hoy()}`, { ejercicio: true }) },
+  { min: 7 * 60 + 10, hacer: () => cambiar(`${U}/registroHabitos/${hoy()}`, { agua: true }) },
   { min: 10 * 60 + 20, hacer: () => entrada('t1', { estado: 'hecha' }) },
   { min: 12 * 60 + 30, hacer: () => entrada('t7', { estado: 'hecha' }) },
   { min: 13 * 60 + 50, hacer: () => entrada('t4', { estado: 'hecha' }) },
-  { min: 20 * 60 + 30, hacer: () => cambiar(`${U}/registroHabitos/${hoy()}`, { journaling: true }) },
+  { min: 20 * 60 + 30, hacer: () => cambiar(`${U}/registroHabitos/${hoy()}`, { lectura: true }) },
 ]
 
 // ---------- calendario ----------
@@ -47,16 +47,16 @@ function todosLosEventos() {
   const d = hoy()
   const ev = (id, dia, h, m, dur, titulo, tag, calendario = 'Personal') => ({ id, titulo, descripcion: `#${tag}`, calendario, color: cal[calendario], principal: true, inicio: iso(aMs(sumarDias(d, dia), h, m)), fin: iso(aMs(sumarDias(d, dia), h, m) + dur * 60000), todoElDia: false })
   return [
-    ev('e1', 0, 9, 0, 60, 'Reunión de arranque · Altamira', 'estudio', 'Trabajo'),
+    ev('e1', 0, 9, 0, 60, 'Reunión de arranque · Altamira', 'trabajo', 'Trabajo'),
     ev('e2', 0, 12, 30, 60, 'Almuerzo con Sofía', 'personal'),
-    ev('e3', 0, 15, 0, 120, 'Ensayo de la banda', 'musica'),
+    ev('e3', 0, 15, 0, 120, 'Bloque de trabajo profundo', 'proyectos'),
     ev('e4', 0, 18, 30, 60, 'Cena en casa', 'casa'),
-    ev('e5', 1, 10, 0, 60, 'Entrega de maquetas', 'estudio', 'Trabajo'),
-    ev('e6', 1, 17, 0, 60, 'Clase de guitarra', 'musica'),
-    ev('e7', 2, 11, 0, 90, 'Presentación del jueves', 'estudio', 'Trabajo'),
+    ev('e5', 1, 10, 0, 60, 'Entrega de maquetas', 'trabajo', 'Trabajo'),
+    ev('e6', 1, 17, 0, 60, 'Clase de inglés', 'personal'),
+    ev('e7', 2, 11, 0, 90, 'Presentación del jueves', 'trabajo', 'Trabajo'),
     ev('e8', 4, 8, 0, 60, 'Visita del plomero', 'casa'),
     { ...ev('e9', 9, 0, 0, 0, 'Cumpleaños de Sofía', 'personal'), todoElDia: true, inicio: iso(aMs(sumarDias(d, 9), 0)), fin: iso(aMs(sumarDias(d, 10), 0)) },
-    ev('e10', 12, 19, 0, 120, 'Concierto en el teatro', 'musica'),
+    ev('e10', 12, 19, 0, 120, 'Cine con amigos', 'personal'),
     ...eventosExtra,
   ]
 }
@@ -75,33 +75,33 @@ export function respuestaCorreo() {
   const d = hoy(), ayer = sumarDias(d, -1), ahora = Date.now()
   const c = (id, fecha, de, asunto, pestana = 'principal') => ({ id, hilo: id, pestaña: pestana, fecha, de, asunto })
   const todos = [
-    c('c0', aMs(ayer, 18, 10), 'Tienda de música', 'Tu pedido de cuerdas ya salió'),
+    c('c0', aMs(ayer, 18, 10), 'Tienda en línea', 'Tu pedido ya salió'),
     c('c1', aMs(d, 5, 50), 'Biblioteca Municipal', 'Tu libro «El Método BuJo» vence mañana'),
     c('c2', aMs(d, 8, 15), 'Estudio Altamira', 'Confirmación de la reunión de las 9:00'),
     c('c3', aMs(d, 11, 5), 'Banco Andino', 'Tu extracto de noviembre ya está disponible', 'notificaciones'),
-    c('c4', aMs(d, 13, 20), 'Valentina Ríos', '¿Me pasas las fotos del ensayo?'),
-    c('c5', aMs(d, 16, 40), 'Ciclo Tipográfico', 'Cinco fuentes para proyectos editoriales'),
+    c('c4', aMs(d, 13, 20), 'Valentina Ríos', '¿Me pasas las fotos de la reunión?'),
+    c('c5', aMs(d, 16, 40), 'Boletín Semanal', 'Cinco lecturas para el fin de semana'),
     c('c6', aMs(d, 19, 30), 'Cine Club', 'La función del sábado ya está abierta', 'notificaciones'),
   ]
   return { correos: todos.filter((x) => x.fecha <= ahora) }
 }
 
 // ---------- titulares: aparecen durante el día ----------
-const TEMAS = [{ id: 'destacadas', nombre: 'Destacadas' }, { id: 'tecnologia', nombre: 'Tecnología' }, { id: 'musica', nombre: 'Música' }, { id: 'diseno', nombre: 'Diseño' }, { id: 'cine', nombre: 'Cine' }, { id: 'ciencia', nombre: 'Ciencia' }]
+const TEMAS = [{ id: 'destacadas', nombre: 'Destacadas' }, { id: 'tecnologia', nombre: 'Tecnología' }, { id: 'cultura', nombre: 'Cultura' }, { id: 'ciencia', nombre: 'Ciencia' }, { id: 'deportes', nombre: 'Deportes' }, { id: 'economia', nombre: 'Economía' }]
 const TIT = [
-  [6, 0, 'destacadas', 'Medellín estrena un corredor de bicicletas con carril exclusivo', 'Gaceta Andina'],
+  [6, 0, 'destacadas', 'La ciudad estrena un corredor de bicicletas con carril exclusivo', 'Diario Nacional'],
   [6, 0, 'tecnologia', 'Los asistentes de código ya escriben una de cada tres líneas nuevas', 'Radar Tecnológico'],
-  [6, 0, 'musica', 'Vuelve el vinilo: las ventas de discos físicos suben por quinto año', 'Revista Trama'],
-  [7, 0, 'diseno', 'Tipografías variables: por qué cada vez más marcas las adoptan', 'Cuaderno de Diseño'],
-  [8, 0, 'ciencia', 'Describen una nueva especie de rana en el oriente antioqueño', 'Gaceta Andina'],
-  [9, 0, 'cine', 'Una película colombiana abre el festival de cine de la ciudad', 'Radar Cultural'],
+  [6, 0, 'economia', 'El precio del petróleo baja por tercera semana consecutiva', 'Diario Económico'],
+  [7, 0, 'deportes', 'La selección anuncia su convocatoria para las eliminatorias', 'Deportes Hoy'],
+  [8, 0, 'ciencia', 'Describen una nueva especie de rana en los Andes', 'Radar Científico'],
+  [9, 0, 'cultura', 'Una película latinoamericana abre el festival de cine', 'Revista Cultural'],
   [10, 30, 'tecnologia', 'Nuevo récord de eficiencia en paneles solares de bajo costo', 'Radar Tecnológico'],
-  [12, 0, 'destacadas', 'Alerta por lluvias en el Valle de Aburrá desde la tarde', 'Gaceta Andina'],
-  [14, 0, 'musica', 'La Filarmónica anuncia su temporada de fin de año', 'Revista Trama'],
-  [16, 0, 'diseno', 'Cinco tendencias de interfaz para 2027', 'Cuaderno de Diseño'],
-  [18, 0, 'destacadas', 'El año cierra con la mayor afluencia de turistas en una década', 'Gaceta Andina'],
+  [12, 0, 'destacadas', 'Alerta por lluvias en la región desde la tarde', 'Diario Nacional'],
+  [14, 0, 'economia', 'El dólar cierra la jornada con leve baja', 'Diario Económico'],
+  [16, 0, 'deportes', 'Todo listo para el partido del sábado', 'Deportes Hoy'],
+  [18, 0, 'destacadas', 'El año cierra con la mayor afluencia de turistas en una década', 'Diario Nacional'],
   [19, 30, 'ciencia', 'Cómo duermen las aves migratorias: nuevo estudio', 'Radar Científico'],
-  [20, 0, 'cine', 'Las películas más esperadas del primer trimestre', 'Radar Cultural'],
+  [20, 0, 'cultura', 'Los libros más esperados del primer trimestre', 'Revista Cultural'],
 ]
 export function respuestaTitulares() {
   const ahora = Date.now(), d = hoy()
@@ -115,7 +115,7 @@ export const clima = { lluvia: false }
 export function respuestaClima(lat = 6.06) {
   const d = hoy()
   const tiempo = Array.from({ length: 48 }, (_, i) => `${i < 24 ? d : sumarDias(d, 1)}T${String(i % 24).padStart(2, '0')}:00`)
-  const extra = lat > 6.2 ? 3 : 0
+  const extra = lat > 6 ? 3 : -3
   const temp = (h) => extra + 17.5 + 4.5 * Math.sin((2 * Math.PI * (h - 8)) / 24) - (clima.lluvia && h >= 10 && h <= 19 ? 2.5 : 0)
   const prob = (h) => clima.lluvia ? (h >= 6 && h <= 19 ? 80 : 25) : (h >= 16 && h <= 18 ? 65 : 15)
   const codigo = (h) => (clima.lluvia && h >= 10 && h <= 19 ? 63 : h >= 19 || h < 6 ? 0 : h < 12 ? 2 : h < 16 ? 1 : 3)

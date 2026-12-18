@@ -34,6 +34,6 @@ function estadosUnidos(y) {
 export function feriadosEntre(desde, hasta) {
   const y0 = Number(desde.slice(0, 4)), y1 = Number(hasta.slice(0, 4))
   const todos = []
-  for (let y = y0; y <= y1; y++) todos.push(...colombia(y), ...estadosUnidos(y))
+  for (let y = y0; y <= y1; y++) todos.push(...colombia(y))
   return todos.filter((x) => x.fecha >= desde && x.fecha <= hasta).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.pais.localeCompare(b.pais))
 }

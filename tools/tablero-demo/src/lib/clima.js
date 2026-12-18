@@ -1,7 +1,7 @@
-// Clima de Open-Meteo, sin clave: El Retiro y Medellín.
+// Clima de Open-Meteo, sin clave: Medellín y Bogotá.
 const LUGARES = [
-  { nombre: 'El Retiro', lat: 6.06, lon: -75.50 },
   { nombre: 'Medellín', lat: 6.25, lon: -75.56 },
+  { nombre: 'Bogotá', lat: 4.71, lon: -74.07 },
 ]
 const LLUVIA = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99])
 export function describir(code) {

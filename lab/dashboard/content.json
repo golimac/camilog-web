@@ -62,8 +62,8 @@
       "en": "Morning"
     },
     "keyHint": {
-      "es": "El tablero conserva los cambios mientras avanzas la hora. Al retroceder vuelve a su estado de la mañana, y Restablecer lo devuelve todo a las 6 a. m.",
-      "en": "The board keeps your changes as time moves forward. Going back restores its morning state, and Reset puts everything back at 6 a.m."
+      "es": "El tablero conserva los cambios mientras avanzas la hora. Al retroceder vuelve a su estado de la mañana, y Restablecer lo devuelve todo a la hora actual.",
+      "en": "The board keeps your changes as time moves forward. Going back restores its morning state, and Reset puts everything back at the current time."
     },
     "frameNote": {
       "es": "Todo lo que ves son datos inventados. Nada se guarda al recargar.",
@@ -301,8 +301,8 @@
           "en": "Weather"
         },
         "t": {
-          "es": "Dos lugares, las próximas horas y el aviso de cuándo empieza o termina la lluvia.",
-          "en": "Two places, the next few hours and a note on when the rain starts or stops."
+          "es": "Los lugares que elijo, las próximas horas y el aviso de cuándo empieza o termina la lluvia.",
+          "en": "The places I choose, the next few hours and a note on when the rain starts or stops."
         }
       },
       {
@@ -311,8 +311,8 @@
           "en": "Headlines"
         },
         "t": {
-          "es": "Trece temas de Google News, con filtros y una lista de palabras que prefiero ocultar.",
-          "en": "Thirteen Google News topics, with filters and a list of words I prefer to hide."
+          "es": "Los temas de Google News que elijo, con filtros y una lista de palabras que prefiero ocultar.",
+          "en": "The Google News topics I choose, with filters and a list of words I prefer to hide."
         }
       },
       {
@@ -321,8 +321,8 @@
           "en": "Habits"
         },
         "t": {
-          "es": "Dos hábitos con racha. Al cierre del día la tarjeta se destaca para recordármelos.",
-          "en": "Two habits with streaks. At the end of the day the card stands out to remind me."
+          "es": "Mis hábitos con racha. Al cierre del día la tarjeta se destaca para recordármelos.",
+          "en": "My habits with streaks. At the end of the day the card stands out to remind me."
         }
       }
     ]
@@ -523,8 +523,8 @@
         "blocks": [
           {
             "p": {
-              "es": "Lee Google Calendar cada 10 minutos. Muestra el día con una línea de «ahora», y los eventos pasados se atenúan. De noche cambia a mañana. Debajo aparecen los siguientes 30 días, mezclados con los festivos de Colombia y Estados Unidos. Cada evento toma el color de su primera #etiqueta (en el título o la descripción) y, si no la tiene, el color de su calendario.",
-              "en": "It reads Google Calendar every 10 minutes. It shows the day with a «now» line, and past events fade. At night it switches to tomorrow. Below come the next 30 days, mixed with Colombian and US holidays. Each event takes the color of its first #tag (in the title or description) and, if it has none, the color of its calendar."
+              "es": "Lee Google Calendar cada 10 minutos. Muestra el día con una línea de «ahora», y los eventos pasados se atenúan. De noche cambia a mañana. Debajo aparecen los siguientes 30 días, mezclados con los festivos del país. Cada evento toma el color de su primera #etiqueta (en el título o la descripción) y, si no la tiene, el color de su calendario.",
+              "en": "It reads Google Calendar every 10 minutes. It shows the day with a «now» line, and past events fade. At night it switches to tomorrow. Below come the next 30 days, mixed with the country's holidays. Each event takes the color of its first #tag (in the title or description) and, if it has none, the color of its calendar."
             }
           }
         ]
@@ -553,8 +553,8 @@
         "blocks": [
           {
             "p": {
-              "es": "Muestra El Retiro y Medellín, y las próximas horas. Una lluvia cuenta como lluvia cuando el modelo la confirma (llovizna excluida, al menos 0,3 mm). El aviso «Lluvia desde» sale con probabilidad de 60 % o más. De noche cambia por la hora del amanecer. Si llueve, el hero y la paleta de la mañana y la tarde cambian también.",
-              "en": "It shows El Retiro and Medellín, and the next few hours. Rain counts as rain when the model confirms it (drizzle excluded, at least 0.3 mm). The «Rain from» note appears at 60% probability or more. At night it switches to the sunrise time. If it rains, the hero and the morning and afternoon palette change too."
+              "es": "Muestra los lugares que elijo y las próximas horas. Una lluvia cuenta como lluvia cuando el modelo la confirma (llovizna excluida, al menos 0,3 mm). El aviso «Lluvia desde» sale con probabilidad de 60 % o más. De noche cambia por la hora del amanecer. Si llueve, el hero y la paleta de la mañana y la tarde cambian también.",
+              "en": "It shows the places I choose and the next few hours. Rain counts as rain when the model confirms it (drizzle excluded, at least 0.3 mm). The «Rain from» note appears at 60% probability or more. At night it switches to the sunrise time. If it rains, the hero and the morning and afternoon palette change too."
             }
           }
         ]
@@ -568,8 +568,8 @@
         "blocks": [
           {
             "p": {
-              "es": "Trae trece temas de Google News, sin IA, con filtro por tema. Puedo ocultar cualquier titular con una palabra de mi lista de exclusión, descartarlo sin abrirlo, y uno abierto queda marcado como leído.",
-              "en": "It pulls thirteen Google News topics, with no AI, with a filter per topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read."
+              "es": "Trae los temas de Google News que elijo, sin IA, con filtro por tema. Puedo ocultar cualquier titular con una palabra de mi lista de exclusión, descartarlo sin abrirlo, y uno abierto queda marcado como leído.",
+              "en": "It pulls the Google News topics I choose, with no AI, with a filter per topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read."
             }
           }
         ]
@@ -583,8 +583,8 @@
         "blocks": [
           {
             "p": {
-              "es": "Dos hábitos, con un registro por día. La racha cuenta los días seguidos; si hoy todavía está pendiente, la racha de ayer sigue viva. El anillo se llena hasta 7 días. Al cierre del día la tarjeta se destaca y pregunta «¿Los hiciste hoy?».",
-              "en": "Two habits, with one record per day. The streak counts consecutive days; if today is still pending, yesterday's streak stays alive. The ring fills up to 7 days. At the end of the day the card stands out and asks «Did you do them today?»."
+              "es": "Los hábitos que elijo, con un registro por día. La racha cuenta los días seguidos; si hoy todavía está pendiente, la racha de ayer sigue viva. El anillo se llena hasta 7 días. Al cierre del día la tarjeta se destaca y pregunta «¿Los hiciste hoy?».",
+              "en": "The habits I choose, with one record per day. The streak counts consecutive days; if today is still pending, yesterday's streak stays alive. The ring fills up to 7 days. At the end of the day the card stands out and asks «Did you do them today?»."
             }
           }
         ]
@@ -598,8 +598,8 @@
         "blocks": [
           {
             "p": {
-              "es": "Es el reloj del tablero. Cuatro momentos según la hora de Bogotá: mañana (5 a. m. a 12 m.), tarde (12 m. a 5 p. m.), cierre (5 a 7 p. m.) y noche. Cada uno cambia el saludo, la paleta, el paisaje y el resumen del día. La luna sigue la fase real, el cielo se tiñe de atardecer entre las 5 y las 6:30 p. m. y la ventana de la casa se enciende al cierre.",
-              "en": "It is the board's clock. Four moments by Bogotá time: morning (5 a.m. to 12 p.m.), afternoon (12 p.m. to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up."
+              "es": "Es el reloj del tablero. Cuatro momentos según la hora local: mañana (5 a. m. a 12 m.), tarde (12 m. a 5 p. m.), cierre (5 a 7 p. m.) y noche. Cada uno cambia el saludo, la paleta, el paisaje y el resumen del día. La luna sigue la fase real, el cielo se tiñe de atardecer entre las 5 y las 6:30 p. m. y la ventana de la casa se enciende al cierre.",
+              "en": "It is the board's clock. Four moments by local time: morning (5 a.m. to 12 p.m.), afternoon (12 p.m. to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up."
             }
           }
         ]

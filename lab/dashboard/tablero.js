@@ -8,7 +8,7 @@ let C = null;
 let lang = 'es';
 const t = (n) => (n && typeof n === 'object' ? n[lang] ?? n.es ?? '' : n ?? '');
 
-const MIN = 360, MAX = 1380; // 6:00 a. m. a 11:00 p. m.
+const MIN = 0, MAX = 1439; // todo el día, de 12:00 a. m. a 11:59 p. m.
 const state = { min: 480, rain: false, play: false };
 let timer = null;
 let tab = 'tareas';
@@ -20,10 +20,8 @@ function formatoHora(m) {
   const ap = lang === 'en' ? (h < 12 ? 'a.m.' : 'p.m.') : (h < 12 ? 'a. m.' : 'p. m.');
   return { hm: `${h12}:${mm}`, ap };
 }
-const horaBogota = () => {
-  const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
-  return Number(p.find((x) => x.type === 'hour').value) * 60 + Number(p.find((x) => x.type === 'minute').value);
-};
+// Hora local de quien visita la página, en minutos desde la medianoche.
+const horaLocal = () => { const d = new Date(); return Math.min(MAX, Math.round((d.getHours() * 60 + d.getMinutes()) / 5) * 5); };
 
 const ICON = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
@@ -35,8 +33,7 @@ async function init() {
   const saved = localStorage.getItem('lang');
   lang = saved === 'en' || saved === 'es' ? saved : navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es';
   C = await fetch(BASE + 'content.json').then((r) => r.json());
-  const ahora = horaBogota();
-  state.min = Math.round(Math.min(MAX, Math.max(MIN, ahora)) / 5) * 5;
+  state.min = horaLocal();
   $('#demoFrame').src = `${BASE}demo/?m=${state.min}`;
   $('#langSwitch').addEventListener('click', (e) => {
     const b = e.target.closest('[data-lang]');
@@ -81,7 +78,7 @@ function renderDemo() {
   $('#ctl').innerHTML = `
     <button class="play" id="playBtn" type="button"></button>
     <div class="clock" aria-live="off"><span class="hm" id="clockHm"></span><span class="ap" id="clockAp"></span><span class="mom" id="clockMom"></span></div>
-    <div class="slider"><input id="clockRange" type="range" min="${MIN}" max="${MAX}" step="5" value="${state.min}" aria-label="${esc(t(u.clock))}"><div class="ticks" aria-hidden="true">${[[360, '6'], [720, '12'], [1020, '5'], [1140, '7'], [1380, '11']].map(([m, x]) => { const f = formatoHora(m); return `<span style="left:${((m - MIN) / (MAX - MIN)) * 100}%">${esc(f.hm.replace(':00', ''))} ${esc(f.ap)}</span>`; }).join('')}</div></div>
+    <div class="slider"><input id="clockRange" type="range" min="${MIN}" max="${MAX}" step="5" value="${state.min}" aria-label="${esc(t(u.clock))}"><div class="ticks" aria-hidden="true">${[[0, 0], [360, 0], [720, 0], [1080, 0], [1439, 0]].map(([m]) => { const f = formatoHora(m === 1439 ? 0 : m); return `<span style="left:${((m - MIN) / (MAX - MIN)) * 100}%">${esc(f.hm.replace(':00', ''))} ${esc(f.ap)}</span>`; }).join('')}</div></div>
     <label class="toggle"><input id="rainChk" type="checkbox"${state.rain ? ' checked' : ''}><span class="sw"></span><span>${esc(t(u.rain))}</span></label>
     <button class="ghost" id="resetBtn" type="button">${esc(t(u.reset))}</button>`;
   $('#try').innerHTML = `<span class="lbl">${esc(t(u.try))}</span>` + C.actions.map((a) => `<button type="button" data-act="${a.id}">${esc(t(a.label))}</button>`).join('');
@@ -118,16 +115,16 @@ function poner(m) { state.min = Math.min(MAX, Math.max(MIN, m)); pintarReloj(); 
 function reiniciarTodo() {
   pausar(); state.rain = false;
   const chk = $('#rainChk'); if (chk) chk.checked = false;
-  state.min = MIN; pintarReloj(); aplicarMomento();
-  mandar({ tipo: 'demo:hora', minutos: MIN, lluvia: false });
+  state.min = horaLocal(); pintarReloj(); aplicarMomento();
+  mandar({ tipo: 'demo:hora', minutos: state.min, lluvia: false });
   mandar({ tipo: 'demo:reiniciar' });
 }
 function pausar() { state.play = false; clearInterval(timer); timer = null; pintarReloj(); }
 function alternarPlay() {
   if (state.play) { pausar(); return; }
-  if (state.min >= MAX) poner(MIN);
+  if (state.min >= MAX - 2) poner(MIN);
   state.play = true; pintarReloj();
-  timer = setInterval(() => { if (state.min >= MAX) { pausar(); return; } poner(state.min + 3); }, 170);
+  timer = setInterval(() => { if (state.min >= MAX - 2) { pausar(); return; } poner(state.min + 3); }, 170);
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && state.play) pausar(); });
 

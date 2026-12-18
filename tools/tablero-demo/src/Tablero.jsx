@@ -513,7 +513,7 @@ function Clima({ clima, momento }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
           <span style={{ fontSize: 56, fontWeight: 300, letterSpacing: '-.04em', lineHeight: 1 }}>{retiro.temp}°</span>
-          <span style={{ whiteSpace: 'nowrap', fontSize: 16, fontWeight: 500 }}>{describir(retiro.code)} <span className="mut" style={{ fontSize: 13, fontWeight: 400 }}>· El Retiro</span></span>
+          <span style={{ whiteSpace: 'nowrap', fontSize: 16, fontWeight: 500 }}>{describir(retiro.code)} <span className="mut" style={{ fontSize: 13, fontWeight: 400 }}>· Medellín</span></span>
         </div>
         <Html html={ICONO_CLIMA[icono].replace('<!--LUNA-->', lunaSVG(62, 48, 30))} className="icono-clima" title={icono === 'luna' ? nombreFase(faseLunar()) : undefined} />
       </div>
@@ -525,7 +525,7 @@ function Clima({ clima, momento }) {
         ))}
       </div>
       <div className="clima-pie">
-        <span className="caja" title={`Medellín ${medellin.temp}° · ${describir(medellin.code)}`}><span className="mut">Medellín </span><b style={{ fontWeight: 500 }}>{medellin.temp}°</b></span>
+        <span className="caja" title={`Bogotá ${medellin.temp}° · ${describir(medellin.code)}`}><span className="mut">Bogotá </span><b style={{ fontWeight: 500 }}>{medellin.temp}°</b></span>
         <span style={{ background: 'var(--dark)', color: 'var(--darkt)' }}><span style={{ opacity: 0.75 }}>{dato[0]} </span><b style={{ fontWeight: 500 }}>{dato[1]}</b></span>
       </div>
     </section>
@@ -820,7 +820,7 @@ function Habitos({ uid, habitos, registro, destacado, momento }) {
 
 const hash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'n' + (h >>> 0).toString(36) }
 
-const EXCLUIR_INICIAL = ['velitas', 'navidad', 'bogotá']
+const EXCLUIR_INICIAL = ['spoiler', 'horóscopo']
 
 function Dividir({ uid, e, alCerrar }) {
   const [v, setV] = useState('')
@@ -1007,7 +1007,7 @@ function Exclusiones({ lista, guardar, alCerrar }) {
         </div>
         <p className="sub" style={{ marginTop: -2 }}>Se oculta cualquier titular que contenga una de estas palabras o frases. No importan mayúsculas ni tildes.</p>
         <form onSubmit={agregar} style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-          <input autoFocus value={v} onChange={(e) => setV(e.target.value)} placeholder="Ej. reguetón, farándula, Bogotá" aria-label="Palabra o frase a excluir"
+          <input autoFocus value={v} onChange={(e) => setV(e.target.value)} placeholder="Ej. spoilers, horóscopo, farándula" aria-label="Palabra o frase a excluir"
             style={{ flex: 1, minWidth: 0, font: 'inherit', fontSize: 15, color: 'var(--ink)', background: 'var(--soft)', border: 0, borderRadius: 12, padding: '10px 14px', outline: 'none' }} />
           <button type="submit" className="boton" style={{ minHeight: 42 }}>Agregar</button>
         </form>
