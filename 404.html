@@ -39,7 +39,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <div class="wrap">
   <h1 class="sr">404</h1>
   <div class="slot" id="slot"><div class="nojs">404</div></div>
-  <p class="msg" id="msg">Esta página no existe, pero el resto sí.</p>
+  <p class="msg" id="msg">Esta página no existe y ya nada es real.</p>
   <a class="btn" id="home" href="/">Volver al inicio</a>
 </div>
 <script>
@@ -48,7 +48,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
   if (lang !== 'es' && lang !== 'en') lang = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
   if (lang === 'en') {
     document.documentElement.lang = 'en';
-    document.getElementById('msg').textContent = "This page doesn't exist, but the rest does.";
+    document.getElementById('msg').textContent = "This page doesn't exist and nothing is real anymore.";
     document.getElementById('home').textContent = 'Back home';
   }
 
