@@ -276,6 +276,8 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
   a.path-row:hover .period,a.path-row:hover p{color:#b9b9b4}
   .lab-grid{grid-template-columns:repeat(2,1fr);gap:var(--pad)}
   .lab-grid.solo{grid-template-columns:1fr}
+  .lab-grid.tres{grid-template-columns:repeat(3,1fr)}
+  .lab-grid.tres .lab-body h3{font-size:clamp(1.6rem,2.6vw,2.4rem)}
   .solo .lab-piece{grid-template-columns:7fr 5fr;gap:var(--pad);align-items:end}
   .lab-piece:hover .lab-img img{transform:scale(1.02)}
   .p-now{grid-template-columns:1fr minmax(320px,40%);align-items:end}

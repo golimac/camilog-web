@@ -56,6 +56,32 @@
       },
       "imageEn": "img/lab/tono-en-v2.jpg",
       "imageSmallEn": "img/lab/tono-en-v2-700.jpg"
+    },
+    {
+      "id": "tablero",
+      "title": {
+        "es": "Tablero",
+        "en": "Tablero",
+        "TODO-REVISAR": true
+      },
+      "text": {
+        "es": "Mi panel personal en demo interactivo: mueve la hora del día y mira cómo cambian el tablero, el clima y las tareas. Debajo, el estudio del caso.",
+        "en": "My personal dashboard as an interactive demo: move the time of day and watch the board, weather and tasks change. Below, the case study.",
+        "TODO-REVISAR": true
+      },
+      "image": "img/lab/tablero-v2.jpg",
+      "imageSmall": "img/lab/tablero-v2-700.jpg",
+      "url": "lab/dashboard/",
+      "cta": {
+        "es": "Abrir el demo",
+        "en": "Open the demo",
+        "TODO-REVISAR": true
+      },
+      "alt": {
+        "es": "Captura del Tablero a media mañana: hero ilustrado, clima, Top 3, agenda, correo, titulares y hábitos",
+        "en": "Screenshot of Tablero mid-morning: illustrated hero, weather, Top 3, calendar, mail, headlines and habits",
+        "TODO-REVISAR": true
+      }
     }
   ]
 }

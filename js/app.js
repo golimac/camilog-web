@@ -213,7 +213,7 @@ function renderLab() {
     </a>`).join('');
   $('#laboratorio').innerHTML = head('laboratorio', 'lab-title', 'lab') +
     `<p class="lead lab-intro reveal">${esc(T('lab.intro'))}</p>` +
-    (pieces ? `<div class="lab-grid${LAB.pieces.length === 1 ? ' solo' : ''}">${pieces}</div>` : `<p class="lab-empty mono">${esc(T('lab.empty'))}</p>`);
+    (pieces ? `<div class="lab-grid${LAB.pieces.length === 1 ? ' solo' : LAB.pieces.length === 3 ? ' tres' : ''}">${pieces}</div>` : `<p class="lab-empty mono">${esc(T('lab.empty'))}</p>`);
 }
 
 /* ---------- qué hago ---------- */
