@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<base href="/lab/catgpt/">
+<title>CatGPT</title>
+<meta name="claude:search" content="CatGPT es una parodia de ChatGPT: una página de chat con la misma interfaz, donde el asistente responde con el cerebro de un gato. Se escribe una petición, o se toca un botón sugerido, y el gato contesta, se distrae o decide ignorar. Diseño sobrio en blanco y negro, con modo oscuro. Otros nombres: asistente gato, chatbot felino, parodia de IA.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Historial de conversaciones">
+    <div class="side-top"><img class="logo-img" src="assets/mark.png" width="30" height="30" alt="CatGPT"></div>
+    <button class="side-item" id="newChat" type="button">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9a2 2 0 0 1-.85.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.85z"/></svg>
+      <span>Nuevo chat</span>
+    </button>
+    <nav id="history" aria-label="Chats anteriores"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main empty" id="main">
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Abrir el historial">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+      <div class="model">
+        <button class="model-btn" id="modelBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span id="modelLabel"></span>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="menu" id="modelMenu" role="menu" hidden></div>
+      </div>
+    </header>
+
+    <section class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversación">
+      <div class="hero">
+        <img class="logo-img" src="assets/hero.png" alt="CatGPT">
+        <h1 id="greeting"></h1>
+      </div>
+      <div class="msgs" id="msgs"></div>
+    </section>
+
+    <footer class="composer">
+      <form class="box" id="form" autocomplete="off">
+        <textarea id="input" rows="1" aria-label="Mensaje para CatGPT"></textarea>
+        <button class="send" id="send" type="submit" aria-label="Enviar" disabled>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <p class="foot" id="foot"></p>
+    </footer>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>
