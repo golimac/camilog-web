@@ -88,7 +88,7 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 /* Proyectos */
 .sec.sec-projects{padding-left:0;padding-right:0}
 .sec-projects .sec-head,.sec-projects .title{padding:0 var(--pad)}
-.proj-list{border-bottom:1px solid var(--line)}
+.proj-list{border-bottom:0}
 .proj-row{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;padding:28px var(--pad);border-top:1px solid var(--line);transition:background .25s,color .25s;position:relative}
 .proj-row .mono{padding-top:.6em;color:var(--mute)}
 .proj-name{font-size:var(--item);font-weight:500;letter-spacing:-.05em;line-height:.95}
