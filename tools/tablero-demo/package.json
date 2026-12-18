@@ -1,0 +1,9 @@
+{
+  "name": "tablero-demo",
+  "private": true,
+  "type": "module",
+  "description": "Demo interactivo del Tablero personal: el mismo componente con datos inventados, base de datos en memoria y reloj controlable. Código base: github.com/golimac/tablero (src/).",
+  "scripts": { "demo": "vite build" },
+  "dependencies": { "react": "^19.3.1", "react-dom": "^19.3.1" },
+  "devDependencies": { "@tailwindcss/vite": "^4.3.5", "@vitejs/plugin-react": "^6.3.0", "vite": "^8.4.0" }
+}
