@@ -25,7 +25,9 @@
         "es": "Captura del Atlas del cielo profundo: nebulosa, galaxia espiral y carta del cielo",
         "en": "Screenshot of the Deep sky atlas: nebula, spiral galaxy and sky chart",
         "TODO-REVISAR": true
-      }
+      },
+      "imageEn": "img/lab/atlas-en-v2.jpg",
+      "imageSmallEn": "img/lab/atlas-en-v2-700.jpg"
     },
     {
       "id": "tono",
