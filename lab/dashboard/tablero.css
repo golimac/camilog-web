@@ -44,13 +44,14 @@ button{font:inherit;color:inherit}
 main{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 56px}
 
 /* ---------- demo ---------- */
-.demo{padding-top:clamp(8px,2vw,24px)}
-.demo-head{color:var(--frame-ink);margin:0 0 18px;max-width:760px}
+.demo{padding-top:clamp(4px,1vw,12px)}
+.demo-head{color:var(--frame-ink);margin:0 0 12px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 28px}
+.demo-head .eyebrow{display:none}
 .eyebrow{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--frame-soft);font-weight:500}
-.demo-head h1{margin:0;font-size:clamp(40px,6vw,68px);font-weight:300;letter-spacing:-.03em;line-height:1.02}
-.demo-head p.lead{margin:12px 0 0;font-size:clamp(16px,2vw,19px);line-height:1.5;color:var(--frame-soft);max-width:62ch}
-.demo-frame{border-radius:30px;overflow:hidden;background:var(--frame);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 28px 70px rgba(10,20,28,.35);transition:background .6s ease}
-.demo-frame iframe{display:block;width:100%;height:clamp(640px,calc(100svh - 150px),860px);border:0;background:var(--frame)}
+.demo-head h1{margin:0;font-size:clamp(30px,3.4vw,40px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+.demo-head p.lead{margin:0;font-size:15px;line-height:1.4;color:var(--frame-soft);max-width:62ch;flex:1 1 320px}
+.demo-frame{scroll-margin-top:calc(var(--head-h) + 10px);border-radius:30px;overflow:hidden;background:var(--frame);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 28px 70px rgba(10,20,28,.35);transition:background .6s ease}
+.demo-frame iframe{display:block;width:100%;height:clamp(420px,calc(100svh - 330px),860px);border:0;background:var(--frame)}
 
 .ctl{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:14px 22px;margin-top:14px;background:var(--main);color:var(--ink);border-radius:26px;padding:14px 22px;transition:background .6s ease,color .6s ease}
 .play{width:52px;height:52px;border-radius:50%;border:0;background:var(--dark);color:var(--darkt);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .15s}
