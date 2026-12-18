@@ -52,6 +52,7 @@ function renderAll() {
   $('meta[name="description"]').setAttribute('content', t(C.meta.desc));
   $('#skip').textContent = t(C.ui.skip);
   $('#backLink').textContent = '← ' + t(C.ui.back);
+  $('#toTop').setAttribute('aria-label', t(C.ui.top)); $('#toTop').title = t(C.ui.top);
   $('#homeLink').textContent = '← ' + t(C.ui.home);
   $('#footHome').textContent = t(C.ui.homeFoot);
   $('#langSwitch').setAttribute('aria-label', t(C.ui.langLabel));
@@ -462,4 +463,11 @@ function renderDownload() {
     </div>`;
 }
 
+(() => {
+  const b = document.getElementById('toTop');
+  if (!b) return;
+  const on = () => { const show = scrollY > Math.max(600, innerHeight * 0.8); if (show) b.hidden = false; b.classList.toggle('on', show); b.tabIndex = show ? 0 : -1; };
+  addEventListener('scroll', on, { passive: true }); on();
+  b.addEventListener('click', () => { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+})();
 init().catch((err) => { console.error(err); $('#hero').innerHTML = '<p class="lead">Tono</p>'; });

@@ -264,3 +264,10 @@ img,svg{max-width:100%;display:block}
 .hero-player{justify-items:stretch}#tonoMount{min-width:0;width:100%}.hero .tono{margin:0 auto}
 
 .back{color:var(--soft)}#homeLink{margin-right:14px}.foot-home{color:var(--accent);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:12px}.foot-home:hover{text-decoration:underline}
+
+/* Volver arriba */
+.to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border:1px solid var(--accent);border-radius:0;background:rgba(31,31,31,.92);color:var(--accent);display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,background .15s,color .15s}
+.to-top.on{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--accent);color:#1a1a1a}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none;transform:none}}
