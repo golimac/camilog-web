@@ -54,6 +54,8 @@ function renderAll() {
   $('#backLink').textContent = '← ' + t(C.ui.back);
   $('#toTop').setAttribute('aria-label', t(C.ui.top)); $('#toTop').title = t(C.ui.top);
   $('#homeLink').textContent = '← ' + t(C.ui.home);
+  {let r=null;try{r=sessionStorage.getItem('retSec')}catch{}
+   if(r){for(const id of['homeLink','footHome'])$('#'+id).href='/#'+r;}}
   $('#footHome').textContent = t(C.ui.homeFoot);
   $('#langSwitch').setAttribute('aria-label', t(C.ui.langLabel));
   $$('#langSwitch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));

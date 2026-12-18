@@ -236,6 +236,7 @@
 /* Idioma: el mismo que usa el sitio (localStorage.lang) o, si no hay, el del navegador */
 const EN=(()=>{let l=null;try{l=localStorage.getItem('lang')}catch{}return(l||(navigator.language||'es').slice(0,2))==='en';})();
 const L=(es,en)=>EN?en:es;
+{let r=null;try{r=sessionStorage.getItem('retSec')}catch{}const a=document.querySelector('a.back');if(a)a.href='/#'+(r||'laboratorio');}
 if(EN){document.documentElement.lang='en';document.title='Deep Sky Atlas';
   const D={'Observatorio':'Observatory','Nebulosas de emisión, una galaxia espiral y la Vía Láctea, dibujadas en tiempo real.':'Emission nebulae, a spiral galaxy and the Milky Way, drawn in real time.',
   'Arrastra la galaxia o la estrella de la nebulosa por el cielo':"Drag the galaxy or the nebula's star across the sky",'Elige un signo en la carta para ver su constelación':'Pick a sign on the chart to see its constellation',

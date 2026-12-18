@@ -40,6 +40,22 @@ const firstImage = (c) => caseMedia(c).find((m) => m.type === 'image' || m.poste
 const mediaSrc = (m) => m.small || (m.type === 'image' ? m.src : m.poster); /* versión liviana para miniaturas */
 
 /* ---------- inicio ---------- */
+/* Posición de regreso: el navegador restaura el scroll antes de que el contenido exista (se pinta con JS),
+   así que la restauración se hace a mano, después de renderizar. */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+let retSec = null;
+const goSection = (id) => { const el = id && document.getElementById(id); if (el && !el.hidden) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+addEventListener('pagehide', () => { try { sessionStorage.setItem('home:y', String(scrollY)); } catch {} });
+function restorePosition() {
+  const nav = performance.getEntriesByType?.('navigation')?.[0]?.type;
+  let y = null; try { y = sessionStorage.getItem('home:y'); } catch {}
+  const apply = () => {
+    if (nav === 'back_forward' && y !== null) window.scrollTo({ top: +y, behavior: 'instant' });
+    else if (location.hash.length > 1) goSection(location.hash.slice(1).split('/')[0]);
+  };
+  apply();
+  addEventListener('load', apply, { once: true });
+}
 async function init() {
   [CFG, C, PR, LAB, MU] = await Promise.all([
     loadJSON('data/config.json'), loadJSON('data/content.json'), loadJSON('data/projects.json'),
@@ -64,6 +80,7 @@ async function init() {
   bindGlobal();
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('loaded')));
   routeFromHash();
+  if (overlay().hidden) restorePosition();
 }
 
 function renderAll() {
@@ -557,6 +574,7 @@ function openCase(id, push = true, trigger) {
   if (!PR.all.some((c) => c.id === id)) return;
   lastFocus = trigger || document.activeElement;
   currentCase = id; renderCase(id);
+  if (trigger) retSec = trigger.closest?.('section')?.id || 'proyectos'; else if (!retSec) retSec = 'proyectos';
   const ov = overlay(); ov.hidden = false; ov.inert = false;
   void ov.offsetWidth; ov.classList.add('open');
   setInert(true); document.body.classList.add('locked');
@@ -571,6 +589,7 @@ function doCloseCase() {
   setInert(false); document.body.classList.remove('locked');
   document.title = T('meta.title');
   lastFocus?.focus?.({ preventScroll: true });
+  goSection(retSec || 'proyectos'); /* siempre al inicio de la sección desde la que se abrió */
 }
 function closeCase() {
   if (history.state?.case) history.back(); else { history.replaceState(null, '', '#proyectos'); doCloseCase(); }
@@ -605,6 +624,8 @@ function bindGlobal() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-case]');
     if (a) { e.preventDefault(); openCase(a.dataset.case, true, a); return; }
+    const lp = e.target.closest('.lab-piece, .music-feature a[href^="lab/"]');
+    if (lp) { try { sessionStorage.setItem('retSec', lp.closest('section')?.id || 'laboratorio'); } catch {} }
     const lb = e.target.closest('[data-lang]');
     if (lb) setLang(lb.dataset.lang);
   });
