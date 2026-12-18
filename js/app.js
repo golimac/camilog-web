@@ -148,6 +148,7 @@ function renderHero() {
   $('#inicio').innerHTML = `
     <h1 class="hero-title" id="hero-title">${lines.map((l) => `<span class="line"><span>${esc(l)}</span></span>`).join('')}</h1>
     <div class="hero-side">
+      <img class="hero-photo" src="img/camilog-v1.jpg" width="240" height="240" alt="${esc(T('hero.name'))}" decoding="async">
       <p class="hero-name">${esc(T('hero.name'))}</p>
       <p class="hero-value">${esc(T('hero.value'))}</p>
       <div class="hero-cta">
