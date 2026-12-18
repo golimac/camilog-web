@@ -67,7 +67,6 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
 
 /* Inicio */
 .sec-hero{padding-top:calc(var(--head-h) + 28px);padding-bottom:40px;display:flex;flex-direction:column;min-height:100svh}
-.hero-photo{display:block;width:84px;height:84px;object-fit:cover;border:1px solid var(--line);margin-bottom:-8px}
 .hero-name{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin-bottom:-12px}
 .hero-title{font-size:clamp(3.6rem,17vw,5.2rem);font-weight:500;line-height:.88;letter-spacing:-.055em}
 .hero-title .line{display:block;overflow:hidden;padding:.04em 0 .24em;margin-bottom:-.24em}
@@ -252,8 +251,7 @@ h2.title{font-size:var(--title);line-height:.92;letter-spacing:-.045em;font-weig
   .site-footer{padding-bottom:32px}
   .sec-hero{padding-top:calc(var(--head-h) + 40px);padding-bottom:48px;display:grid;grid-template-columns:1fr minmax(260px,24vw);grid-template-areas:"title side" "sel sel";align-content:stretch;column-gap:var(--pad);min-height:100vh}
   .hero-name{font-size:clamp(17px,1.4vw,21px);margin-bottom:-14px}
-  .hero-photo{width:112px;height:112px;margin-bottom:-10px}
-  .hero-title{grid-area:title;font-size:clamp(5rem,min(13.2vw,20vh),15rem);align-self:center;margin-left:-.04em}
+    .hero-title{grid-area:title;font-size:clamp(5rem,min(13.2vw,20vh),15rem);align-self:center;margin-left:-.04em}
   .hero-side{grid-area:side;align-self:end;margin:0 0 .6vw;max-width:none}
   .hero-value{font-size:clamp(17px,1.4vw,21px)}
   .hero-sel{grid-area:sel;padding-top:56px}
