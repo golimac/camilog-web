@@ -28,7 +28,7 @@
   function renderChips() {
     const box = $("chips");
     box.textContent = "";
-    shuffle(D.chips).slice(0, 2 + rand(2)).forEach(([label, category]) => {
+    shuffle(D.chips).slice(0, 3).forEach(([label, category]) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = label;
       b.addEventListener("click", () => submit(label, category));
@@ -239,6 +239,7 @@
     input.focus({ preventScroll: true });
   }
 
+  $("logoBtn").addEventListener("click", () => $("newChat").click());
   $("newChat").addEventListener("click", () => {
     if (busy) return;
     msgs.textContent = "";
