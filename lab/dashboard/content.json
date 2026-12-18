@@ -1,5 +1,5 @@
 {
-  "_nota": "Textos de la página /lab/dashboard/. El inglés es traducción propia y está marcado TODO-REVISAR. Los datos del demo son inventados (tools/tablero-demo/demo/datos.js).",
+  "_nota": "Textos de la página /lab/dashboard/. El inglés fue revisado el 2026-12-18. Los datos del demo son inventados (tools/tablero-demo/demo/datos.js).",
   "ui": {
     "skip": {
       "es": "Saltar al contenido",
@@ -385,7 +385,7 @@
                 },
                 "d": {
                   "es": "Un apunte que vive un día.",
-                  "en": "A jotting that lives for a day."
+                  "en": "A scribble that lasts a day."
                 }
               },
               {
@@ -396,7 +396,7 @@
                 },
                 "d": {
                   "es": "Pasa por la lista del día y se archiva al migrar, para llevarla al cuaderno.",
-                  "en": "Goes through the day's list and is archived on migration, to carry it to the notebook."
+                  "en": "Shows in the day's list and is archived when it migrates, so I can carry it over to my notebook."
                 }
               },
               {
@@ -571,7 +571,7 @@
             },
             "p": {
               "es": "Trae los temas de Google News que elijo, sin IA, con filtro por tema. Puedo ocultar cualquier titular con una palabra de mi lista de exclusión, descartarlo sin abrirlo, y uno abierto queda marcado como leído.",
-              "en": "It pulls the Google News topics I choose, with no AI, with a filter per topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read."
+              "en": "It pulls the Google News topics I choose, without AI, with a filter by topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read."
             }
           }
         ]
@@ -600,7 +600,7 @@
             },
             "p": {
               "es": "Es el reloj del tablero. Cuatro momentos según la hora local: mañana (5 a. m. a 12 m.), tarde (12 m. a 5 p. m.), cierre (5 a 7 p. m.) y noche. Cada uno cambia el saludo, la paleta, el paisaje y el resumen del día. La luna sigue la fase real, el cielo se tiñe de atardecer entre las 5 y las 6:30 p. m. y la ventana de la casa se enciende al cierre.",
-              "en": "It is the board's clock. Four moments by local time: morning (5 a.m. to 12 p.m.), afternoon (12 p.m. to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up."
+              "en": "It is the board's clock. Four moments by local time: morning (5 a.m. to noon), afternoon (noon to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up."
             }
           }
         ]
@@ -690,8 +690,8 @@
           "en": "One screen per device"
         },
         "t": {
-          "es": "En computador toma el alto de la ventana. En iPad se compacta a tres columnas. En el celular se apila.",
-          "en": "On desktop it takes the window height. On iPad it compacts into three columns. On phone it stacks."
+          "es": "En computador se escala para verse completo en la ventana. En iPad se compacta a tres columnas. En el celular se apila.",
+          "en": "On desktop it scales to fit the window, whole. On iPad it compacts into three columns. On phone it stacks."
         }
       }
     ]
