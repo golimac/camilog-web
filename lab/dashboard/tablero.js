@@ -11,7 +11,7 @@ const t = (n) => (n && typeof n === 'object' ? n[lang] ?? n.es ?? '' : n ?? '');
 const MIN = 0, MAX = 1439; // todo el día, de 12:00 a. m. a 11:59 p. m.
 const state = { min: 480, rain: false, play: false };
 let timer = null;
-let tab = 'tareas';
+let tab = 'captura';
 
 const momentoDe = (m) => (m >= 300 && m < 720 ? 'manana' : m >= 720 && m < 1020 ? 'tarde' : m >= 1020 && m < 1140 ? 'cierre' : 'noche');
 function formatoHora(m) {

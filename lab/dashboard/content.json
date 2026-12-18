@@ -339,10 +339,10 @@
     },
     "tabs": [
       {
-        "id": "tareas",
+        "id": "captura",
         "label": {
-          "es": "Tareas",
-          "en": "Tasks"
+          "es": "Captura",
+          "en": "Capture"
         },
         "blocks": [
           {
@@ -433,7 +433,16 @@
               "en": "I type one line and the board reads it from the end backwards: #tags, @date, until @date for a deadline and @every to repeat. With no date, the task is for today. Tags are free; the first gives the area and the color, and each new tag gets the shade from a 16-color palette that stands out most from the ones already in use."
             },
             "code": "Llamar al banco #casa @viernes"
-          },
+          }
+        ]
+      },
+      {
+        "id": "top3",
+        "label": {
+          "es": "Top 3",
+          "en": "Top 3"
+        },
+        "blocks": [
           {
             "h": {
               "es": "Para qué sirve el Top 3",
@@ -443,7 +452,16 @@
               "es": "Un día alcanza para tres cosas importantes. El tablero propone tres tareas, ordenadas por urgencia (vence hoy o mañana), luego prioridad alta y luego por las que más días llevan migrando. Yo confirmo o cambio la selección y después las reordeno arrastrando. Una tarea hecha se queda en su lugar, en gris, y el anillo cuenta el avance. Las tareas repetidas no entran solas al Top 3.",
               "en": "A day has room for three important things. The board proposes three tasks, sorted by urgency (due today or tomorrow), then high priority, then by the ones that have migrated the most days. I confirm or change the selection and then reorder them by dragging. A finished task stays in place, in gray, and the ring counts progress. Repeating tasks never enter the Top 3 on their own."
             }
-          },
+          }
+        ]
+      },
+      {
+        "id": "migracion",
+        "label": {
+          "es": "Migración",
+          "en": "Migration"
+        },
+        "blocks": [
           {
             "h": {
               "es": "Qué pasa con las que no se cumplen",
@@ -530,46 +548,59 @@
         ]
       },
       {
-        "id": "correo",
+        "id": "lectura",
         "label": {
-          "es": "Correo",
-          "en": "Mail"
+          "es": "Correo y titulares",
+          "en": "Mail and headlines"
         },
         "blocks": [
           {
+            "h": {
+              "es": "Correo",
+              "en": "Mail"
+            },
             "p": {
               "es": "Muestra los correos sin leer de Principal y Notificaciones, y descarta Social. Consulta Gmail cada 2 minutos mientras la pestaña está visible. Los llegados en los últimos 10 minutos llevan un punto. El módulo solo lee: un clic abre el hilo en Gmail.",
               "en": "It shows unread mail from Primary and Notifications, and skips Social. It checks Gmail every 2 minutes while the tab is visible. Messages that arrived in the last 10 minutes carry a dot. The module only reads: a click opens the thread in Gmail."
             }
-          }
-        ]
-      },
-      {
-        "id": "clima",
-        "label": {
-          "es": "Clima",
-          "en": "Weather"
-        },
-        "blocks": [
+          },
           {
+            "h": {
+              "es": "Titulares",
+              "en": "Headlines"
+            },
             "p": {
-              "es": "Muestra los lugares que elijo y las próximas horas. Una lluvia cuenta como lluvia cuando el modelo la confirma (llovizna excluida, al menos 0,3 mm). El aviso «Lluvia desde» sale con probabilidad de 60 % o más. De noche cambia por la hora del amanecer. Si llueve, el hero y la paleta de la mañana y la tarde cambian también.",
-              "en": "It shows the places I choose and the next few hours. Rain counts as rain when the model confirms it (drizzle excluded, at least 0.3 mm). The «Rain from» note appears at 60% probability or more. At night it switches to the sunrise time. If it rains, the hero and the morning and afternoon palette change too."
+              "es": "Trae los temas de Google News que elijo, sin IA, con filtro por tema. Puedo ocultar cualquier titular con una palabra de mi lista de exclusión, descartarlo sin abrirlo, y uno abierto queda marcado como leído.",
+              "en": "It pulls the Google News topics I choose, with no AI, with a filter per topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read."
             }
           }
         ]
       },
       {
-        "id": "titulares",
+        "id": "dia",
         "label": {
-          "es": "Titulares",
-          "en": "Headlines"
+          "es": "Clima y hero",
+          "en": "Weather and hero"
         },
         "blocks": [
           {
+            "h": {
+              "es": "Clima",
+              "en": "Weather"
+            },
             "p": {
-              "es": "Trae los temas de Google News que elijo, sin IA, con filtro por tema. Puedo ocultar cualquier titular con una palabra de mi lista de exclusión, descartarlo sin abrirlo, y uno abierto queda marcado como leído.",
-              "en": "It pulls the Google News topics I choose, with no AI, with a filter per topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read."
+              "es": "Muestra los lugares que elijo y las próximas horas. Una lluvia cuenta como lluvia cuando el modelo la confirma (llovizna excluida, al menos 0,3 mm). El aviso «Lluvia desde» sale con probabilidad de 60 % o más. De noche cambia por la hora del amanecer. Si llueve, el hero y la paleta de la mañana y la tarde cambian también.",
+              "en": "It shows the places I choose and the next few hours. Rain counts as rain when the model confirms it (drizzle excluded, at least 0.3 mm). The «Rain from» note appears at 60% probability or more. At night it switches to the sunrise time. If it rains, the hero and the morning and afternoon palette change too."
+            }
+          },
+          {
+            "h": {
+              "es": "Hero",
+              "en": "Hero"
+            },
+            "p": {
+              "es": "Es el reloj del tablero. Cuatro momentos según la hora local: mañana (5 a. m. a 12 m.), tarde (12 m. a 5 p. m.), cierre (5 a 7 p. m.) y noche. Cada uno cambia el saludo, la paleta, el paisaje y el resumen del día. La luna sigue la fase real, el cielo se tiñe de atardecer entre las 5 y las 6:30 p. m. y la ventana de la casa se enciende al cierre.",
+              "en": "It is the board's clock. Four moments by local time: morning (5 a.m. to 12 p.m.), afternoon (12 p.m. to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up."
             }
           }
         ]
@@ -585,21 +616,6 @@
             "p": {
               "es": "Los hábitos que elijo, con un registro por día. La racha cuenta los días seguidos; si hoy todavía está pendiente, la racha de ayer sigue viva. El anillo se llena hasta 7 días. Al cierre del día la tarjeta se destaca y pregunta «¿Los hiciste hoy?».",
               "en": "The habits I choose, with one record per day. The streak counts consecutive days; if today is still pending, yesterday's streak stays alive. The ring fills up to 7 days. At the end of the day the card stands out and asks «Did you do them today?»."
-            }
-          }
-        ]
-      },
-      {
-        "id": "hero",
-        "label": {
-          "es": "Hero",
-          "en": "Hero"
-        },
-        "blocks": [
-          {
-            "p": {
-              "es": "Es el reloj del tablero. Cuatro momentos según la hora local: mañana (5 a. m. a 12 m.), tarde (12 m. a 5 p. m.), cierre (5 a 7 p. m.) y noche. Cada uno cambia el saludo, la paleta, el paisaje y el resumen del día. La luna sigue la fase real, el cielo se tiñe de atardecer entre las 5 y las 6:30 p. m. y la ventana de la casa se enciende al cierre.",
-              "en": "It is the board's clock. Four moments by local time: morning (5 a.m. to 12 p.m.), afternoon (12 p.m. to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up."
             }
           }
         ]
