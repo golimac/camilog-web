@@ -197,7 +197,8 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 56px}
   .demo-frame iframe{position:absolute;left:0;top:0;width:1180px;height:820px;transform:scale(var(--s,1));transform-origin:0 0}
   .ctl{order:1;width:calc(1180px * var(--s,1));max-width:100%;padding:10px 20px;margin-top:10px}
   .try{order:2;width:calc(1180px * var(--s,1));max-width:100%;margin-top:10px}
-  .demo-head{order:3;width:calc(1180px * var(--s,1));max-width:100%;margin:22px 0 0}
+  .demo-head{order:3;display:block;width:calc(1180px * var(--s,1));max-width:100%;margin:26px 0 0}
+  .demo-head p.lead{margin-top:8px}
   .demo-note{order:4;width:calc(1180px * var(--s,1));max-width:100%}
   .play{width:44px;height:44px}
   .clock .hm{font-size:32px}
@@ -215,19 +216,20 @@ main{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 56px}
 /* Pantallas anchas: el control y los botones van en una columna a la derecha, y el tablero crece hasta ocupar el alto visible */
 @media (min-width:1180px){
   .demo{display:grid;grid-template-columns:auto 300px;column-gap:20px;align-content:start;justify-content:center}
-  .demo-frame{grid-column:1;grid-row:1 / span 3}
-  .ctl{grid-column:2;grid-row:1;width:auto;margin:0;grid-template-columns:auto 1fr;gap:12px 14px;padding:18px;align-self:start}
+  .demo-frame{grid-column:1;grid-row:1 / span 4;align-self:start}
+  .demo-head{grid-column:2;grid-row:1;display:block;width:auto;margin:0 0 14px;align-self:start}
+  .demo-head h1{font-size:36px}
+  .demo-head p.lead{font-size:14px;margin-top:6px}
+  .ctl{grid-column:2;grid-row:2;width:auto;margin:0;grid-template-columns:auto 1fr;gap:12px 14px;padding:18px;align-self:start}
   .ctl .play{width:48px;height:48px}
   .clock{min-width:0;flex-wrap:wrap}
   .clock .mom{margin-left:4px}
   .slider{grid-column:1 / -1;grid-row:2}
   .toggle{grid-column:1 / -1;grid-row:3}
   .ctl .ghost{grid-column:1 / -1;grid-row:4}
-  .try{grid-column:2;grid-row:2;width:auto;flex-direction:column;align-items:stretch;margin:0;gap:8px;align-self:start;padding-top:6px}
+  .try{grid-column:2;grid-row:3;width:auto;flex-direction:column;align-items:stretch;margin:0;gap:8px;align-self:start;padding-top:14px}
   .try .lbl{display:block;margin:0 0 2px}
   .try{flex-wrap:wrap}
-  .try button{white-space:normal;font-size:14.5px}
-  .try button{text-align:left;padding:11px 16px}
-  .demo-head,.demo-note{grid-column:1 / -1;width:auto}
-  .demo-head{margin-top:24px}
+  .try button{text-align:left;padding:11px 16px;white-space:normal;font-size:14.5px}
+  .demo-note{grid-column:2;grid-row:4;width:auto;margin:14px 0 0;font-size:12.5px;line-height:1.5;align-self:start}
 }
