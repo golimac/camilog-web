@@ -52,43 +52,58 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
     document.getElementById('home').textContent = 'Back home';
   }
 
-  /* "404" en una rejilla de 7 × 9 por cifra */
-  const G4 = ['.....##', '....###', '...####', '..##.##', '.##..##', '#######', '.....##', '.....##', '.....##'];
-  const G0 = ['.#####.', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '.#####.'];
-  const DIGITS = [G4, G0, G4], COLS = 25, ROWS = 9;
-  const CELLS = [];
-  DIGITS.forEach((g, d) => g.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') CELLS.push({ c: d * 9 + c, r }); })));
-  const GLYPHS = ['0', '1', '/', '\\', '+', '×', '#', '·'];
+  /* El "404" se rasteriza en una rejilla fina: cada celda encendida recibe un carácter */
+  const GLYPHS = ['0', '1', '/', '\\', '+', '×', '#', ':', '=', '-', '|', '*', '·', '4'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   const cv = document.getElementById('c'), ctx = cv.getContext('2d'), slot = document.getElementById('slot');
-  let W = 0, H = 0, dpr = 1, cell = 0, x0 = 0, y0 = 0, P = [], t0 = 0, built = false, mouse = { x: -999, y: -999 }, blink = null, last = 0;
-
+  let W = 0, H = 0, dpr = 1, cell = 0, x0 = 0, y0 = 0, COLS = 0, ROWS = 0, P = [], t0 = 0, built = false, mouse = { x: -999, y: -999 }, blink = null, last = 0;
+  const FONT = '600 {s}px "Inter Tight", system-ui, sans-serif';
   const rnd = (a, b) => a + Math.random() * (b - a);
+
+  /* proporción real del texto "404" */
+  const probe = document.createElement('canvas').getContext('2d');
+  probe.font = FONT.replace('{s}', 1000);
+  const m = probe.measureText('404');
+  const SW = 110; /* contorno extra para engrosar los trazos */
+  const bw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight + SW, bh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent + SW;
+  slot.style.aspectRatio = (bw / bh).toFixed(4);
+
+  function raster(cols) {
+    const rows = Math.round(cols * bh / bw);
+    const o = document.createElement('canvas'); o.width = cols; o.height = rows;
+    const c = o.getContext('2d', { willReadFrequently: true });
+    const k = cols / bw;
+    c.font = FONT.replace('{s}', 1000 * k);
+    c.fillStyle = c.strokeStyle = '#000'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.lineWidth = SW * k;
+    const ox = (m.actualBoundingBoxLeft + SW / 2) * k, oy = (m.actualBoundingBoxAscent + SW / 2) * k;
+    c.strokeText('404', ox, oy); c.fillText('404', ox, oy);
+    const d = c.getImageData(0, 0, cols, rows).data, out = [];
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) if (d[(r * cols + q) * 4 + 3] > 115) out.push({ c: q, r });
+    return { cells: out, rows };
+  }
+
   function layout() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const want = W < 600 ? 64 : 120;
+    if (want !== COLS) { COLS = want; const rr = raster(COLS); ROWS = rr.rows; make(rr.cells); }
     const r = slot.getBoundingClientRect();
     cell = r.width / COLS; x0 = r.left; y0 = r.top;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = `500 ${Math.round(cell * 0.95)}px "JetBrains Mono", monospace`;
+    ctx.font = `500 ${Math.max(5, Math.round(cell * 1.05))}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (const p of P) {
       p.tx = x0 + (p.c + .5) * cell; p.ty = y0 + (p.r + .5) * cell;
-      if (built) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; p.state = 2; }
+      if (built || calm) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; p.state = 2; }
     }
   }
-  function make() {
-    P = CELLS.map((k) => ({
-      c: k.c, r: k.r, ch: GLYPHS[(Math.random() * GLYPHS.length) | 0], x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0,
-      delay: (ROWS - k.r) * 95 + rnd(0, 380), state: 0, a: 1, tone: Math.random() < .5 ? '#111' : '#2b2b29'
+  function make(cells) {
+    const keep = built;
+    P = cells.map((k) => ({
+      c: k.c, r: k.r, ch: GLYPHS[(Math.random() * GLYPHS.length) | 0], x: 0, y: -rnd(20, 400), vx: 0, vy: 0, tx: 0, ty: 0,
+      delay: ((ROWS - k.r) / ROWS) * 1500 + rnd(0, 450), state: keep || calm ? 2 : 0, a: 1, tone: Math.random() < .5 ? '#111' : '#2b2b29'
     }));
-    layout();
-    for (const p of P) {
-      p.x = p.tx; p.y = -rnd(.5, 3) * cell - 20;
-      if (calm) { p.y = p.ty; p.state = 2; }
-    }
     if (calm) built = true;
   }
 
@@ -97,12 +112,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
     if (!t0) t0 = ts;
     const el = ts - t0, k = dt / 16.7;
     ctx.clearRect(0, 0, W, H);
-    /* rejilla tenue de puntos donde van a caer los caracteres */
-    ctx.fillStyle = '#d6d6d1';
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      ctx.fillRect(x0 + (c + .5) * cell - 1, y0 + (r + .5) * cell - 1, 2, 2);
-    }
-    let settled = 0, R = Math.max(70, cell * 4.2);
+    let settled = 0, R = Math.max(110, cell * 16);
     for (const p of P) {
       if (p.state === 0 && el > p.delay) p.state = 1;
       if (p.state === 1) {
@@ -111,16 +121,16 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
       } else if (p.state === 2) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
         if (!calm && d2 < R * R && built) {
-          const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 3.2;
+          const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 3.4;
           p.vx += (dx / d) * f * k; p.vy += (dy / d) * f * k;
-          if (Math.random() < .12) p.ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+          if (Math.random() < .06) p.ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
         }
         p.vx += (p.tx - p.x) * .075 * k; p.vy += (p.ty - p.y) * .075 * k;
         const damp = Math.pow(.84, k); p.vx *= damp; p.vy *= damp;
         p.x += p.vx * k; p.y += p.vy * k;
         if (Math.abs(p.x - p.tx) < .4 && Math.abs(p.y - p.ty) < .4 && Math.abs(p.vx) + Math.abs(p.vy) < .2) { p.x = p.tx; p.y = p.ty; settled++; }
       }
-      if (p.state && p.y > -cell) {
+      if (p.state && p.y > -20) {
         ctx.globalAlpha = p.a; ctx.fillStyle = p.tone; ctx.fillText(p.ch, p.x, p.y);
       }
     }
@@ -138,10 +148,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
   addEventListener('pointerdown', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) mouse.x = mouse.y = -999; });
   addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') mouse.x = mouse.y = -999; });
-  addEventListener('resize', () => { layout(); if (calm) requestAnimationFrame(step); });
+  addEventListener("resize", () => { layout(); if (calm) requestAnimationFrame(step); });
 
-  const start = () => { make(); requestAnimationFrame(step); };
-  if (document.fonts && document.fonts.load) document.fonts.load('500 20px "JetBrains Mono"').then(start, start); else start();
+  const start = () => { layout(); requestAnimationFrame(step); };
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('500 20px "JetBrains Mono"'), document.fonts.load('600 20px "Inter Tight"')]).then(start, start); else start();
 })();
 </script>
 </body>
