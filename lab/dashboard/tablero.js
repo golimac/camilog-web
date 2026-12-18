@@ -87,9 +87,22 @@ function renderDemo() {
   $('#clockRange').addEventListener('input', (e) => { const v = Number(e.target.value); pausar(); poner(v); });
   $('#rainChk').addEventListener('change', (e) => { state.rain = e.target.checked; enviar(); });
   $('#resetBtn').addEventListener('click', reiniciarTodo);
-  $$('#try button').forEach((b) => b.addEventListener('click', () => { $('.demo-frame').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); setTimeout(() => mandar({ tipo: 'demo:accion', accion: b.dataset.act }), 350); }));
+  $$('#try button').forEach((b) => b.addEventListener('click', () => { $('.demo-frame').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); setTimeout(() => mandar({ tipo: 'demo:accion', accion: b.dataset.act }), 350); }));
   pintarReloj();
+  ajustar();
 }
+
+/* Escala el tablero (1180×820) para que quepa completo con el control y los botones en una pantalla. */
+function ajustar() {
+  const d = document.getElementById('demo');
+  if (innerWidth < 900) { d.style.removeProperty('--s'); return; }
+  const ancho = Math.min(innerWidth, 1480) - 2 * 24;
+  let s;
+  if (innerWidth >= 1180) s = Math.min(ancho - 320, (innerHeight - 64 - 28) / 820 * 1180) / 1180;
+  else s = Math.min(ancho / 1180, (innerHeight - 64 - 12 - 10 - 106 - 10 - 40 - 12) / 820);
+  d.style.setProperty('--s', Math.max(0.5, Math.min(1, s)).toFixed(3));
+}
+addEventListener('resize', () => ajustar());
 function pintarReloj() {
   const f = formatoHora(state.min);
   $('#clockHm').textContent = f.hm; $('#clockAp').textContent = f.ap;
