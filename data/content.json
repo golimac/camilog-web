@@ -364,15 +364,15 @@
      "en": "OQ2"
     },
     "text": {
-     "es": "Director Creativo y de Estrategia",
-     "en": "Creative and Strategy Director",
+     "es": "Director Creativo y de Estrategia.",
+     "en": "Creative and Strategy Director.",
      "TODO-REVISAR": true
     },
     "case": "oq2"
    },
    {
     "period": {
-     "es": "Nov 2011 – oct 2014",
+     "es": "Nov 2011 – Oct 2014",
      "en": "Nov 2011 – Oct 2014",
      "TODO-REVISAR": true
     },
@@ -389,7 +389,7 @@
    },
    {
     "period": {
-     "es": "Ago 2004 – abr 2011",
+     "es": "Ago 2004 – Abr 2011",
      "en": "Aug 2004 – Apr 2011",
      "TODO-REVISAR": true
     },
@@ -406,7 +406,7 @@
    },
    {
     "period": {
-     "es": "Ene 2001 – ago 2004",
+     "es": "Ene 2001 – Ago 2004",
      "en": "Jan 2001 – Aug 2004",
      "TODO-REVISAR": true
     },
@@ -423,7 +423,7 @@
    },
    {
     "period": {
-     "es": "1999 – ene 2001",
+     "es": "1999 – Ene 2001",
      "en": "1999 – Jan 2001",
      "TODO-REVISAR": true
     },
@@ -433,7 +433,7 @@
     },
     "text": {
      "es": "Empresa propia con un docente del SENA; multimedia y web para Discos Fuentes, Leonisa, Guía Cereza y la Universidad Cooperativa de Colombia; docencia en el SENA, la UPB y CESDE.",
-     "en": "Own company with an SENA instructor; multimedia and web for Discos Fuentes, Leonisa, Guía Cereza and Universidad Cooperativa de Colombia; teaching at SENA, UPB and CESDE.",
+     "en": "Own company with a SENA instructor; multimedia and web for Discos Fuentes, Leonisa, Guía Cereza and Universidad Cooperativa de Colombia; teaching at SENA, UPB and CESDE.",
      "TODO-REVISAR": true
     }
    },
@@ -464,8 +464,8 @@
      "en": "Zeuz Multimedia"
     },
     "text": {
-     "es": "Desarrollador multimedia, para clientes como Comfama y Renault",
-     "en": "Multimedia developer, for clients such as Comfama and Renault",
+     "es": "Desarrollador multimedia, para clientes como Comfama y Renault.",
+     "en": "Multimedia developer, for clients such as Comfama and Renault.",
      "TODO-REVISAR": true
     }
    },
