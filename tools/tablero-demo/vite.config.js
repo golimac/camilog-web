@@ -1,4 +1,4 @@
-// Compila el demo del Tablero a lab/tablero/demo/. Uso: npm run demo (desde esta carpeta, con las dependencias de package.json).
+// Compila el demo del Tablero a lab/dashboard/demo/. Uso: npm run demo (desde esta carpeta, con las dependencias de package.json).
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -11,5 +11,5 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   resolve: { alias: { 'firebase/app': falso, 'firebase/auth': falso, 'firebase/firestore': falso } },
-  build: { outDir: aqui('../../lab/tablero/demo'), emptyOutDir: true, assetsDir: 'assets' },
+  build: { outDir: aqui('../../lab/dashboard/demo'), emptyOutDir: true, assetsDir: 'assets' },
 })

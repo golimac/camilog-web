@@ -1,5 +1,5 @@
 // Tablero · página del demo: el tablero en un iframe, el control de hora y el estudio del caso.
-const BASE = '/lab/tablero/';
+const BASE = '/lab/dashboard/';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

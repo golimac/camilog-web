@@ -1,5 +1,5 @@
 {
-  "_nota": "Textos de la página /lab/tablero/. El inglés es traducción propia y está marcado TODO-REVISAR. Los datos del demo son inventados (tools/tablero-demo/demo/datos.js).",
+  "_nota": "Textos de la página /lab/dashboard/. El inglés es traducción propia y está marcado TODO-REVISAR. Los datos del demo son inventados (tools/tablero-demo/demo/datos.js).",
   "ui": {
     "skip": { "es": "Saltar al contenido", "en": "Skip to content" },
     "back": { "es": "Laboratorio", "en": "Lab" },
