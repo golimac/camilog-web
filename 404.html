@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 · camilog</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEEEEA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";font-weight:500;font-style:normal;font-display:swap;src:url("/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-style:normal;font-display:swap;src:url("/fonts/inter-tight-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-style:normal;font-display:swap;src:url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+:root{--bg:#EEEEEA;--ink:#111;--mute:#6B6B66;--line:#CFCFCA;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.logo{position:fixed;left:clamp(20px,3.4vw,52px);top:20px;z-index:2;font-weight:600;font-size:22px;letter-spacing:-.03em}
+.wrap{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 20px 48px;pointer-events:none}
+.slot{width:min(88vw,1100px);aspect-ratio:25/9}
+@media (max-width:600px){.slot{width:96vw}}
+.msg{margin-top:clamp(20px,4vh,44px);font-size:clamp(18px,2.2vw,26px);letter-spacing:-.01em;text-align:center;font-weight:500}
+.btn{pointer-events:auto;margin-top:22px;display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;line-height:1;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nojs{display:none}
+</style>
+<noscript><style>.nojs{display:block;font-size:min(30vw,260px);font-weight:600;letter-spacing:-.06em;line-height:1;text-align:center}.slot{aspect-ratio:auto}canvas{display:none}</style></noscript>
+</head>
+<body>
+<a class="logo" href="/" aria-label="camilog">camilog</a>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="wrap">
+  <h1 class="sr">404</h1>
+  <div class="slot" id="slot"><div class="nojs">404</div></div>
+  <p class="msg" id="msg">Esta página no existe, pero el resto sí.</p>
+  <a class="btn" id="home" href="/">Volver al inicio</a>
+</div>
+<script>
+(() => {
+  let lang = null; try { lang = localStorage.getItem('lang'); } catch {}
+  if (lang !== 'es' && lang !== 'en') lang = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+  if (lang === 'en') {
+    document.documentElement.lang = 'en';
+    document.getElementById('msg').textContent = "This page doesn't exist, but the rest does.";
+    document.getElementById('home').textContent = 'Back home';
+  }
+
+  /* "404" en una rejilla de 7 × 9 por cifra */
+  const G4 = ['.....##', '....###', '...####', '..##.##', '.##..##', '#######', '.....##', '.....##', '.....##'];
+  const G0 = ['.#####.', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '.#####.'];
+  const DIGITS = [G4, G0, G4], COLS = 25, ROWS = 9;
+  const CELLS = [];
+  DIGITS.forEach((g, d) => g.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') CELLS.push({ c: d * 9 + c, r }); })));
+  const GLYPHS = ['0', '1', '/', '\\', '+', '×', '#', '·'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'), slot = document.getElementById('slot');
+  let W = 0, H = 0, dpr = 1, cell = 0, x0 = 0, y0 = 0, P = [], t0 = 0, built = false, mouse = { x: -999, y: -999 }, blink = null, last = 0;
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function layout() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const r = slot.getBoundingClientRect();
+    cell = r.width / COLS; x0 = r.left; y0 = r.top;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = `500 ${Math.round(cell * 0.95)}px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const p of P) {
+      p.tx = x0 + (p.c + .5) * cell; p.ty = y0 + (p.r + .5) * cell;
+      if (built) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; p.state = 2; }
+    }
+  }
+  function make() {
+    P = CELLS.map((k) => ({
+      c: k.c, r: k.r, ch: GLYPHS[(Math.random() * GLYPHS.length) | 0], x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0,
+      delay: (ROWS - k.r) * 95 + rnd(0, 380), state: 0, a: 1, tone: Math.random() < .5 ? '#111' : '#2b2b29'
+    }));
+    layout();
+    for (const p of P) {
+      p.x = p.tx; p.y = -rnd(.5, 3) * cell - 20;
+      if (calm) { p.y = p.ty; p.state = 2; }
+    }
+    if (calm) built = true;
+  }
+
+  function step(ts) {
+    const dt = Math.min(34, ts - (last || ts)); last = ts;
+    if (!t0) t0 = ts;
+    const el = ts - t0, k = dt / 16.7;
+    ctx.clearRect(0, 0, W, H);
+    /* rejilla tenue de puntos donde van a caer los caracteres */
+    ctx.fillStyle = '#d6d6d1';
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      ctx.fillRect(x0 + (c + .5) * cell - 1, y0 + (r + .5) * cell - 1, 2, 2);
+    }
+    let settled = 0, R = Math.max(70, cell * 4.2);
+    for (const p of P) {
+      if (p.state === 0 && el > p.delay) p.state = 1;
+      if (p.state === 1) {
+        p.vy += .55 * k; p.y += p.vy * k;
+        if (p.y >= p.ty) { p.y = p.ty; p.vy = -p.vy * .28; p.state = 2; if (Math.abs(p.vy) < .6) p.vy = 0; }
+      } else if (p.state === 2) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (!calm && d2 < R * R && built) {
+          const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 3.2;
+          p.vx += (dx / d) * f * k; p.vy += (dy / d) * f * k;
+          if (Math.random() < .12) p.ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        }
+        p.vx += (p.tx - p.x) * .075 * k; p.vy += (p.ty - p.y) * .075 * k;
+        const damp = Math.pow(.84, k); p.vx *= damp; p.vy *= damp;
+        p.x += p.vx * k; p.y += p.vy * k;
+        if (Math.abs(p.x - p.tx) < .4 && Math.abs(p.y - p.ty) < .4 && Math.abs(p.vx) + Math.abs(p.vy) < .2) { p.x = p.tx; p.y = p.ty; settled++; }
+      }
+      if (p.state && p.y > -cell) {
+        ctx.globalAlpha = p.a; ctx.fillStyle = p.tone; ctx.fillText(p.ch, p.x, p.y);
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (!built && settled === P.length) { built = true; }
+    /* uno de los caracteres parpadea de vez en cuando, como un cursor */
+    if (built && !calm) {
+      if (!blink && Math.random() < .006) blink = { p: P[(Math.random() * P.length) | 0], t: 0 };
+      if (blink) { blink.t += dt; blink.p.a = blink.t < 260 ? 1 - blink.t / 260 : blink.t < 520 ? (blink.t - 260) / 260 : 1; if (blink.t >= 520) { blink.p.a = 1; blink = null; } }
+    }
+    if (!calm || !built) requestAnimationFrame(step);
+  }
+
+  addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  addEventListener('pointerdown', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) mouse.x = mouse.y = -999; });
+  addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') mouse.x = mouse.y = -999; });
+  addEventListener('resize', () => { layout(); if (calm) requestAnimationFrame(step); });
+
+  const start = () => { make(); requestAnimationFrame(step); };
+  if (document.fonts && document.fonts.load) document.fonts.load('500 20px "JetBrains Mono"').then(start, start); else start();
+})();
+</script>
+</body>
+</html>
