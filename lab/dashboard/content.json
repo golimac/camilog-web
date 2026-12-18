@@ -1,181 +1,801 @@
 {
   "_nota": "Textos de la página /lab/dashboard/. El inglés es traducción propia y está marcado TODO-REVISAR. Los datos del demo son inventados (tools/tablero-demo/demo/datos.js).",
   "ui": {
-    "skip": { "es": "Saltar al contenido", "en": "Skip to content" },
-    "back": { "es": "Laboratorio", "en": "Lab" },
-    "top": { "es": "Volver arriba", "en": "Back to top" },
-    "home": { "es": "camilog", "en": "camilog" },
-    "homeFoot": { "es": "← Volver a mi página (camilog)", "en": "← Back to my site (camilog)" },
-    "langLabel": { "es": "Idioma", "en": "Language" },
-    "toc": { "es": "Secciones de la página", "en": "Page sections" },
-    "demoLabel": { "es": "Demo interactivo del Tablero", "en": "Interactive Tablero demo" },
-    "play": { "es": "Reproducir el día", "en": "Play the day" },
-    "pause": { "es": "Pausar", "en": "Pause" },
-    "clock": { "es": "Hora del día", "en": "Time of day" },
-    "rain": { "es": "Día de lluvia", "en": "Rainy day" },
-    "reset": { "es": "Restablecer", "en": "Reset" },
-    "try": { "es": "Prueba esto en el tablero", "en": "Try this on the board" },
-    "moments": { "es": "Mañana", "en": "Morning" },
-    "keyHint": { "es": "El tablero conserva los cambios mientras avanzas la hora. Al retroceder, vuelve a su estado de la mañana.", "en": "The board keeps your changes as time moves forward. Going back restores its morning state." },
-    "frameNote": { "es": "Todo lo que ves son datos inventados. Nada se guarda al recargar.", "en": "Everything you see is made-up data. Nothing is saved on reload." },
-    "langNote": { "es": "El tablero está en español.", "en": "The board itself is in Spanish." }
+    "skip": {
+      "es": "Saltar al contenido",
+      "en": "Skip to content"
+    },
+    "back": {
+      "es": "Laboratorio",
+      "en": "Lab"
+    },
+    "top": {
+      "es": "Volver arriba",
+      "en": "Back to top"
+    },
+    "home": {
+      "es": "camilog",
+      "en": "camilog"
+    },
+    "homeFoot": {
+      "es": "← Volver a mi página (camilog)",
+      "en": "← Back to my site (camilog)"
+    },
+    "langLabel": {
+      "es": "Idioma",
+      "en": "Language"
+    },
+    "toc": {
+      "es": "Secciones de la página",
+      "en": "Page sections"
+    },
+    "demoLabel": {
+      "es": "Demo interactivo del Tablero",
+      "en": "Interactive Tablero demo"
+    },
+    "play": {
+      "es": "Reproducir el día",
+      "en": "Play the day"
+    },
+    "pause": {
+      "es": "Pausar",
+      "en": "Pause"
+    },
+    "clock": {
+      "es": "Hora del día",
+      "en": "Time of day"
+    },
+    "rain": {
+      "es": "Día de lluvia",
+      "en": "Rainy day"
+    },
+    "reset": {
+      "es": "Restablecer",
+      "en": "Reset"
+    },
+    "try": {
+      "es": "Prueba esto en el tablero",
+      "en": "Try this on the board"
+    },
+    "moments": {
+      "es": "Mañana",
+      "en": "Morning"
+    },
+    "keyHint": {
+      "es": "El tablero conserva los cambios mientras avanzas la hora. Al retroceder vuelve a su estado de la mañana, y Restablecer lo devuelve todo a las 6 a. m.",
+      "en": "The board keeps your changes as time moves forward. Going back restores its morning state, and Reset puts everything back at 6 a.m."
+    },
+    "frameNote": {
+      "es": "Todo lo que ves son datos inventados. Nada se guarda al recargar.",
+      "en": "Everything you see is made-up data. Nothing is saved on reload."
+    },
+    "langNote": {
+      "es": "El tablero está en español.",
+      "en": "The board itself is in Spanish."
+    }
   },
   "moments": {
-    "manana": { "es": "Mañana", "en": "Morning" },
-    "tarde": { "es": "Tarde", "en": "Afternoon" },
-    "cierre": { "es": "Cierre", "en": "Wrap-up" },
-    "noche": { "es": "Noche", "en": "Night" }
+    "manana": {
+      "es": "Mañana",
+      "en": "Morning"
+    },
+    "tarde": {
+      "es": "Tarde",
+      "en": "Afternoon"
+    },
+    "cierre": {
+      "es": "Cierre",
+      "en": "Wrap-up"
+    },
+    "noche": {
+      "es": "Noche",
+      "en": "Night"
+    }
   },
   "actions": [
-    { "id": "captura", "label": { "es": "Agregar una tarea con /", "en": "Add a task with /" } },
-    { "id": "tarea", "label": { "es": "Marcar una tarea", "en": "Check off a task" } },
-    { "id": "pendientes", "label": { "es": "Abrir Pendientes", "en": "Open Pending" } },
-    { "id": "habito", "label": { "es": "Marcar un hábito", "en": "Check a habit" } },
-    { "id": "ayuda", "label": { "es": "Ver la ayuda de la captura", "en": "See the capture help" } }
+    {
+      "id": "captura",
+      "label": {
+        "es": "Agregar una tarea con /",
+        "en": "Add a task with /"
+      }
+    },
+    {
+      "id": "tarea",
+      "label": {
+        "es": "Marcar una tarea",
+        "en": "Check off a task"
+      }
+    },
+    {
+      "id": "pendientes",
+      "label": {
+        "es": "Abrir Pendientes",
+        "en": "Open Pending"
+      }
+    },
+    {
+      "id": "habito",
+      "label": {
+        "es": "Marcar un hábito",
+        "en": "Check a habit"
+      }
+    },
+    {
+      "id": "ayuda",
+      "label": {
+        "es": "Ver la ayuda de la captura",
+        "en": "See the capture help"
+      }
+    }
   ],
   "hero": {
-    "eyebrow": { "es": "Laboratorio · Demo interactivo", "en": "Lab · Interactive demo" },
-    "title": { "es": "Tablero", "en": "Tablero" },
-    "lead": { "es": "Mi panel personal: tareas, agenda, correo, clima, titulares y hábitos en una pantalla que cambia con el día. Mueve la hora y míralo vivir.", "en": "My personal dashboard: tasks, calendar, mail, weather, headlines and habits on one screen that changes through the day. Move the clock and watch it live." }
+    "eyebrow": {
+      "es": "Laboratorio · Demo interactivo",
+      "en": "Lab · Interactive demo"
+    },
+    "title": {
+      "es": "Tablero",
+      "en": "Tablero"
+    },
+    "lead": {
+      "es": "Mi panel personal: tareas, agenda, correo, clima, titulares y hábitos en una pantalla que cambia con el día. Mueve la hora y míralo vivir.",
+      "en": "My personal dashboard: tasks, calendar, mail, weather, headlines and habits on one screen that changes through the day. Move the clock and watch it live."
+    }
   },
   "nav": [
-    { "id": "demo", "label": { "es": "Demo", "en": "Demo" } },
-    { "id": "caso", "label": { "es": "El caso", "en": "The case" } },
-    { "id": "metodologia", "label": { "es": "Metodología", "en": "Method" } },
-    { "id": "decisiones", "label": { "es": "Decisiones", "en": "Decisions" } },
-    { "id": "construccion", "label": { "es": "Cómo está hecho", "en": "How it's built" } }
+    {
+      "id": "demo",
+      "label": {
+        "es": "Demo",
+        "en": "Demo"
+      }
+    },
+    {
+      "id": "caso",
+      "label": {
+        "es": "El caso",
+        "en": "The case"
+      }
+    },
+    {
+      "id": "metodologia",
+      "label": {
+        "es": "Metodología",
+        "en": "Method"
+      }
+    },
+    {
+      "id": "decisiones",
+      "label": {
+        "es": "Decisiones",
+        "en": "Decisions"
+      }
+    },
+    {
+      "id": "construccion",
+      "label": {
+        "es": "Cómo está hecho",
+        "en": "How it's built"
+      }
+    }
   ],
   "case": {
     "num": "01",
-    "title": { "es": "Un tablero para mi día", "en": "A board for my day" },
-    "intro": { "es": "Tablero es mi panel personal. Reúne en una pantalla lo que reviso cada día: las tareas, el calendario, el correo sin leer, el clima, los titulares y los hábitos. Lo uso en el computador y en el iPad, y se instala como app.", "en": "Tablero is my personal dashboard. It gathers on one screen what I check every day: tasks, calendar, unread mail, weather, headlines and habits. I use it on my computer and my iPad, and it installs as an app." },
+    "title": {
+      "es": "Un tablero para mi día",
+      "en": "A board for my day"
+    },
+    "intro": {
+      "es": "Tablero es mi panel personal. Reúne en una pantalla lo que reviso cada día: las tareas, el calendario, el correo sin leer, el clima, los titulares y los hábitos. Lo uso en el computador y en el iPad, y se instala como app.",
+      "en": "Tablero is my personal dashboard. It gathers on one screen what I check every day: tasks, calendar, unread mail, weather, headlines and habits. I use it on my computer and my iPad, and it installs as an app."
+    },
     "facts": [
-      { "k": { "es": "Qué es", "en": "What it is" }, "v": { "es": "Panel personal de un solo usuario", "en": "Single-user personal dashboard" } },
-      { "k": { "es": "Construido", "en": "Built" }, "v": { "es": "30 nov a 15 dic de 2026", "en": "Nov 30 to Dec 15, 2026" } },
-      { "k": { "es": "Pantallas", "en": "Screens" }, "v": { "es": "Computador, iPad y celular", "en": "Desktop, iPad and phone" } },
-      { "k": { "es": "Se conecta con", "en": "Connects to" }, "v": { "es": "Calendar, Gmail, Google News, Open-Meteo y Claude", "en": "Calendar, Gmail, Google News, Open-Meteo and Claude" } }
+      {
+        "k": {
+          "es": "Qué es",
+          "en": "What it is"
+        },
+        "v": {
+          "es": "Panel personal de un solo usuario",
+          "en": "Single-user personal dashboard"
+        }
+      },
+      {
+        "k": {
+          "es": "Construido",
+          "en": "Built"
+        },
+        "v": {
+          "es": "30 nov a 15 dic de 2026",
+          "en": "Nov 30 to Dec 15, 2026"
+        }
+      },
+      {
+        "k": {
+          "es": "Pantallas",
+          "en": "Screens"
+        },
+        "v": {
+          "es": "Computador, iPad y celular",
+          "en": "Desktop, iPad and phone"
+        }
+      },
+      {
+        "k": {
+          "es": "Se conecta con",
+          "en": "Connects to"
+        },
+        "v": {
+          "es": "Calendar, Gmail, Google News, Open-Meteo y Claude",
+          "en": "Calendar, Gmail, Google News, Open-Meteo and Claude"
+        }
+      }
     ],
-    "problemTitle": { "es": "El problema", "en": "The problem" },
-    "problem": { "es": "Mi día vivía repartido entre una lista de tareas, Google Calendar, Gmail, una app del clima y varias fuentes de noticias. Cada una pedía su propio momento y ninguna sabía de las demás.", "en": "My day lived scattered across a task list, Google Calendar, Gmail, a weather app and several news sources. Each one asked for its own moment and none knew about the others." },
-    "modulesTitle": { "es": "Qué trae", "en": "What it has" },
+    "problemTitle": {
+      "es": "El problema",
+      "en": "The problem"
+    },
+    "problem": {
+      "es": "Mi día vivía repartido entre una lista de tareas, Google Calendar, Gmail, una app del clima y varias fuentes de noticias. Cada una pedía su propio momento y ninguna sabía de las demás.",
+      "en": "My day lived scattered across a task list, Google Calendar, Gmail, a weather app and several news sources. Each one asked for its own moment and none knew about the others."
+    },
+    "modulesTitle": {
+      "es": "Qué trae",
+      "en": "What it has"
+    },
     "modules": [
-      { "n": { "es": "Hero animado", "en": "Animated hero" }, "t": { "es": "Un paisaje ilustrado con la hora y el saludo. Cambia en cuatro momentos, tiene variante de lluvia y la luna sigue la fase real.", "en": "An illustrated landscape with the time and a greeting. It shifts through four moments, has a rain variant and the moon follows its real phase." } },
-      { "n": { "es": "Top 3", "en": "Top 3" }, "t": { "es": "Tres tareas por día. Las que no termino migran solas al día siguiente.", "en": "Three tasks a day. Whatever I don't finish moves on to the next day by itself." } },
-      { "n": { "es": "Captura rápida", "en": "Quick capture" }, "t": { "es": "Con / escribo una línea y el tablero la entiende: tipo, etiqueta, fecha y repetición.", "en": "With / I type one line and the board understands it: type, tag, date and repetition." } },
-      { "n": { "es": "Hoy", "en": "Today" }, "t": { "es": "La agenda de Google Calendar, con una línea de «ahora» y los eventos coloreados por etiqueta.", "en": "My Google Calendar agenda, with a «now» line and events colored by tag." } },
-      { "n": { "es": "Correo", "en": "Mail" }, "t": { "es": "Los mensajes sin leer, con un punto discreto para los recién llegados.", "en": "Unread messages, with a discreet dot for the ones that just arrived." } },
-      { "n": { "es": "Clima", "en": "Weather" }, "t": { "es": "Dos lugares, las próximas horas y el aviso de cuándo empieza o termina la lluvia.", "en": "Two places, the next few hours and a note on when the rain starts or stops." } },
-      { "n": { "es": "Titulares", "en": "Headlines" }, "t": { "es": "Trece temas de Google News, con filtros y una lista de palabras que prefiero ocultar.", "en": "Thirteen Google News topics, with filters and a list of words I prefer to hide." } },
-      { "n": { "es": "Hábitos", "en": "Habits" }, "t": { "es": "Dos hábitos con racha. Al cierre del día la tarjeta se destaca para recordármelos.", "en": "Two habits with streaks. At the end of the day the card stands out to remind me." } }
+      {
+        "n": {
+          "es": "Hero animado",
+          "en": "Animated hero"
+        },
+        "t": {
+          "es": "Un paisaje ilustrado con la hora y el saludo. Cambia en cuatro momentos, tiene variante de lluvia y la luna sigue la fase real.",
+          "en": "An illustrated landscape with the time and a greeting. It shifts through four moments, has a rain variant and the moon follows its real phase."
+        }
+      },
+      {
+        "n": {
+          "es": "Top 3",
+          "en": "Top 3"
+        },
+        "t": {
+          "es": "Tres tareas por día. Las que no termino migran solas al día siguiente.",
+          "en": "Three tasks a day. Whatever I don't finish moves on to the next day by itself."
+        }
+      },
+      {
+        "n": {
+          "es": "Captura rápida",
+          "en": "Quick capture"
+        },
+        "t": {
+          "es": "Con / escribo una línea y el tablero la entiende: tipo, etiqueta, fecha y repetición.",
+          "en": "With / I type one line and the board understands it: type, tag, date and repetition."
+        }
+      },
+      {
+        "n": {
+          "es": "Hoy",
+          "en": "Today"
+        },
+        "t": {
+          "es": "La agenda de Google Calendar, con una línea de «ahora» y los eventos coloreados por etiqueta.",
+          "en": "My Google Calendar agenda, with a «now» line and events colored by tag."
+        }
+      },
+      {
+        "n": {
+          "es": "Correo",
+          "en": "Mail"
+        },
+        "t": {
+          "es": "Los mensajes sin leer, con un punto discreto para los recién llegados.",
+          "en": "Unread messages, with a discreet dot for the ones that just arrived."
+        }
+      },
+      {
+        "n": {
+          "es": "Clima",
+          "en": "Weather"
+        },
+        "t": {
+          "es": "Dos lugares, las próximas horas y el aviso de cuándo empieza o termina la lluvia.",
+          "en": "Two places, the next few hours and a note on when the rain starts or stops."
+        }
+      },
+      {
+        "n": {
+          "es": "Titulares",
+          "en": "Headlines"
+        },
+        "t": {
+          "es": "Trece temas de Google News, con filtros y una lista de palabras que prefiero ocultar.",
+          "en": "Thirteen Google News topics, with filters and a list of words I prefer to hide."
+        }
+      },
+      {
+        "n": {
+          "es": "Hábitos",
+          "en": "Habits"
+        },
+        "t": {
+          "es": "Dos hábitos con racha. Al cierre del día la tarjeta se destaca para recordármelos.",
+          "en": "Two habits with streaks. At the end of the day the card stands out to remind me."
+        }
+      }
     ]
   },
   "method": {
     "num": "02",
-    "title": { "es": "Metodología", "en": "Method" },
-    "lead": { "es": "Cada módulo sigue una regla propia. Esta es la lógica de cada uno.", "en": "Each module follows its own rule. This is the logic behind each one." },
+    "title": {
+      "es": "Metodología",
+      "en": "Method"
+    },
+    "lead": {
+      "es": "Cada módulo sigue una regla propia. Esta es la lógica de cada uno.",
+      "en": "Each module follows its own rule. This is the logic behind each one."
+    },
     "tabs": [
       {
         "id": "tareas",
-        "label": { "es": "Tareas", "en": "Tasks" },
+        "label": {
+          "es": "Tareas",
+          "en": "Tasks"
+        },
         "blocks": [
-          { "h": { "es": "Tipos de entrada", "en": "Entry types" }, "p": { "es": "Una línea escrita en la captura se convierte en uno de seis tipos.", "en": "A line typed into the capture becomes one of six types." },
+          {
+            "h": {
+              "es": "Tipos de entrada",
+              "en": "Entry types"
+            },
+            "p": {
+              "es": "Una línea escrita en la captura se convierte en uno de seis tipos.",
+              "en": "A line typed into the capture becomes one of six types."
+            },
             "types": [
-              { "s": "•", "n": { "es": "Tarea", "en": "Task" }, "d": { "es": "Lo que se hace y se tacha.", "en": "Something to do and cross off." } },
-              { "s": "*", "n": { "es": "Prioridad alta", "en": "High priority" }, "d": { "es": "Sube en la propuesta del Top 3.", "en": "Rises in the Top 3 proposal." } },
-              { "s": "-", "n": { "es": "Nota", "en": "Note" }, "d": { "es": "Un apunte que vive un día.", "en": "A jotting that lives for a day." } },
-              { "s": "!", "n": { "es": "Idea", "en": "Idea" }, "d": { "es": "Pasa por la lista del día y se archiva al migrar, para llevarla al cuaderno.", "en": "Goes through the day's list and is archived on migration, to carry it to the notebook." } },
-              { "s": "o", "n": { "es": "Evento", "en": "Event" }, "d": { "es": "Con hora se crea en Google Calendar y el tablero lo muestra en la agenda.", "en": "With a time it is created in Google Calendar and the board shows it in the agenda." } },
-              { "s": "~", "n": { "es": "En curso", "en": "In progress" }, "d": { "es": "Algo que avanzo de a poco, sin fecha de entrega.", "en": "Something I move forward little by little, with no due date." } }
-            ] },
-          { "h": { "es": "Cómo se crean", "en": "How they are created" }, "p": { "es": "Escribo una línea y el tablero la lee de atrás hacia adelante: #etiquetas, @fecha, hasta @fecha para el límite y @cada para repetir. Sin fecha, la tarea queda para hoy. Las etiquetas son libres; la primera da el área y el color, y cada etiqueta nueva recibe el tono de una paleta de 16 que más se distingue de los que ya uso.", "en": "I type one line and the board reads it from the end backwards: #tags, @date, until @date for a deadline and @every to repeat. With no date, the task is for today. Tags are free; the first gives the area and the color, and each new tag gets the shade from a 16-color palette that stands out most from the ones already in use." },
-            "code": "Llamar al banco #casa @viernes" },
-          { "h": { "es": "Para qué sirve el Top 3", "en": "What the Top 3 is for" }, "p": { "es": "Un día alcanza para tres cosas importantes. El tablero propone tres tareas, ordenadas por urgencia (vence hoy o mañana), luego prioridad alta y luego por las que más días llevan migrando. Yo confirmo o cambio la selección y después las reordeno arrastrando. Una tarea hecha se queda en su lugar, en gris, y el anillo cuenta el avance. Las tareas repetidas no entran solas al Top 3.", "en": "A day has room for three important things. The board proposes three tasks, sorted by urgency (due today or tomorrow), then high priority, then by the ones that have migrated the most days. I confirm or change the selection and then reorder them by dragging. A finished task stays in place, in gray, and the ring counts progress. Repeating tasks never enter the Top 3 on their own."  } },
-          { "h": { "es": "Qué pasa con las que no se cumplen", "en": "What happens to the ones I don't finish" }, "p": { "es": "Cada día, lo que quedó abierto migra a hoy y suma un día a su contador. A la tercera vez queda marcada como estancada y aparece en Pendientes, donde decido entre cuatro salidas: seguir en hoy, agendarla para otro día, dividirla en pasos o descartarla. Al mover una tarea el contador vuelve a cero, y el Top 3 se vacía cada día para elegirlo de nuevo.", "en": "Every day, whatever stayed open migrates to today and adds one day to its counter. On the third time it is marked as stalled and shows up in Pending, where I choose one of four exits: keep it today, schedule it for another day, split it into steps or drop it. Moving a task resets the counter, and the Top 3 empties every day so I can pick it again."  } },
-          { "h": { "es": "Otras reglas", "en": "Other rules" },
+              {
+                "s": "•",
+                "n": {
+                  "es": "Tarea",
+                  "en": "Task"
+                },
+                "d": {
+                  "es": "Lo que se hace y se tacha.",
+                  "en": "Something to do and cross off."
+                }
+              },
+              {
+                "s": "*",
+                "n": {
+                  "es": "Prioridad alta",
+                  "en": "High priority"
+                },
+                "d": {
+                  "es": "Sube en la propuesta del Top 3.",
+                  "en": "Rises in the Top 3 proposal."
+                }
+              },
+              {
+                "s": "-",
+                "n": {
+                  "es": "Nota",
+                  "en": "Note"
+                },
+                "d": {
+                  "es": "Un apunte que vive un día.",
+                  "en": "A jotting that lives for a day."
+                }
+              },
+              {
+                "s": "!",
+                "n": {
+                  "es": "Idea",
+                  "en": "Idea"
+                },
+                "d": {
+                  "es": "Pasa por la lista del día y se archiva al migrar, para llevarla al cuaderno.",
+                  "en": "Goes through the day's list and is archived on migration, to carry it to the notebook."
+                }
+              },
+              {
+                "s": "o",
+                "n": {
+                  "es": "Evento",
+                  "en": "Event"
+                },
+                "d": {
+                  "es": "Con hora se crea en Google Calendar y el tablero lo muestra en la agenda.",
+                  "en": "With a time it is created in Google Calendar and the board shows it in the agenda."
+                }
+              },
+              {
+                "s": "~",
+                "n": {
+                  "es": "En curso",
+                  "en": "In progress"
+                },
+                "d": {
+                  "es": "Algo que avanzo de a poco, sin fecha de entrega.",
+                  "en": "Something I move forward little by little, with no due date."
+                }
+              }
+            ]
+          },
+          {
+            "h": {
+              "es": "Cómo se crean",
+              "en": "How they are created"
+            },
+            "p": {
+              "es": "Escribo una línea y el tablero la lee de atrás hacia adelante: #etiquetas, @fecha, hasta @fecha para el límite y @cada para repetir. Sin fecha, la tarea queda para hoy. Las etiquetas son libres; la primera da el área y el color, y cada etiqueta nueva recibe el tono de una paleta de 16 que más se distingue de los que ya uso.",
+              "en": "I type one line and the board reads it from the end backwards: #tags, @date, until @date for a deadline and @every to repeat. With no date, the task is for today. Tags are free; the first gives the area and the color, and each new tag gets the shade from a 16-color palette that stands out most from the ones already in use."
+            },
+            "code": "Llamar al banco #casa @viernes"
+          },
+          {
+            "h": {
+              "es": "Para qué sirve el Top 3",
+              "en": "What the Top 3 is for"
+            },
+            "p": {
+              "es": "Un día alcanza para tres cosas importantes. El tablero propone tres tareas, ordenadas por urgencia (vence hoy o mañana), luego prioridad alta y luego por las que más días llevan migrando. Yo confirmo o cambio la selección y después las reordeno arrastrando. Una tarea hecha se queda en su lugar, en gris, y el anillo cuenta el avance. Las tareas repetidas no entran solas al Top 3.",
+              "en": "A day has room for three important things. The board proposes three tasks, sorted by urgency (due today or tomorrow), then high priority, then by the ones that have migrated the most days. I confirm or change the selection and then reorder them by dragging. A finished task stays in place, in gray, and the ring counts progress. Repeating tasks never enter the Top 3 on their own."
+            }
+          },
+          {
+            "h": {
+              "es": "Qué pasa con las que no se cumplen",
+              "en": "What happens to the ones I don't finish"
+            },
+            "p": {
+              "es": "Cada día, lo que quedó abierto migra a hoy y suma un día a su contador. A la tercera vez queda marcada como estancada y aparece en Pendientes, donde decido entre cuatro salidas: seguir en hoy, agendarla para otro día, dividirla en pasos o descartarla. Al mover una tarea el contador vuelve a cero, y el Top 3 se vacía cada día para elegirlo de nuevo.",
+              "en": "Every day, whatever stayed open migrates to today and adds one day to its counter. On the third time it is marked as stalled and shows up in Pending, where I choose one of four exits: keep it today, schedule it for another day, split it into steps or drop it. Moving a task resets the counter, and the Top 3 empties every day so I can pick it again."
+            }
+          },
+          {
+            "h": {
+              "es": "Otras reglas",
+              "en": "Other rules"
+            },
             "rules": [
-              { "n": { "es": "En curso", "en": "In progress" }, "d": { "es": "No migran ni se estancan. Sirven para lo que se avanza de a poco, como estudiar un libro.", "en": "They don't migrate or stall. They are for what moves little by little, like studying a book." } },
-              { "n": { "es": "Repetidas", "en": "Repeating" }, "d": { "es": "La regla viaja con la tarea (@cada 3 días, @cada lunes y jueves, @cada mes). Al completarla, el tablero agenda la siguiente contando desde la fecha programada, de modo que nunca cae en hoy ni en el pasado. Tengo dos salidas: «Saltar esta vez» y «Terminar la serie».", "en": "The rule travels with the task (@every 3 days, @every Monday and Thursday, @every month). When I complete it, the board schedules the next one counting from the planned date, so it never lands on today or in the past. I have two exits: «Skip this time» and «End the series»." } },
-              { "n": { "es": "Dividir", "en": "Split" }, "d": { "es": "Parte una tarea grande en pasos. El primero queda en hoy, y en el Top 3 si la original estaba allí; los demás pasan a mañana.", "en": "Breaks a big task into steps. The first stays today, and in the Top 3 if the original was there; the rest move to tomorrow." } },
-              { "n": { "es": "Fecha límite", "en": "Deadline" }, "d": { "es": "Con «hasta @viernes» la tarea aparece hoy y muestra cuándo vence. Si vence hoy o mañana, sube en la propuesta del Top 3.", "en": "With «until @friday» the task shows up today and shows when it is due. If it is due today or tomorrow, it rises in the Top 3 proposal." } },
-              { "n": { "es": "Deshacer", "en": "Undo" }, "d": { "es": "Completar, descartar, pasar a mañana y saltar muestran un aviso con «Deshacer». Lo descartado queda en el historial, y las hechas de los últimos 7 días se pueden reabrir.", "en": "Completing, dropping, moving to tomorrow and skipping show a notice with «Undo». Dropped tasks stay in the history, and the ones done in the last 7 days can be reopened." } }
-            ] }
+              {
+                "n": {
+                  "es": "En curso",
+                  "en": "In progress"
+                },
+                "d": {
+                  "es": "No migran ni se estancan. Sirven para lo que se avanza de a poco, como estudiar un libro.",
+                  "en": "They don't migrate or stall. They are for what moves little by little, like studying a book."
+                }
+              },
+              {
+                "n": {
+                  "es": "Repetidas",
+                  "en": "Repeating"
+                },
+                "d": {
+                  "es": "La regla viaja con la tarea (@cada 3 días, @cada lunes y jueves, @cada mes). Al completarla, el tablero agenda la siguiente contando desde la fecha programada, de modo que nunca cae en hoy ni en el pasado. Tengo dos salidas: «Saltar esta vez» y «Terminar la serie».",
+                  "en": "The rule travels with the task (@every 3 days, @every Monday and Thursday, @every month). When I complete it, the board schedules the next one counting from the planned date, so it never lands on today or in the past. I have two exits: «Skip this time» and «End the series»."
+                }
+              },
+              {
+                "n": {
+                  "es": "Dividir",
+                  "en": "Split"
+                },
+                "d": {
+                  "es": "Parte una tarea grande en pasos. El primero queda en hoy, y en el Top 3 si la original estaba allí; los demás pasan a mañana.",
+                  "en": "Breaks a big task into steps. The first stays today, and in the Top 3 if the original was there; the rest move to tomorrow."
+                }
+              },
+              {
+                "n": {
+                  "es": "Fecha límite",
+                  "en": "Deadline"
+                },
+                "d": {
+                  "es": "Con «hasta @viernes» la tarea aparece hoy y muestra cuándo vence. Si vence hoy o mañana, sube en la propuesta del Top 3.",
+                  "en": "With «until @friday» the task shows up today and shows when it is due. If it is due today or tomorrow, it rises in the Top 3 proposal."
+                }
+              },
+              {
+                "n": {
+                  "es": "Deshacer",
+                  "en": "Undo"
+                },
+                "d": {
+                  "es": "Completar, descartar, pasar a mañana y saltar muestran un aviso con «Deshacer». Lo descartado queda en el historial, y las hechas de los últimos 7 días se pueden reabrir.",
+                  "en": "Completing, dropping, moving to tomorrow and skipping show a notice with «Undo». Dropped tasks stay in the history, and the ones done in the last 7 days can be reopened."
+                }
+              }
+            ]
+          }
         ]
       },
-      { "id": "agenda", "label": { "es": "Agenda", "en": "Calendar" }, "blocks": [
-        { "p": { "es": "Lee Google Calendar cada 10 minutos. Muestra el día con una línea de «ahora», y los eventos pasados se atenúan. De noche cambia a mañana. Debajo aparecen los siguientes 30 días, mezclados con los festivos de Colombia y Estados Unidos. Cada evento toma el color de su primera #etiqueta (en el título o la descripción) y, si no la tiene, el color de su calendario.", "en": "It reads Google Calendar every 10 minutes. It shows the day with a «now» line, and past events fade. At night it switches to tomorrow. Below come the next 30 days, mixed with Colombian and US holidays. Each event takes the color of its first #tag (in the title or description) and, if it has none, the color of its calendar." } }
-      ] },
-      { "id": "correo", "label": { "es": "Correo", "en": "Mail" }, "blocks": [
-        { "p": { "es": "Muestra los correos sin leer de Principal y Notificaciones, y descarta Social. Consulta Gmail cada 2 minutos mientras la pestaña está visible. Los llegados en los últimos 10 minutos llevan un punto. El módulo solo lee: un clic abre el hilo en Gmail.", "en": "It shows unread mail from Primary and Notifications, and skips Social. It checks Gmail every 2 minutes while the tab is visible. Messages that arrived in the last 10 minutes carry a dot. The module only reads: a click opens the thread in Gmail." } }
-      ] },
-      { "id": "clima", "label": { "es": "Clima", "en": "Weather" }, "blocks": [
-        { "p": { "es": "Muestra El Retiro y Medellín, y las próximas horas. Una lluvia cuenta como lluvia cuando el modelo la confirma (llovizna excluida, al menos 0,3 mm). El aviso «Lluvia desde» sale con probabilidad de 60 % o más. De noche cambia por la hora del amanecer. Si llueve, el hero y la paleta de la mañana y la tarde cambian también.", "en": "It shows El Retiro and Medellín, and the next few hours. Rain counts as rain when the model confirms it (drizzle excluded, at least 0.3 mm). The «Rain from» note appears at 60% probability or more. At night it switches to the sunrise time. If it rains, the hero and the morning and afternoon palette change too." } }
-      ] },
-      { "id": "titulares", "label": { "es": "Titulares", "en": "Headlines" }, "blocks": [
-        { "p": { "es": "Trae trece temas de Google News, sin IA, con filtro por tema. Puedo ocultar cualquier titular con una palabra de mi lista de exclusión, descartarlo sin abrirlo, y uno abierto queda marcado como leído.", "en": "It pulls thirteen Google News topics, with no AI, with a filter per topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read." } }
-      ] },
-      { "id": "habitos", "label": { "es": "Hábitos", "en": "Habits" }, "blocks": [
-        { "p": { "es": "Dos hábitos, con un registro por día. La racha cuenta los días seguidos; si hoy todavía está pendiente, la racha de ayer sigue viva. El anillo se llena hasta 7 días. Al cierre del día la tarjeta se destaca y pregunta «¿Los hiciste hoy?».", "en": "Two habits, with one record per day. The streak counts consecutive days; if today is still pending, yesterday's streak stays alive. The ring fills up to 7 days. At the end of the day the card stands out and asks «Did you do them today?»." } }
-      ] },
-      { "id": "hero", "label": { "es": "Hero", "en": "Hero" }, "blocks": [
-        { "p": { "es": "Es el reloj del tablero. Cuatro momentos según la hora de Bogotá: mañana (5 a. m. a 12 m.), tarde (12 m. a 5 p. m.), cierre (5 a 7 p. m.) y noche. Cada uno cambia el saludo, la paleta, el paisaje y el resumen del día. La luna sigue la fase real, el cielo se tiñe de atardecer entre las 5 y las 6:30 p. m. y la ventana de la casa se enciende al cierre.", "en": "It is the board's clock. Four moments by Bogotá time: morning (5 a.m. to 12 p.m.), afternoon (12 p.m. to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up." } }
-      ] },
-      { "id": "claude", "label": { "es": "Claude", "en": "Claude" }, "blocks": [
-        { "p": { "es": "Un conector MCP deja a Claude usar las mismas reglas desde una conversación: ver tareas, agregar con la sintaxis de captura, editar, completar, mover, descartar y armar el Top 3 (máximo tres). Un evento con hora se redirige a Calendar. Descartar es la única acción marcada como destructiva.", "en": "An MCP connector lets Claude use the same rules from a conversation: view tasks, add with the capture syntax, edit, complete, move, drop and build the Top 3 (three at most). A timed event is redirected to Calendar. Dropping is the only action flagged as destructive." } }
-      ] }
+      {
+        "id": "agenda",
+        "label": {
+          "es": "Agenda",
+          "en": "Calendar"
+        },
+        "blocks": [
+          {
+            "p": {
+              "es": "Lee Google Calendar cada 10 minutos. Muestra el día con una línea de «ahora», y los eventos pasados se atenúan. De noche cambia a mañana. Debajo aparecen los siguientes 30 días, mezclados con los festivos de Colombia y Estados Unidos. Cada evento toma el color de su primera #etiqueta (en el título o la descripción) y, si no la tiene, el color de su calendario.",
+              "en": "It reads Google Calendar every 10 minutes. It shows the day with a «now» line, and past events fade. At night it switches to tomorrow. Below come the next 30 days, mixed with Colombian and US holidays. Each event takes the color of its first #tag (in the title or description) and, if it has none, the color of its calendar."
+            }
+          }
+        ]
+      },
+      {
+        "id": "correo",
+        "label": {
+          "es": "Correo",
+          "en": "Mail"
+        },
+        "blocks": [
+          {
+            "p": {
+              "es": "Muestra los correos sin leer de Principal y Notificaciones, y descarta Social. Consulta Gmail cada 2 minutos mientras la pestaña está visible. Los llegados en los últimos 10 minutos llevan un punto. El módulo solo lee: un clic abre el hilo en Gmail.",
+              "en": "It shows unread mail from Primary and Notifications, and skips Social. It checks Gmail every 2 minutes while the tab is visible. Messages that arrived in the last 10 minutes carry a dot. The module only reads: a click opens the thread in Gmail."
+            }
+          }
+        ]
+      },
+      {
+        "id": "clima",
+        "label": {
+          "es": "Clima",
+          "en": "Weather"
+        },
+        "blocks": [
+          {
+            "p": {
+              "es": "Muestra El Retiro y Medellín, y las próximas horas. Una lluvia cuenta como lluvia cuando el modelo la confirma (llovizna excluida, al menos 0,3 mm). El aviso «Lluvia desde» sale con probabilidad de 60 % o más. De noche cambia por la hora del amanecer. Si llueve, el hero y la paleta de la mañana y la tarde cambian también.",
+              "en": "It shows El Retiro and Medellín, and the next few hours. Rain counts as rain when the model confirms it (drizzle excluded, at least 0.3 mm). The «Rain from» note appears at 60% probability or more. At night it switches to the sunrise time. If it rains, the hero and the morning and afternoon palette change too."
+            }
+          }
+        ]
+      },
+      {
+        "id": "titulares",
+        "label": {
+          "es": "Titulares",
+          "en": "Headlines"
+        },
+        "blocks": [
+          {
+            "p": {
+              "es": "Trae trece temas de Google News, sin IA, con filtro por tema. Puedo ocultar cualquier titular con una palabra de mi lista de exclusión, descartarlo sin abrirlo, y uno abierto queda marcado como leído.",
+              "en": "It pulls thirteen Google News topics, with no AI, with a filter per topic. I can hide any headline that contains a word from my exclusion list, dismiss it without opening it, and an opened one is marked as read."
+            }
+          }
+        ]
+      },
+      {
+        "id": "habitos",
+        "label": {
+          "es": "Hábitos",
+          "en": "Habits"
+        },
+        "blocks": [
+          {
+            "p": {
+              "es": "Dos hábitos, con un registro por día. La racha cuenta los días seguidos; si hoy todavía está pendiente, la racha de ayer sigue viva. El anillo se llena hasta 7 días. Al cierre del día la tarjeta se destaca y pregunta «¿Los hiciste hoy?».",
+              "en": "Two habits, with one record per day. The streak counts consecutive days; if today is still pending, yesterday's streak stays alive. The ring fills up to 7 days. At the end of the day the card stands out and asks «Did you do them today?»."
+            }
+          }
+        ]
+      },
+      {
+        "id": "hero",
+        "label": {
+          "es": "Hero",
+          "en": "Hero"
+        },
+        "blocks": [
+          {
+            "p": {
+              "es": "Es el reloj del tablero. Cuatro momentos según la hora de Bogotá: mañana (5 a. m. a 12 m.), tarde (12 m. a 5 p. m.), cierre (5 a 7 p. m.) y noche. Cada uno cambia el saludo, la paleta, el paisaje y el resumen del día. La luna sigue la fase real, el cielo se tiñe de atardecer entre las 5 y las 6:30 p. m. y la ventana de la casa se enciende al cierre.",
+              "en": "It is the board's clock. Four moments by Bogotá time: morning (5 a.m. to 12 p.m.), afternoon (12 p.m. to 5 p.m.), wrap-up (5 to 7 p.m.) and night. Each one changes the greeting, the palette, the landscape and the day's summary. The moon follows its real phase, the sky tints with sunset between 5 and 6:30 p.m. and the house window lights up at wrap-up."
+            }
+          }
+        ]
+      },
+      {
+        "id": "claude",
+        "label": {
+          "es": "Claude",
+          "en": "Claude"
+        },
+        "blocks": [
+          {
+            "p": {
+              "es": "Un conector MCP deja a Claude usar las mismas reglas desde una conversación: ver tareas, agregar con la sintaxis de captura, editar, completar, mover, descartar y armar el Top 3 (máximo tres). Un evento con hora se redirige a Calendar. Descartar es la única acción marcada como destructiva.",
+              "en": "An MCP connector lets Claude use the same rules from a conversation: view tasks, add with the capture syntax, edit, complete, move, drop and build the Top 3 (three at most). A timed event is redirected to Calendar. Dropping is the only action flagged as destructive."
+            }
+          }
+        ]
+      }
     ]
   },
   "decisions": {
     "num": "03",
-    "title": { "es": "Decisiones de diseño", "en": "Design decisions" },
+    "title": {
+      "es": "Decisiones de diseño",
+      "en": "Design decisions"
+    },
     "items": [
-      { "n": { "es": "El tablero sigue el día", "en": "The board follows the day" }, "t": { "es": "Por la mañana muestra lo que viene, al cierre muestra cómo va el Top 3 y por la noche muestra cómo cerró el día y qué migra.", "en": "In the morning it shows what is coming, at wrap-up it shows how the Top 3 is going and at night it shows how the day ended and what migrates." } },
-      { "n": { "es": "Un solo Top 3", "en": "One Top 3" }, "t": { "es": "El límite de tres obliga a elegir. Todo lo demás queda debajo, sin competir.", "en": "The limit of three forces a choice. Everything else sits below, not competing." } },
-      { "n": { "es": "Capturar sin soltar el teclado", "en": "Capture without leaving the keyboard" }, "t": { "es": "La sintaxis viene del Bullet Journal. Una línea basta para crear una tarea con fecha, etiqueta y repetición.", "en": "The syntax comes from the Bullet Journal. One line is enough to create a task with a date, a tag and repetition." } },
-      { "n": { "es": "Sin barras de scroll", "en": "No scrollbars" }, "t": { "es": "Las tarjetas largas se desplazan por dentro y el borde se desvanece cuando hay más contenido.", "en": "Long cards scroll inside and the edge fades when there is more content." } },
-      { "n": { "es": "Una pantalla por dispositivo", "en": "One screen per device" }, "t": { "es": "En computador toma el alto de la ventana. En iPad se compacta a tres columnas. En el celular se apila.", "en": "On desktop it takes the window height. On iPad it compacts into three columns. On phone it stacks." } }
+      {
+        "n": {
+          "es": "El tablero sigue el día",
+          "en": "The board follows the day"
+        },
+        "t": {
+          "es": "Por la mañana muestra lo que viene, al cierre muestra cómo va el Top 3 y por la noche muestra cómo cerró el día y qué migra.",
+          "en": "In the morning it shows what is coming, at wrap-up it shows how the Top 3 is going and at night it shows how the day ended and what migrates."
+        }
+      },
+      {
+        "n": {
+          "es": "Un solo Top 3",
+          "en": "One Top 3"
+        },
+        "t": {
+          "es": "El límite de tres obliga a elegir. Todo lo demás queda debajo, sin competir.",
+          "en": "The limit of three forces a choice. Everything else sits below, not competing."
+        }
+      },
+      {
+        "n": {
+          "es": "Capturar sin soltar el teclado",
+          "en": "Capture without leaving the keyboard"
+        },
+        "t": {
+          "es": "La sintaxis viene del Bullet Journal. Una línea basta para crear una tarea con fecha, etiqueta y repetición.",
+          "en": "The syntax comes from the Bullet Journal. One line is enough to create a task with a date, a tag and repetition."
+        }
+      },
+      {
+        "n": {
+          "es": "Sin barras de scroll",
+          "en": "No scrollbars"
+        },
+        "t": {
+          "es": "Las tarjetas largas se desplazan por dentro y el borde se desvanece cuando hay más contenido.",
+          "en": "Long cards scroll inside and the edge fades when there is more content."
+        }
+      },
+      {
+        "n": {
+          "es": "Una pantalla por dispositivo",
+          "en": "One screen per device"
+        },
+        "t": {
+          "es": "En computador toma el alto de la ventana. En iPad se compacta a tres columnas. En el celular se apila.",
+          "en": "On desktop it takes the window height. On iPad it compacts into three columns. On phone it stacks."
+        }
+      }
     ]
   },
   "build": {
     "num": "04",
-    "title": { "es": "Cómo está hecho", "en": "How it's built" },
-    "lead": { "es": "Una interfaz ligera que habla con servicios de Google desde funciones en el servidor.", "en": "A light interface that talks to Google services through server functions." },
+    "title": {
+      "es": "Cómo está hecho",
+      "en": "How it's built"
+    },
+    "lead": {
+      "es": "Una interfaz ligera que habla con servicios de Google desde funciones en el servidor.",
+      "en": "A light interface that talks to Google services through server functions."
+    },
     "diagram": {
-      "client": { "es": "Navegador", "en": "Browser" },
-      "clientD": { "es": "React · Vite · Tailwind", "en": "React · Vite · Tailwind" },
-      "db": { "es": "Firebase", "en": "Firebase" },
-      "dbD": { "es": "Acceso con Google y tareas", "en": "Google sign-in and tasks" },
-      "fn": { "es": "Funciones de Vercel", "en": "Vercel functions" },
-      "fnD": { "es": "Las claves viven aquí", "en": "Keys live here" },
+      "client": {
+        "es": "Navegador",
+        "en": "Browser"
+      },
+      "clientD": {
+        "es": "React · Vite · Tailwind",
+        "en": "React · Vite · Tailwind"
+      },
+      "db": {
+        "es": "Firebase",
+        "en": "Firebase"
+      },
+      "dbD": {
+        "es": "Acceso con Google y tareas",
+        "en": "Google sign-in and tasks"
+      },
+      "fn": {
+        "es": "Funciones de Vercel",
+        "en": "Vercel functions"
+      },
+      "fnD": {
+        "es": "Las claves viven aquí",
+        "en": "Keys live here"
+      },
       "ext": [
-        { "es": "Google Calendar", "en": "Google Calendar" },
-        { "es": "Gmail", "en": "Gmail" },
-        { "es": "Google News", "en": "Google News" }
+        {
+          "es": "Google Calendar",
+          "en": "Google Calendar"
+        },
+        {
+          "es": "Gmail",
+          "en": "Gmail"
+        },
+        {
+          "es": "Google News",
+          "en": "Google News"
+        }
       ],
-      "weather": { "es": "Open-Meteo (sin clave)", "en": "Open-Meteo (no key)" },
-      "claude": { "es": "Claude", "en": "Claude" },
-      "claudeD": { "es": "Conector MCP", "en": "MCP connector" }
+      "weather": {
+        "es": "Open-Meteo (sin clave)",
+        "en": "Open-Meteo (no key)"
+      },
+      "claude": {
+        "es": "Claude",
+        "en": "Claude"
+      },
+      "claudeD": {
+        "es": "Conector MCP",
+        "en": "MCP connector"
+      }
     },
     "points": [
-      { "es": "Instalable como app, en el computador y en el iPad.", "en": "Installable as an app, on desktop and iPad." },
-      { "es": "Reglas de la base de datos que dejan entrar solo a mi cuenta.", "en": "Database rules that let only my account in." },
-      { "es": "Pruebas automáticas sobre la captura, las repeticiones y el conector.", "en": "Automated tests for the capture, repetitions and the connector." },
-      { "es": "Una vista local con datos de ejemplo, que permite fijar la hora y la lluvia. Esa vista es la base de este demo.", "en": "A local view with sample data that lets me set the time and the rain. That view is the base of this demo." }
+      {
+        "es": "Instalable como app, en el computador y en el iPad.",
+        "en": "Installable as an app, on desktop and iPad."
+      },
+      {
+        "es": "Reglas de la base de datos que dejan entrar solo a mi cuenta.",
+        "en": "Database rules that let only my account in."
+      },
+      {
+        "es": "Pruebas automáticas sobre la captura, las repeticiones y el conector.",
+        "en": "Automated tests for the capture, repetitions and the connector."
+      },
+      {
+        "es": "Una vista local con datos de ejemplo, que permite fijar la hora y la lluvia. Esa vista es la base de este demo.",
+        "en": "A local view with sample data that lets me set the time and the rain. That view is the base of this demo."
+      }
     ]
   },
   "learned": {
     "num": "05",
-    "title": { "es": "Lo que aprendí", "en": "What I learned" },
+    "title": {
+      "es": "Lo que aprendí",
+      "en": "What I learned"
+    },
     "items": [
-      { "es": "Construir para un solo usuario simplifica casi todo: sin permisos, sin onboarding, sin casos raros.", "en": "Building for a single user simplifies almost everything: no permissions, no onboarding, no edge cases." },
-      { "es": "Dejar que Claude escriba en mi tablero cambió cómo lo uso: dicto, y el tablero se actualiza.", "en": "Letting Claude write on my board changed how I use it: I dictate, and the board updates." }
+      {
+        "es": "Construir para un solo usuario simplifica casi todo: sin permisos, sin onboarding, sin casos raros.",
+        "en": "Building for a single user simplifies almost everything: no permissions, no onboarding, no edge cases."
+      },
+      {
+        "es": "Dejar que Claude escriba en mi tablero cambió cómo lo uso: dicto, y el tablero se actualiza.",
+        "en": "Letting Claude write on my board changed how I use it: I dictate, and the board updates."
+      }
     ]
   },
   "about": {
-    "title": { "es": "Sobre el demo", "en": "About the demo" },
-    "text": { "es": "El demo corre el mismo código del tablero con datos inventados: ninguna tarea, evento ni correo es real y nada se guarda al recargar.", "en": "The demo runs the board's own code with made-up data: no task, event or email is real and nothing is saved on reload." }
+    "title": {
+      "es": "Sobre el demo",
+      "en": "About the demo"
+    },
+    "text": {
+      "es": "El demo corre el mismo código del tablero con datos inventados: ninguna tarea, evento ni correo es real y nada se guarda al recargar.",
+      "en": "The demo runs the board's own code with made-up data: no task, event or email is real and nothing is saved on reload."
+    }
   },
   "meta": {
-    "title": { "es": "Tablero · Demo interactivo · camilog", "en": "Tablero · Interactive demo · camilog" },
-    "desc": { "es": "Demo interactivo de Tablero, mi panel personal: mueve la hora del día y mira cómo cambian el hero, el clima, la agenda y las tareas. Debajo, el estudio del caso.", "en": "Interactive demo of Tablero, my personal dashboard: move the time of day and watch the hero, weather, calendar and tasks change. Below, the case study." }
+    "title": {
+      "es": "Tablero · Demo interactivo · camilog",
+      "en": "Tablero · Interactive demo · camilog"
+    },
+    "desc": {
+      "es": "Demo interactivo de Tablero, mi panel personal: mueve la hora del día y mira cómo cambian el hero, el clima, la agenda y las tareas. Debajo, el estudio del caso.",
+      "en": "Interactive demo of Tablero, my personal dashboard: move the time of day and watch the hero, weather, calendar and tasks change. Below, the case study."
+    }
   }
 }

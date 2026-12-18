@@ -89,7 +89,7 @@ function renderDemo() {
   $('#playBtn').addEventListener('click', alternarPlay);
   $('#clockRange').addEventListener('input', (e) => { const v = Number(e.target.value); pausar(); poner(v); });
   $('#rainChk').addEventListener('change', (e) => { state.rain = e.target.checked; enviar(); });
-  $('#resetBtn').addEventListener('click', () => mandar({ tipo: 'demo:reiniciar' }));
+  $('#resetBtn').addEventListener('click', reiniciarTodo);
   $$('#try button').forEach((b) => b.addEventListener('click', () => { $('.demo-frame').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); setTimeout(() => mandar({ tipo: 'demo:accion', accion: b.dataset.act }), 350); }));
   pintarReloj();
 }
@@ -115,6 +115,13 @@ function enviar() {
   requestAnimationFrame(() => { pendiente = false; mandar({ tipo: 'demo:hora', minutos: state.min, lluvia: state.rain }); });
 }
 function poner(m) { state.min = Math.min(MAX, Math.max(MIN, m)); pintarReloj(); aplicarMomento(); enviar(); }
+function reiniciarTodo() {
+  pausar(); state.rain = false;
+  const chk = $('#rainChk'); if (chk) chk.checked = false;
+  state.min = MIN; pintarReloj(); aplicarMomento();
+  mandar({ tipo: 'demo:hora', minutos: MIN, lluvia: false });
+  mandar({ tipo: 'demo:reiniciar' });
+}
 function pausar() { state.play = false; clearInterval(timer); timer = null; pintarReloj(); }
 function alternarPlay() {
   if (state.play) { pausar(); return; }

@@ -57,7 +57,7 @@ window.addEventListener('message', (e) => {
   if (e.origin !== location.origin) return
   const d = e.data
   if (!d || typeof d !== 'object') return
-  if (d.tipo === 'demo:reiniciar') { reiniciar(); aplicado = -1; eventosExtra.length = 0; sincronizarGuion(minutos); window.dispatchEvent(new Event('demo-clima')); window.dispatchEvent(new Event('demo-hora')); return }
+  if (d.tipo === 'demo:reiniciar') { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); reiniciar(); aplicado = -1; eventosExtra.length = 0; sincronizarGuion(minutos); window.dispatchEvent(new Event('demo-clima')); window.dispatchEvent(new Event('demo-hora')); return }
   if (d.tipo === 'demo:accion') { ACCIONES[d.accion]?.(); return }
   if (d.tipo !== 'demo:hora') return
   const anterior = minutos
