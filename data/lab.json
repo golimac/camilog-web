@@ -78,6 +78,28 @@
         "es": "Captura del Tablero a media mañana: hero ilustrado, clima, Top 3, agenda, correo, titulares y hábitos",
         "en": "Screenshot of Tablero mid-morning: illustrated hero, weather, Top 3, calendar, mail, headlines and habits"
       }
+    },
+    {
+      "id": "lyrics",
+      "title": {
+        "es": "Breathe a Little Louder",
+        "en": "Breathe a Little Louder"
+      },
+      "text": {
+        "es": "Lyric video de Ciudad Pasarela, hecho 100% en código con Claude Code (Opus 5.6).",
+        "en": "Ciudad Pasarela lyric video, made 100% in code with Claude Code (Opus 5.6)."
+      },
+      "image": "img/lab/lyrics-v1.jpg",
+      "imageSmall": "img/lab/lyrics-v1-700.jpg",
+      "url": "lab/lyrics/",
+      "cta": {
+        "es": "Ver el video",
+        "en": "Watch the video"
+      },
+      "alt": {
+        "es": "Portada del lyric video: «Breathe a Little Louder» en letras blancas sobre fondo rojo",
+        "en": "Lyric video cover: “Breathe a Little Louder” in white lettering on a red background"
+      }
     }
   ]
 }

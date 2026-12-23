@@ -1663,6 +1663,13 @@
    "links": [
     {
      "label": {
+      "es": "Lyric video: Breathe a Little Louder",
+      "en": "Lyric video: Breathe a Little Louder"
+     },
+     "href": "lab/lyrics/"
+    },
+    {
+     "label": {
       "es": "Spotify",
       "en": "Spotify"
      },

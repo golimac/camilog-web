@@ -197,10 +197,11 @@ function bindProjectHover() {
   });
 }
 
+const external = (u) => /^https?:/.test(u);
+
 /* ---------- laboratorio ---------- */
 function renderLab() {
   if (!SECTIONS.some((s) => s.id === 'laboratorio')) { $('#laboratorio').innerHTML = ''; return; }
-  const external = (u) => /^https?:/.test(u);
   const pieces = LAB.pieces.map((p) => `
     <a class="lab-piece reveal" href="${esc(p.url || '#')}" ${external(p.url || '') ? 'target="_blank" rel="noopener"' : ''}>
       ${p.image ? `<span class="lab-img"><img src="${esc(lang === 'en' && p.imageEn ? p.imageEn : p.image)}" ${p.imageSmall ? `srcset="${esc(lang === 'en' && p.imageSmallEn ? p.imageSmallEn : p.imageSmall)} 700w, ${esc(lang === 'en' && p.imageEn ? p.imageEn : p.image)} 1400w" sizes="(min-width:900px) 60vw, 100vw"` : ''} alt="${esc(pick(p.alt) || '')}" loading="lazy"></span>` : ''}
@@ -515,7 +516,7 @@ function renderCase(id) {
     return `<div class="field"><span class="mono">${esc(L(f.key))}</span><div>${body}</div></div>`;
   }).join('');
   const links = c.links?.length ? `<div class="field"><span class="mono">${esc(L('links'))}</span><div class="links">${c.links.map((l) =>
-    `<a class="arrow-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(pick(l.label))} ${ICON.ne}</a>`).join('')}</div></div>` : '';
+    external(l.href) ? `<a class="arrow-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(pick(l.label))} ${ICON.ne}</a>` : `<a class="arrow-link" href="${esc(l.href)}">${esc(pick(l.label))} ${ICON.se}</a>`).join('')}</div></div>` : '';
   const media = caseMedia(c).filter((m) => m.type !== 'audio' && m.type !== 'heading');
   const audios = caseMedia(c).filter((m) => m.type === 'audio');
   const audioHead = caseMedia(c).find((m) => m.type === 'heading');
@@ -624,8 +625,8 @@ function bindGlobal() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-case]');
     if (a) { e.preventDefault(); openCase(a.dataset.case, true, a); return; }
-    const lp = e.target.closest('.lab-piece, .music-feature a[href^="lab/"]');
-    if (lp) { try { sessionStorage.setItem('retSec', lp.closest('section')?.id || 'laboratorio'); } catch {} }
+    const lp = e.target.closest('.lab-piece, .music-feature a[href^="lab/"], .links a[href^="lab/"]');
+    if (lp) { try { sessionStorage.setItem('retSec', lp.closest('section')?.id || (lp.closest('#caseSheet') ? 'musica' : 'laboratorio')); } catch {} }
     const lb = e.target.closest('[data-lang]');
     if (lb) setLang(lb.dataset.lang);
   });
